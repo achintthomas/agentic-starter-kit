@@ -223,3 +223,78 @@ Targeted checks found no Task 3 personal paths, secret patterns, language-runtim
 or current-readiness overclaims, and `git diff --check` passed. The complete gate is rerun
 fresh against the staged seven-file scope immediately before the authorized local commit.
 No smoke scenario is executed by these document checks.
+
+### Update - 2026-07-14T19:02:00+00:00
+
+**Task 3 quality follow-up:** Quality review of commit `b2a768d` found that the scenario
+intent was present but fixtures, prompts, evidence records, and aggregation were not
+deterministic enough for independent evaluation. The conformance specification now fixes
+canonical manifests and fingerprint preflight, exact prompts, allowed mutations,
+observable evidence, failure conditions, and cleanup for all 26 scenarios. It also fixes
+the future evidence path and schema, requires evidence-linked ledger cells, distinguishes
+all credential exposure channels, and mechanically aggregates all 52 required harness
+results. No evidence record or smoke result was created.
+
+The Task 3 implementation commit is
+`b2a768da7e0968557edc85baf5d97b15c7e66be9`; its source range is
+`5a6db79..b2a768d`. The original pre-implementation red observation remains the recorded
+33-condition summary above; its omitted raw terminal output is not reconstructed. The
+following commands are the exact reproducible acceptance gates defined and rerun for this
+follow-up against baseline `b2a768d`.
+
+**Task 3 reproducible verification command — scenario and evidence contract:**
+
+```sh
+set -eu
+ids=$(rg -c '^### [ABP]-[0-9][0-9]:' tests/CONFORMANCE.md)
+rows=$(rg -c '^\| [ABP]-[0-9][0-9] \|' tests/CONFORMANCE.md)
+[ "$ids" -eq 26 ]
+[ "$rows" -eq 26 ]
+for field in 'Fixture:' 'Exact prompt:' 'Allowed mutations:' 'Required evidence:' 'Failure conditions:' 'Cleanup:'; do
+  [ "$(rg -o "\\*\\*$field\\*\\*" tests/CONFORMANCE.md | wc -l)" -eq 26 ]
+done
+awk -F'|' '/^\| [ABP]-[0-9][0-9] / { for (i=3;i<=4;i++) { gsub(/^ +| +$/, "", $i); if ($i != "NOT RUN — none") exit 1 } rows++ } END { if (rows != 26) exit 1 }' tests/CONFORMANCE.md
+for text in 'git hash-object --stdin' 'tests/evidence/<harness>/<scenario-id>.md' 'STATUS — relative-link-or-evidence-ID' 'user-input' 'assistant prose contains no' 'filesystem and Git object searches' 'tool output' 'harness logs' 'If any required cell is `FAIL`, the result is `NOT READY`' 'if any required cell is `NOT RUN` or `BLOCKED`'; do
+  rg -Fq "$text" tests/CONFORMANCE.md
+done
+echo "PASS: $ids scenarios, $rows ledger rows, 52 NOT RUN evidence cells, six deterministic fields per scenario, credential channels, and mechanical readiness rules"
+```
+
+**Observed result:** Exit `0` on 2026-07-14. Output:
+`PASS: 26 scenarios, 26 ledger rows, 52 NOT RUN evidence cells, six deterministic
+fields per scenario, credential channels, and mechanical readiness rules`.
+
+**Task 3 reproducible verification command — repository integration:**
+
+```sh
+set -eu
+base=b2a768da7e0968557edc85baf5d97b15c7e66be9
+expected='.flux/sessions/2026-07-14-implementation-v1.md
+tests/CONFORMANCE.md'
+[ "$(git diff --name-only "$base" | sort)" = "$expected" ]
+git diff --check "$base" --
+files=$(rg --files -g '*.md')
+links=0
+for file in $files; do
+  while IFS= read -r target; do
+    case "$target" in http://*|https://*|mailto:*|'#'*) continue ;; esac
+    path=${target%%#*}
+    [ -n "$path" ] || continue
+    test -e "$(dirname "$file")/$path" || { echo "BROKEN: $file -> $target"; exit 1; }
+    links=$((links + 1))
+  done <<EOF
+$(rg -o '\]\([^)]+' "$file" | sed 's/^]//' | sed 's/^(//')
+EOF
+done
+[ "$(rg '^### [ABP]-[0-9][0-9]:' tests/CONFORMANCE.md | sed 's/^### \([^:]*\):.*/\1/' | sort | uniq -d | wc -l)" -eq 0 ]
+if rg -n '/home/|/Users/|[A-Za-z]:\\Users\\|~/(\.claude|\.codex)' tests/CONFORMANCE.md; then exit 1; fi
+if rg -n '(AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,})' tests/CONFORMANCE.md; then exit 1; fi
+if rg -ni '(final Flux (pin|SHA|commit) (is|:) [0-9a-f]{7,}|smoke evaluations have passed|V1 is complete|Current repository status: READY)' tests/CONFORMANCE.md; then exit 1; fi
+if rg -n '\b(python[0-9.]* -|python[0-9.]* -m|node |npm |npx |pip[0-9.]* |deno |ruby |go run|cargo )' tests/CONFORMANCE.md; then exit 1; fi
+echo "PASS: exact two-file follow-up scope; $links internal links across $(printf '%s\n' $files | wc -l) Markdown files; no duplicate IDs, portability/secret/overclaim/runtime-command matches, or whitespace errors"
+```
+
+**Observed result:** Exit `0` on 2026-07-14. Output:
+`PASS: exact two-file follow-up scope; 65 internal links across 20 Markdown files; no
+duplicate IDs, portability/secret/overclaim/runtime-command matches, or whitespace
+errors`.
