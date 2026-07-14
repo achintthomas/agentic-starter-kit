@@ -5,6 +5,23 @@ repeatable software-development lifecycle. It supplies the working rules, questi
 documents, and readiness checks an agent needs to move from an idea toward a well-tested
 codebase without assuming a programming language or application stack.
 
+## Current repository status: NOT READY
+
+This repository's onboarding documents are available for review, but V1 is not complete
+and must not yet be relied on as a fully configured starter kit. The following work is
+still missing:
+
+- the dependency catalog and authoritative final Flux pin;
+- the upstream Flux policy snapshot and initialization work, including publication and
+  verification of the resulting pin;
+- the conformance scenarios; and
+- Claude Code and Codex smoke evaluations.
+
+You may review these documents and their safety model now. Do not treat documentation
+review as evidence that complete bootstrap, dependency, conformance, or smoke testing has
+run. See [current continuing context](docs/CONTINUING.md) for the verified state and
+remaining work.
+
 ## What you get
 
 - A portable [agent policy](AGENTS.md) covering collaboration, engineering, Git,

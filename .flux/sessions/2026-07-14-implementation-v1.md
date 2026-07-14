@@ -89,3 +89,78 @@ files, and the Claude adapter remains thin with no canonical policy sections. Th
 pre-commit gate then confirmed required content, resolved internal links across all 17
 Task 2 files, no personal paths or runtime commands, no forbidden files or completion
 claims, no unstaged changes, exact staged scope, and a clean cached whitespace check.
+
+### Update - 2026-07-14T18:13:00+00:00
+
+**Task 2 quality follow-up:** Quality review withheld approval pending clearer incomplete-
+repository status, dependency-before-Flux ordering, deterministic behavior while the
+dependency catalog is absent, explicit target document destinations, existing-instruction
+precedence handling, Git initialization consent, dependency classification, and
+reproducible evidence. The initial review acceptance command exited `1` with `18` reported
+failures. The focused fixes are part of the next commit in Git history; its SHA cannot be
+self-referential here. Independent re-review remains pending after that commit.
+
+**Review content command:**
+
+```sh
+set -eu
+rg -q '^## Current repository status: NOT READY$' README.md
+rg -q 'dependency catalog' README.md
+rg -q 'final Flux pin' README.md
+rg -q 'conformance' README.md
+rg -q 'smoke' README.md
+rg -q 'docs/CONTINUING.md' README.md
+rg -q 'Before any Flux initialization' BOOTSTRAP.md
+rg -q 'docs/DEPENDENCIES.md' BOOTSTRAP.md
+rg -q 'skip Flux initialization' BOOTSTRAP.md
+rg -q 'templates/docs/project-overview.md.*docs/project-overview.md' BOOTSTRAP.md
+rg -q 'templates/docs/CONTINUING.md.*docs/CONTINUING.md' BOOTSTRAP.md
+rg -q 'templates/docs/DECISIONS.md.*docs/DECISIONS.md' BOOTSTRAP.md
+rg -q 'templates/docs/RUNBOOK.md.*docs/RUNBOOK.md' BOOTSTRAP.md
+rg -q 'deferred only' BOOTSTRAP.md
+rg -q 'competing policy' BOOTSTRAP.md
+rg -q 'git init' BOOTSTRAP.md
+rg -q 'workflow dependencies required for complete setup' docs/GLOSSARY.md
+echo 'PASS: 17/17 review content assertions'
+```
+
+**Observed result:** Exit `0`; `PASS: 17/17 review content assertions`.
+
+**Internal-link command:**
+
+```sh
+set -eu
+files='README.md BOOTSTRAP.md CLAUDE.md docs/README.md docs/SDLC.md docs/GIT.md docs/SECURITY.md docs/DEPLOYMENT-READINESS.md docs/GLOSSARY.md docs/EXTENSIONS.md docs/CONTINUING.md docs/LESSONS.md templates/docs/project-overview.md templates/docs/CONTINUING.md templates/docs/DECISIONS.md templates/docs/RUNBOOK.md .flux/sessions/2026-07-14-implementation-v1.md'
+links=0
+for file in $files; do
+  while IFS= read -r target; do
+    case "$target" in http://*|https://*|mailto:*|'#'*) continue ;; esac
+    path=${target%%#*}
+    [ -n "$path" ] || continue
+    test -e "$(dirname "$file")/$path" || { echo "BROKEN: $file -> $target"; exit 1; }
+    links=$((links + 1))
+  done <<EOF
+$(rg -o '\]\([^)]+' "$file" | sed 's/^]//' | sed 's/^(//')
+EOF
+done
+echo "PASS: $links internal links resolved across 17 Task 2 files"
+```
+
+**Observed result:** Exit `0`; `PASS: 56 internal links resolved across 17 Task 2 files`.
+
+**Portability and whitespace command:**
+
+```sh
+set -eu
+files='README.md BOOTSTRAP.md docs/GLOSSARY.md'
+if rg -n '/home/|/Users/|[A-Za-z]:\\Users\\|~/(\.claude|\.codex)' $files; then exit 1; fi
+if rg -n '\b(python[0-9.]* -|python[0-9.]* -m|node |npm |npx |pip[0-9.]* |deno |ruby |go run|cargo )' $files; then exit 1; fi
+if rg -n 'final Flux SHA is|final Flux commit is|smoke evaluations have passed|dependency verification is complete' $files; then exit 1; fi
+! test -e docs/DEPENDENCIES.md
+! test -e tests/CONFORMANCE.md
+git diff --check
+echo 'PASS: 0 portability/overclaim matches; forbidden files absent; diff check clean'
+```
+
+**Observed result:** Exit `0`; `PASS: 0 portability/overclaim matches; forbidden files
+absent; diff check clean`.

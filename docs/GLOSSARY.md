@@ -1,5 +1,8 @@
 # Glossary
 
+Flux and Superpowers are workflow dependencies required for complete setup. The
+extensions guide covers capabilities that are genuinely optional.
+
 - **Acceptance criteria:** observable conditions that define success for a change.
 - **Agent:** an AI tool that can inspect a project and take authorized actions.
 - **Authentication:** proving who or what is making a request.
@@ -12,7 +15,9 @@
 - **Dependency:** external code, service, tool, or data a project relies on.
 - **Deploy:** place a version into an environment where it can be used.
 - **Design:** an agreed description of the approach, boundaries, and tradeoffs.
-- **Flux:** an optional session workflow for transient progress and restart context.
+- **Flux:** a workflow dependency required for complete setup; it manages transient
+  progress and restart context. If unavailable, report degraded, incomplete setup and do
+  not claim Flux ran.
 - **Git:** version-control software that records and compares project changes.
 - **Least privilege:** granting only the access needed for a task.
 - **Migration:** a controlled change to stored data or infrastructure.
@@ -24,7 +29,9 @@
 - **SDLC:** the repeatable lifecycle from discovery through operation and learning.
 - **Secret:** sensitive credential material such as a token, key, or password.
 - **Stack:** the technologies used to build and run a project.
-- **Superpowers:** an optional skill workflow for design, planning, TDD, and verification.
+- **Superpowers:** a workflow dependency required for complete setup; it supports design,
+  planning, TDD, debugging, review, and verification. If unavailable, report the missing
+  workflow rather than imitating it.
 - **TDD:** test-driven development; confirm a test fails before implementing its behavior.
 - **Verification:** fresh evidence that a stated requirement or check is satisfied.
 - **Worktree:** an additional working directory linked to the same Git repository.

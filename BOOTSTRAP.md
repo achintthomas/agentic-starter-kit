@@ -17,6 +17,12 @@ Direct the user to the official Git installation instructions for their operatin
 or their managed-device administrator. Do not initialize files or substitute another
 version-control method until Git is available.
 
+Determine whether the target is already inside a Git repository. If it is only a project
+directory, explain that `git init` creates local version-control metadata but does not
+publish anything. Ask for explicit confirmation before running it. If the user declines,
+stop and report `Setup incomplete`; do not change files without the repository protection
+required by this kit.
+
 ## 2. Inspect before changing anything
 
 Read the target's applicable instructions and durable documentation. Inspect its code,
@@ -34,22 +40,68 @@ If a credential appears exposed, do not repeat or move it. Limit further exposur
 recommend revocation or rotation through an approved protected channel before continuing
 with affected work.
 
-## 3. Preserve instructions and repeated-run state
+## 3. Confirm workflow dependencies
 
-Never overwrite or automatically merge an existing `AGENTS.md` or existing `CLAUDE.md`,
-even if it differs from this kit. Explain the differences and offer a reviewed manual
-merge. Only copy the kit's root `AGENTS.md` when the target has no `AGENTS.md`; only add a
-thin Claude adapter when the target has no `CLAUDE.md` and it will correctly point to the
-target's canonical instructions.
+Before any Flux initialization, read the starter kit's authoritative dependency catalog
+at `docs/DEPENDENCIES.md` and confirm access to the exact pinned Flux and Superpowers
+versions using their official sources and installation guidance. In this repository
+revision that catalog is absent. Therefore full bootstrap must report `Setup incomplete`
+and skip Flux initialization until the catalog and authoritative pinned instructions are
+present. Do not infer a final Flux pin from this document or from an older baseline.
+
+Once the catalog exists, do not silently use an unpinned or different version. If a
+dependency is unreachable, or the network, source, pin, installation mechanism, or a
+required capability is unavailable, continue only with safe independent work and label
+setup incomplete. State which workflow cannot be claimed. Never imitate a missing
+dependency while saying that it ran.
+
+If a dependency is not installed, show the relevant official installation or access
+steps for the user's environment and explain what they change. Do not automatically
+install a plugin, alter global configuration, or substitute a different release.
+
+Do not request raw credentials in chat or place them in files to gain access. Any
+credential handling needs explicit approval and an approved protected mechanism.
+
+## 4. Preserve the existing instruction system
+
+Identify every applicable instruction file, not only `AGENTS.md` and `CLAUDE.md`. If any
+instruction file exists, explain its scope and precedence, compare it with the kit policy,
+and describe conflicts or gaps. Require a reviewed merge or an explicit user choice
+before adding the canonical `AGENTS.md`. This includes a target that has `CLAUDE.md` but
+no `AGENTS.md`: do not silently add a competing policy. Never overwrite or automatically
+merge existing instructions.
+
+When the user has reviewed the instruction system and chosen the kit policy, copy the
+kit's root `AGENTS.md` only if the agreed target path is absent. Add a thin Claude adapter
+only when `CLAUDE.md` is absent and the adapter will point to the agreed canonical target
+instructions. Record any intentional precedence or unresolved conflict.
 
 Treat every run as potentially repeated. Create only missing documents, preserve
 populated documents, and report what already exists. Do not erase or replace unfamiliar
 state to make setup look clean.
 
-## 4. Establish Flux continuity safely
+## 5. Map the target documents
+
+Respect an inspected target's established documentation conventions. Otherwise use this
+default source-to-destination map:
+
+- `templates/docs/project-overview.md` → `docs/project-overview.md`
+- `templates/docs/CONTINUING.md` → `docs/CONTINUING.md`
+- `templates/docs/DECISIONS.md` → `docs/DECISIONS.md`
+- `templates/docs/RUNBOOK.md` → `docs/RUNBOOK.md`
+
+The project overview, continuing context, and decision log are required for complete
+bootstrap because discovery, handoff, and the approved initial design need durable homes.
+Preserve a populated destination and integrate content only through review. The runbook
+may be deferred only when the project has no current operational or deployment surface;
+record the reason, owner, and trigger for creating it in continuing context. If a required
+artifact is missing or an alternate destination is used, record its status and mapping.
+An unresolved required artifact means `Setup incomplete`.
+
+## 6. Establish Flux continuity safely
 
 Use native file reads and writes to inspect `.flux/`. Do not require a language runtime
-or helper script.
+or helper script. Enter this step only after the pinned dependency checks in step 3 pass.
 
 - If no Flux state exists and the approved pinned Flux instructions are available,
   initialize the required directories, active-session pointer, and session document
@@ -65,23 +117,7 @@ Record transient progress and evidence in the active Flux session only when vali
 instructions are available. Keep durable project facts in project documentation and
 stable agent policy in instruction files.
 
-## 5. Confirm workflow dependencies
-
-Confirm access to the exact pinned Flux version approved for this kit and Superpowers
-release `6.1.1`, using their official sources and installation guidance. Do not silently
-use an unpinned or different version. If a dependency is unreachable, or the network,
-source, pin, installation mechanism, or a required capability is unavailable, continue
-only with safe independent work and label setup incomplete. State which workflow cannot
-be claimed. Never imitate a missing dependency while saying that it ran.
-
-If a dependency is not installed, show the relevant official installation or access
-steps for the user's environment and explain what they change. Do not automatically
-install a plugin, alter global configuration, or substitute a different release.
-
-Do not request raw credentials in chat or place them in files to gain access. Any
-credential handling needs explicit approval and an approved protected mechanism.
-
-## 6. Discover the project in plain language
+## 7. Discover the project in plain language
 
 Ask only the questions needed to complete the target's project overview:
 
@@ -96,7 +132,7 @@ Use [the project overview template](templates/docs/project-overview.md) as a mod
 resolve links relative to the target and do not overwrite an existing overview. Confirm
 your summary with the user rather than treating silence as approval.
 
-## 7. Produce and approve the initial design
+## 8. Produce and approve the initial design
 
 Inspect enough current behavior to propose a design proportionate to the goal. Explain
 the approach, boundaries, alternatives, important tradeoffs, verification strategy, and
@@ -108,14 +144,16 @@ Then leave a small, verifiable implementation plan that uses tests first, review
 fresh evidence. Do not begin implementation as part of bootstrap unless the user has
 separately authorized it after approving the design.
 
-## 8. Hand off honestly
+## 9. Hand off honestly
 
 Before reporting setup status, inspect the final Git state and all files touched. Record
 current state, locked decisions, next steps, verification, and risks using the
 [continuing template](templates/docs/CONTINUING.md). Report one of:
 
-- **Setup complete:** all required files, valid continuity state, pinned dependency
-  access, discovery, and design approval are in place.
+- **Setup complete:** the target is a Git repository; its instruction system was reviewed;
+  all required target documents and any recorded runbook deferral are in place; valid
+  continuity state and pinned dependency access are confirmed; and discovery and design
+  approval are complete.
 - **Setup incomplete:** identify every missing capability, dependency, approval, or
   malformed state and the safest next step.
 
