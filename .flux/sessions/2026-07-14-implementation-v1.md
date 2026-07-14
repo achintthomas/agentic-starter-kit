@@ -164,3 +164,32 @@ echo 'PASS: 0 portability/overclaim matches; forbidden files absent; diff check 
 
 **Observed result:** Exit `0`; `PASS: 0 portability/overclaim matches; forbidden files
 absent; diff check clean`.
+
+### Update - 2026-07-14T18:18:00+00:00
+
+**Task 2 ordering follow-up:** The broader quality fixes were committed locally as
+`6208194`. Re-review found one remaining ordering issue: step 1 asked for Git
+initialization approval before the agent read applicable target instructions and durable
+documentation. Step 1 now only detects and reports missing Git metadata. After the step 2
+inspection, the workflow explains `git init`, obtains explicit confirmation, and runs it
+only when approved.
+
+**Ordering evidence:** The first assertion reported inspection at line `28` and Git-init
+authorization at line `22`, then exited `1`. After the fix, this command exited `0`:
+
+```sh
+set -eu
+inspect_line=$(rg -n "^Read the target's applicable instructions and durable documentation" BOOTSTRAP.md | cut -d: -f1)
+authorize_line=$(rg -n '^Obtain explicit confirmation, then run `git init` only if approved\.' BOOTSTRAP.md | cut -d: -f1)
+[ "$inspect_line" -lt "$authorize_line" ]
+step_one_end=$(rg -n '^## 2\. Inspect before changing anything' BOOTSTRAP.md | cut -d: -f1)
+early_authorization=$(sed -n "1,$((step_one_end - 1))p" BOOTSTRAP.md | rg -c 'Ask for explicit confirmation|Obtain explicit confirmation, then run' || true)
+early_authorization=${early_authorization:-0}
+[ "$early_authorization" -eq 0 ]
+rg -q 'Do not run `git init` or ask for' BOOTSTRAP.md
+echo 'GREEN: inspection precedes git-init authorization/execution; step 1 is detection-only'
+```
+
+**Observed result:** Inspection line `26`, authorization/execution line `43`, no early
+authorization match, and the `GREEN` message above. This update is part of the next
+focused commit in Git history; independent re-review remains pending after that commit.

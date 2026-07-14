@@ -18,10 +18,8 @@ or their managed-device administrator. Do not initialize files or substitute ano
 version-control method until Git is available.
 
 Determine whether the target is already inside a Git repository. If it is only a project
-directory, explain that `git init` creates local version-control metadata but does not
-publish anything. Ask for explicit confirmation before running it. If the user declines,
-stop and report `Setup incomplete`; do not change files without the repository protection
-required by this kit.
+directory with no Git metadata, report that fact. Do not run `git init` or ask for
+authorization yet; first complete the instruction and documentation inspection in step 2.
 
 ## 2. Inspect before changing anything
 
@@ -39,6 +37,12 @@ personal data without printing their values. Report:
 If a credential appears exposed, do not repeat or move it. Limit further exposure and
 recommend revocation or rotation through an approved protected channel before continuing
 with affected work.
+
+After completing this inspection, return to any reported absence of Git metadata. Explain
+that `git init` creates local version-control metadata but does not publish anything.
+Obtain explicit confirmation, then run `git init` only if approved. If the user declines,
+stop and report `Setup incomplete`; do not change project files without the repository
+protection required by this kit.
 
 ## 3. Confirm workflow dependencies
 
