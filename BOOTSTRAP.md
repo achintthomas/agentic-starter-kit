@@ -46,12 +46,14 @@ protection required by this kit.
 
 ## 3. Confirm workflow dependencies
 
-Before any Flux initialization, read the starter kit's authoritative dependency catalog
-at `docs/DEPENDENCIES.md` and confirm access to the exact pinned Flux and Superpowers
-versions using their official sources and installation guidance. In this repository
-revision that catalog is absent. Therefore full bootstrap must report `Setup incomplete`
-and skip Flux initialization until the catalog and authoritative pinned instructions are
-present. Do not infer a final Flux pin from this document or from an older baseline.
+Before any Flux initialization, read the starter kit's authoritative
+[dependency catalog](docs/DEPENDENCIES.md) and confirm access to the exact pinned Flux
+and Superpowers versions using their official sources and installation guidance. The
+catalog currently records a published Flux native-file baseline, but the final V1 Flux
+policy-snapshot pin is still `PENDING`. Therefore full bootstrap must report
+`Setup incomplete` and skip Flux initialization until that final pin and its authoritative
+instructions are published, verified, and recorded. Do not treat the baseline as the
+final pin.
 
 Once the catalog exists, do not silently use an unpinned or different version. If a
 dependency is unreachable, or the network, source, pin, installation mechanism, or a

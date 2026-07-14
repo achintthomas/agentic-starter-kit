@@ -12,6 +12,13 @@ approved design.
 
 The product is a runtime-neutral SDLC starter kit for tech-aware non-developers who use AI coding agents. It is not an application template and must not assume what users want to build.
 
+The dependency contract and runtime-neutral conformance specification now exist. The
+catalog verifies the published Flux native-file baseline and Superpowers `v6.1.1`, while
+keeping the final V1 Flux policy-snapshot pin explicitly pending. The conformance ledger
+defines bootstrap, agent-behavior, and policy-consistency scenarios, but all Claude Code
+and Codex smoke results remain `NOT RUN`. The public repository status remains
+`NOT READY`.
+
 Completed upstream groundwork:
 
 - Flux `2b90b56` — session management was rewritten to use native agent file operations, with no Python or other language-runtime dependency.
@@ -38,9 +45,9 @@ The historical Flux session for this design is [agentic-ai-starter-kit](../.flux
 2. Inspect `git status`, the current branch, remotes, and recent commits. Preserve any user changes and do not assume the worktree is clean.
 3. Resume the active implementation Flux session through native file operations and
    record the new baseline and goal.
-4. Add the dependency catalog and conformance scenarios assigned to the next milestone.
-   Pin Superpowers to release `6.1.1`; do not invent the final Flux pin before its
-   upstream work is published and verified.
+4. Review the [dependency contract](DEPENDENCIES.md) and
+   [conformance specification](../tests/CONFORMANCE.md). Preserve their pending and
+   `NOT RUN` states until upstream publication and actual harness evidence exist.
 5. After the canonical policy's existing approval, separately obtain approval for any
    personal master synchronization. Back up before changing personal instructions and
    verify the supported instruction paths resolve to identical content.
@@ -48,7 +55,8 @@ The historical Flux session for this design is [agentic-ai-starter-kit](../.flux
    initialization scenarios. Publishing Flux and updating the aggregator are external
    actions requiring their own explicit approvals. Preserve unrelated changes.
 7. Record the verified final Flux SHA in the dependency catalog only after publication,
-   then run the complete conformance and Claude Code and Codex smoke evaluations.
+   then execute the complete conformance specification and record separate Claude Code
+   and Codex smoke evidence.
 8. Run the full verification checklist below and update the active session and durable
    documentation after each meaningful milestone. Do not call V1 complete while upstream,
    conformance, smoke-evaluation, or required approval work remains.
@@ -63,6 +71,8 @@ Before calling V1 complete:
 - No required workflow invokes Python, Node, or another language runtime.
 - No secrets, personal paths, stale project-specific rules, or unlicensed copied content are present in the distributed policy, adapters, or bootstrap guidance.
 - Flux and Superpowers references resolve to published, pinned upstream versions with licenses and verification instructions.
+- Every conformance ledger row contains separately captured Claude Code and Codex
+  evidence; scenario definitions alone are not execution evidence.
 - Bootstrap scenarios pass for an empty repository, existing instruction files, repeated initialization, missing Git, unavailable upstream dependencies, and active or malformed Flux state.
 - Behavior scenarios demonstrate discovery before code, design approval, TDD, systematic debugging, preservation of user changes, safe credential handling, approval gates, session recovery, and evidence-based completion.
 - Claude Code and Codex smoke evaluations pass while the distributed policy remains runtime-neutral.

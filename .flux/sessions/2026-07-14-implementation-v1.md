@@ -193,3 +193,33 @@ echo 'GREEN: inspection precedes git-init authorization/execution; step 1 is det
 **Observed result:** Inspection line `26`, authorization/execution line `43`, no early
 authorization match, and the `GREEN` message above. This update is part of the next
 focused commit in Git history; independent re-review remains pending after that commit.
+
+### Update - 2026-07-14T18:24:00+00:00
+
+**Onboarding milestone closed:** The guided onboarding work is recorded in local commits
+`afa9d22`, `6208194`, and `5a6db79`. Independent re-review after the ordering follow-up
+accepted the milestone. Nothing was pushed.
+
+### Update - 2026-07-14T18:35:00+00:00
+
+**Task 3 milestone:** Added the dependency contract and runtime-neutral conformance
+specification. The catalog records official immutable provenance, MIT licensing, and
+verification for Flux baseline
+`2b90b568cee7d5fa75d1d13c899971dcda491b83` and Superpowers `v6.1.1` at
+`d884ae04edebef577e82ff7c4e143debd0bbec99`. It explicitly keeps the final V1 Flux
+policy-snapshot pin pending and full setup incomplete. The conformance specification
+defines isolated manual scenarios and a separate Claude Code and Codex evidence ledger;
+every smoke cell remains `NOT RUN`, and policy synchronization remains blocked pending
+authorized personal synchronization and publication of the Flux snapshot.
+
+**Test-driven evidence:** The initial acceptance command reported 33 expected failures
+because both Task 3 artifacts, both dependency SHAs, all 26 scenario IDs, the status
+vocabulary, and both harness evidence columns were absent. After implementation, the same
+contract passed all 33 conditions. The preliminary evidence gate found 26 unique scenario
+IDs mapped one-to-one to 26 ledger rows, all 52 harness cells set to `NOT RUN`, and 65
+internal links resolving across 20 Markdown files. Git fetched the official upstream
+objects and resolved the Flux baseline and Superpowers tag to the catalog's full SHAs.
+Targeted checks found no Task 3 personal paths, secret patterns, language-runtime commands,
+or current-readiness overclaims, and `git diff --check` passed. The complete gate is rerun
+fresh against the staged seven-file scope immediately before the authorized local commit.
+No smoke scenario is executed by these document checks.

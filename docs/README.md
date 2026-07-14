@@ -23,6 +23,8 @@ and then ask an agent to follow [the bootstrap workflow](../BOOTSTRAP.md).
   and approval gates.
 - [Deployment readiness](DEPLOYMENT-READINESS.md) — evidence, recovery, readiness
   outcomes, and the deployment approval boundary.
+- [Workflow dependencies](DEPENDENCIES.md) — pinned upstream provenance, capabilities,
+  verification, degraded behavior, and update policy.
 - [Glossary](GLOSSARY.md) — concise definitions of terms used by the kit.
 - [Optional extensions](EXTENSIONS.md) — capability-dependent review, UI, compliance,
   and provider workflows.
@@ -40,6 +42,9 @@ and then ask an agent to follow [the bootstrap workflow](../BOOTSTRAP.md).
 
 ## Maintaining this starter kit
 
+- [Conformance specification and evidence ledger](../tests/CONFORMANCE.md) — manual
+  bootstrap, agent-behavior, and policy-consistency scenarios for both supported
+  harnesses.
 - [Current continuing context](CONTINUING.md) — current state, locked decisions, and next
   work for this repository.
 - [Approved product design](superpowers/specs/2026-07-14-agentic-starter-kit-design.md) —

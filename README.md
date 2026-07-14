@@ -7,14 +7,13 @@ codebase without assuming a programming language or application stack.
 
 ## Current repository status: NOT READY
 
-This repository's onboarding documents are available for review, but V1 is not complete
-and must not yet be relied on as a fully configured starter kit. The following work is
-still missing:
+This repository's onboarding documents, dependency contract, and conformance scenario
+definitions are available for review, but V1 is not complete and must not yet be relied
+on as a fully configured starter kit. The following work is still missing:
 
-- the dependency catalog and authoritative final Flux pin;
 - the upstream Flux policy snapshot and initialization work, including publication and
-  verification of the resulting pin;
-- the conformance scenarios; and
+  verification of the authoritative final Flux pin;
+- policy synchronization and recorded conformance evidence; and
 - Claude Code and Codex smoke evaluations.
 
 You may review these documents and their safety model now. Do not treat documentation
@@ -27,6 +26,9 @@ remaining work.
 - A portable [agent policy](AGENTS.md) covering collaboration, engineering, Git,
   security, approvals, and evidence-based completion.
 - A [bootstrap workflow](BOOTSTRAP.md) an agent can follow in a repository you choose.
+- A [dependency contract](docs/DEPENDENCIES.md) with verified upstream provenance and
+  explicit pending state.
+- A runtime-neutral [conformance specification and evidence ledger](tests/CONFORMANCE.md).
 - Plain-language guides to the [development lifecycle](docs/SDLC.md),
   [Git](docs/GIT.md), [security](docs/SECURITY.md), and
   [deployment readiness](docs/DEPLOYMENT-READINESS.md).
