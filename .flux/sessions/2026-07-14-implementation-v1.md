@@ -63,3 +63,29 @@ rules for protected credential transfer and exposed-secret containment and rotat
 and `git diff --check` passes. The diff is limited to the canonical policy and this active
 session. Independent re-review remains pending; the follow-up commit SHA will be reported
 in the implementation handoff after the commit is created.
+
+### Update - 2026-07-14T17:56:00+00:00
+
+**Canonical policy follow-up:** The review fixes were committed locally as `cd4b20d`.
+Independent specification and quality re-review found the clarified approval gates,
+credential handling, and proportionate documentation workflow complete and approved the
+canonical policy milestone. Nothing was pushed.
+
+### Update - 2026-07-14T18:02:00+00:00
+
+**Task 2 milestone:** Added the guided onboarding layer: human and agent root interfaces,
+a thin Claude Code adapter, focused SDLC, Git, security, readiness, glossary, and optional
+extension guides, and four stack-neutral target-repository templates. Updated the durable
+documentation index, continuing context, and lessons without adding the dependency catalog
+or conformance suite owned by the next milestone.
+
+**Test-driven evidence:** The initial structural check failed because all thirteen Task 2
+artifacts were absent. After implementation, the content check exposed two wording gaps
+(explicit preservation of an existing `CLAUDE.md` and explicit use of “discovery” in the
+SDLC guide); both were corrected and the same structural/content check passed. A native
+shell link check confirmed that internal links in the onboarding interfaces, guides,
+index, and templates resolve. Targeted scans found no personal filesystem paths in Task 2
+files, and the Claude adapter remains thin with no canonical policy sections. The fresh
+pre-commit gate then confirmed required content, resolved internal links across all 17
+Task 2 files, no personal paths or runtime commands, no forbidden files or completion
+claims, no unstaged changes, exact staged scope, and a clean cached whitespace check.

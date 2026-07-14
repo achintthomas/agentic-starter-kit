@@ -7,3 +7,8 @@
 - Design for the actual audience: tech-aware non-developers need plain-language guidance and enforced SDLC discipline, not a kit aimed at experienced developers.
 - A portable agent workflow cannot require Python, Node, or a project runtime; Flux session state must remain operable through native agent file operations.
 - Keep stable policy, durable project knowledge, and transient session progress separate: instructions belong in `AGENTS.md`, durable context in `docs/`, and active work in `.flux/`.
+- A safe bootstrap needs explicit outcomes for repeated runs, existing instructions,
+  active or malformed session state, and unreachable dependencies. Preserving state and
+  reporting incomplete setup is safer than forcing initialization to appear successful.
+- Stack-neutral operational templates should retain approval and evidence prompts until
+  a target project supplies real owners, environments, and recovery procedures.

@@ -4,8 +4,11 @@ Start here when resuming this project. The approved product design is in [Agenti
 
 ## Current state
 
-This repository is at its first durable handoff. Product implementation has not started;
-the handoff material defines the intended product, decisions, and execution order.
+Implementation is in progress on `main`. The canonical portable policy version `0.1.0`
+was established in `1619f51`, tightened in `cd4b20d`, and passed independent specification
+and quality re-review. The onboarding documentation milestone now provides the human and
+agent entry points, six focused guides, and four target-repository templates from the
+approved design.
 
 The product is a runtime-neutral SDLC starter kit for tech-aware non-developers who use AI coding agents. It is not an application template and must not assume what users want to build.
 
@@ -33,21 +36,22 @@ The historical Flux session for this design is [agentic-ai-starter-kit](../.flux
 
 1. Read this file, the [approved design](superpowers/specs/2026-07-14-agentic-starter-kit-design.md), [documentation index](README.md), and [lessons](LESSONS.md).
 2. Inspect `git status`, the current branch, remotes, and recent commits. Preserve any user changes and do not assume the worktree is clean.
-3. Start a new Flux session using native file operations. Record the baseline commit, goal, and the fact that this handoff is the approved design.
-4. Inspect the current shared master instructions at `~/.claude/CLAUDE.md` and its
-   `~/.codex/AGENTS.md` symlink. Use the approved design as the complete source for the
-   reusable policy; do not search for or expose private project-specific instruction files.
-5. Draft the root `AGENTS.md` first. Consolidate the existing development and security principles with the workflow, Git safety, risk gates, continuity, and verification rules in the approved design.
-6. Review the policy for plain language, duplication, runtime assumptions, personal paths,
-   project-specific rules, and contradictions. Apply the locked decisions in the approved
-   design; ask the user only if a newly discovered conflict would require changing them.
-7. Add the thin `CLAUDE.md` adapter, human-facing `README.md`, and agent-facing `BOOTSTRAP.md`.
-8. Add the exact guides, templates, dependency catalog, and conformance file layout named
-   in the approved design. Pin Superpowers to `https://github.com/obra/superpowers`
-   release `6.1.1`.
-9. After the canonical policy is approved, back up and synchronize the personal master instructions. Verify the Codex symlink resolves to identical content.
-10. Starting from Flux `2b90b56`, add the versioned policy snapshot and native initialization scenarios. Publish Flux, then update only its aggregator submodule pointer. Record the resulting Flux SHA in this repository’s dependency catalog.
-11. Run the full verification checklist below. Update the Flux session and durable docs after each meaningful milestone.
+3. Resume the active implementation Flux session through native file operations and
+   record the new baseline and goal.
+4. Add the dependency catalog and conformance scenarios assigned to the next milestone.
+   Pin Superpowers to release `6.1.1`; do not invent the final Flux pin before its
+   upstream work is published and verified.
+5. After the canonical policy's existing approval, separately obtain approval for any
+   personal master synchronization. Back up before changing personal instructions and
+   verify the supported instruction paths resolve to identical content.
+6. Starting from Flux `2b90b56`, add the versioned policy snapshot and native
+   initialization scenarios. Publishing Flux and updating the aggregator are external
+   actions requiring their own explicit approvals. Preserve unrelated changes.
+7. Record the verified final Flux SHA in the dependency catalog only after publication,
+   then run the complete conformance and Claude Code and Codex smoke evaluations.
+8. Run the full verification checklist below and update the active session and durable
+   documentation after each meaningful milestone. Do not call V1 complete while upstream,
+   conformance, smoke-evaluation, or required approval work remains.
 
 ## Verification and release criteria
 

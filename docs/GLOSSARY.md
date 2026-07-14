@@ -1,0 +1,30 @@
+# Glossary
+
+- **Acceptance criteria:** observable conditions that define success for a change.
+- **Agent:** an AI tool that can inspect a project and take authorized actions.
+- **Authentication:** proving who or what is making a request.
+- **Authorization:** deciding what an authenticated identity may do.
+- **Branch:** an independent line of Git history.
+- **Build:** the process that turns source files into a runnable or distributable result.
+- **CI:** continuous integration; automated checks run when changes are proposed or joined.
+- **Commit:** a recorded Git snapshot with an explanatory message.
+- **Configuration:** settings that change behavior without changing core source code.
+- **Dependency:** external code, service, tool, or data a project relies on.
+- **Deploy:** place a version into an environment where it can be used.
+- **Design:** an agreed description of the approach, boundaries, and tradeoffs.
+- **Flux:** an optional session workflow for transient progress and restart context.
+- **Git:** version-control software that records and compares project changes.
+- **Least privilege:** granting only the access needed for a task.
+- **Migration:** a controlled change to stored data or infrastructure.
+- **Observability:** evidence from logs, metrics, traces, and health signals about behavior.
+- **Remote:** another Git repository used to exchange commits.
+- **Repository:** a project and its Git-tracked history.
+- **Rollback:** return to a previously working version or state.
+- **Runbook:** reviewed instructions for operating and recovering a system.
+- **SDLC:** the repeatable lifecycle from discovery through operation and learning.
+- **Secret:** sensitive credential material such as a token, key, or password.
+- **Stack:** the technologies used to build and run a project.
+- **Superpowers:** an optional skill workflow for design, planning, TDD, and verification.
+- **TDD:** test-driven development; confirm a test fails before implementing its behavior.
+- **Verification:** fresh evidence that a stated requirement or check is satisfied.
+- **Worktree:** an additional working directory linked to the same Git repository.

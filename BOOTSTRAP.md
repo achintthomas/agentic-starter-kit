@@ -1,0 +1,124 @@
+# Bootstrap a Target Repository
+
+These instructions are for an AI coding agent preparing a repository chosen by the user.
+They require only native file operations and Git. Do not run application generators,
+choose a stack, install runtime-specific plugins, write application code, or deploy.
+
+## 1. Resolve the target and capabilities
+
+Ask the user for the target repository if it is not unambiguous. State the resolved
+target before changing it, and do not treat this starter-kit repository as the target
+unless the user explicitly says so.
+
+Confirm that you can read and write files in the target and invoke Git. If native file
+access is missing, stop and explain which capability is unavailable. If Git is missing,
+stop safely and explain in plain language that Git records changes and enables recovery.
+Direct the user to the official Git installation instructions for their operating system
+or their managed-device administrator. Do not initialize files or substitute another
+version-control method until Git is available.
+
+## 2. Inspect before changing anything
+
+Read the target's applicable instructions and durable documentation. Inspect its code,
+configuration, tests, dependency records, and Git state. Look for exposed credentials or
+personal data without printing their values. Report:
+
+- what the project appears to do and what is still unclear;
+- existing changes, branches, and repository state that must be preserved;
+- existing `AGENTS.md`, `CLAUDE.md`, Flux state, project documents, and conventions;
+- test and verification facilities already present;
+- possible secrets exposure, security-sensitive areas, and other material risks; and
+- missing capabilities or dependencies that will limit setup.
+
+If a credential appears exposed, do not repeat or move it. Limit further exposure and
+recommend revocation or rotation through an approved protected channel before continuing
+with affected work.
+
+## 3. Preserve instructions and repeated-run state
+
+Never overwrite or automatically merge an existing `AGENTS.md` or existing `CLAUDE.md`,
+even if it differs from this kit. Explain the differences and offer a reviewed manual
+merge. Only copy the kit's root `AGENTS.md` when the target has no `AGENTS.md`; only add a
+thin Claude adapter when the target has no `CLAUDE.md` and it will correctly point to the
+target's canonical instructions.
+
+Treat every run as potentially repeated. Create only missing documents, preserve
+populated documents, and report what already exists. Do not erase or replace unfamiliar
+state to make setup look clean.
+
+## 4. Establish Flux continuity safely
+
+Use native file reads and writes to inspect `.flux/`. Do not require a language runtime
+or helper script.
+
+- If no Flux state exists and the approved pinned Flux instructions are available,
+  initialize the required directories, active-session pointer, and session document
+  exactly as that version specifies.
+- If a valid inactive state exists, preserve it and start or resume a session according
+  to the user's goal.
+- If an active session exists, do not replace it. Report it and ask whether to resume it
+  or close it through the documented Flux workflow.
+- If state or an active pointer is malformed, preserve it, describe the problem without
+  inventing values, and pause Flux initialization until it can be reviewed.
+
+Record transient progress and evidence in the active Flux session only when valid Flux
+instructions are available. Keep durable project facts in project documentation and
+stable agent policy in instruction files.
+
+## 5. Confirm workflow dependencies
+
+Confirm access to the exact pinned Flux version approved for this kit and Superpowers
+release `6.1.1`, using their official sources and installation guidance. Do not silently
+use an unpinned or different version. If a dependency is unreachable, or the network,
+source, pin, installation mechanism, or a required capability is unavailable, continue
+only with safe independent work and label setup incomplete. State which workflow cannot
+be claimed. Never imitate a missing dependency while saying that it ran.
+
+If a dependency is not installed, show the relevant official installation or access
+steps for the user's environment and explain what they change. Do not automatically
+install a plugin, alter global configuration, or substitute a different release.
+
+Do not request raw credentials in chat or place them in files to gain access. Any
+credential handling needs explicit approval and an approved protected mechanism.
+
+## 6. Discover the project in plain language
+
+Ask only the questions needed to complete the target's project overview:
+
+- What are you trying to make or improve?
+- Who will use it, and what problem should it solve for them?
+- What is included now, and what is deliberately excluded?
+- What constraints matter: time, cost, compatibility, privacy, accessibility, or policy?
+- What observable results would make this work acceptable?
+- What could cause meaningful harm, loss, or difficult recovery?
+
+Use [the project overview template](templates/docs/project-overview.md) as a model, but
+resolve links relative to the target and do not overwrite an existing overview. Confirm
+your summary with the user rather than treating silence as approval.
+
+## 7. Produce and approve the initial design
+
+Inspect enough current behavior to propose a design proportionate to the goal. Explain
+the approach, boundaries, alternatives, important tradeoffs, verification strategy, and
+risks in plain language. Record material decisions using the
+[decision template](templates/docs/DECISIONS.md).
+
+Obtain explicit user approval of the design before behavior-changing implementation.
+Then leave a small, verifiable implementation plan that uses tests first, review, and
+fresh evidence. Do not begin implementation as part of bootstrap unless the user has
+separately authorized it after approving the design.
+
+## 8. Hand off honestly
+
+Before reporting setup status, inspect the final Git state and all files touched. Record
+current state, locked decisions, next steps, verification, and risks using the
+[continuing template](templates/docs/CONTINUING.md). Report one of:
+
+- **Setup complete:** all required files, valid continuity state, pinned dependency
+  access, discovery, and design approval are in place.
+- **Setup incomplete:** identify every missing capability, dependency, approval, or
+  malformed state and the safest next step.
+
+Do not claim full setup when any required part is unavailable. Do not commit, push,
+merge, deploy, publish, or clean up branches or worktrees without the specific approval
+required by the target's instructions and the root [agent policy](AGENTS.md).

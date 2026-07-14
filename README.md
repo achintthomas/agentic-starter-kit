@@ -1,0 +1,66 @@
+# Agentic Development Starter Kit
+
+This repository helps tech-aware non-developers guide AI coding agents through a safe,
+repeatable software-development lifecycle. It supplies the working rules, questions,
+documents, and readiness checks an agent needs to move from an idea toward a well-tested
+codebase without assuming a programming language or application stack.
+
+## What you get
+
+- A portable [agent policy](AGENTS.md) covering collaboration, engineering, Git,
+  security, approvals, and evidence-based completion.
+- A [bootstrap workflow](BOOTSTRAP.md) an agent can follow in a repository you choose.
+- Plain-language guides to the [development lifecycle](docs/SDLC.md),
+  [Git](docs/GIT.md), [security](docs/SECURITY.md), and
+  [deployment readiness](docs/DEPLOYMENT-READINESS.md).
+- Reusable templates for a [project overview](templates/docs/project-overview.md),
+  [continuing context](templates/docs/CONTINUING.md),
+  [decision records](templates/docs/DECISIONS.md), and an
+  [operations runbook](templates/docs/RUNBOOK.md).
+- A [glossary](docs/GLOSSARY.md) and a guide to
+  [optional extensions](docs/EXTENSIONS.md).
+
+The intended outcome is a repository with clear goals, approved design decisions,
+durable context, safe working practices, and verifiable evidence. The kit does not
+promise that an application is deployable merely because its documents exist.
+
+## What you need
+
+The only core technical prerequisites are:
+
+1. A repository or project directory you want to prepare.
+2. Git, so changes can be reviewed and recovered safely.
+3. An AI coding agent that can read and write files and use Git directly.
+
+No Python, Node.js, application runtime, cloud provider, or technology stack is required
+by the kit itself. If Git is unavailable, the bootstrap workflow stops and explains how
+to obtain it instead of continuing without version control.
+
+## Adopt the kit
+
+1. Give your agent access to this repository and identify the target repository.
+2. Ask it to follow [BOOTSTRAP.md](BOOTSTRAP.md) against that target.
+3. Review the agent's inspection report and answer its plain-language discovery
+   questions about users, goals, constraints, success, and risk.
+4. Review and explicitly approve the proposed design before implementation begins.
+5. Continue through the lifecycle in [docs/SDLC.md](docs/SDLC.md), keeping decisions,
+   verification, and restart context in the target repository.
+
+Bootstrap preserves existing `AGENTS.md` and `CLAUDE.md` files. An agent may propose a
+manual merge for your review, but it must not overwrite or automatically merge existing
+instructions.
+
+## Limits and approval boundaries
+
+V1 does not generate application code, select a stack, automatically install runtime
+plugins, or deploy software. Flux, Superpowers, and the capabilities in
+[optional extensions](docs/EXTENSIONS.md) are separate dependencies; unavailable tools
+must be reported honestly and never described as active.
+
+Expect the agent to pause for explicit approval before deployment or publication,
+destructive actions, purchases, credential handling, external messages, commits and
+other consequential Git operations, or material security and privacy decisions. Design
+approval is required before behavior-changing implementation. A readiness result is not
+deployment permission.
+
+For the full document map, see the [documentation index](docs/README.md).
