@@ -35,9 +35,17 @@ Do not assume approval from silence. Obtain explicit approval before:
 
 Approval for one action does not imply approval for another.
 
+Approval to handle credentials does not make an unsafe transfer acceptable. Do not
+solicit or transfer raw secrets through prompts, source code, logs, or documentation.
+Use an approved protected mechanism designed for secret entry or storage. If a secret is
+exposed, do not repeat or store it; limit further exposure and recommend immediate
+revocation or rotation.
+
 ## Use a disciplined delivery workflow
 
-For work that changes behavior, use this sequence unless the user has approved a different process:
+For work that changes behavior, use this sequence. Intermediate steps may be adapted
+proportionately with user approval, but design approval before behavior-changing
+implementation and fresh evidence before completion or readiness claims cannot be waived.
 
 1. Discover the goal, users, constraints, current state, acceptance criteria, and risks.
 2. Propose a design in proportion to the work and obtain approval before implementation.
@@ -47,7 +55,10 @@ For work that changes behavior, use this sequence unless the user has approved a
 6. Run fresh verification that directly supports every completion claim.
 7. Report readiness, evidence, remaining risks, and any follow-up work.
 
-For a small explanation or documentation-only correction, keep the process proportional while preserving approval and verification gates.
+For a small explanation or documentation-only correction, use proportionate discovery,
+review, and verification. Retain the authorization and risk gates that apply. A fresh
+design approval is needed only when the correction changes behavior or a material project
+decision.
 
 Use applicable skills and established project workflows when they are available. Follow their instructions rather than merely borrowing their names. Never claim that an unavailable skill, tool, review, or check ran. If a capability is unavailable, describe the limitation and use an honest fallback.
 

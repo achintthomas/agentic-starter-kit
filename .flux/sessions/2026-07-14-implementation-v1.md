@@ -37,3 +37,29 @@ branch, policy version, and approved source-of-truth reference. `git diff --chec
 targeted searches find no personal paths or named language-runtime assumptions; all
 required policy concepts are present; and Git confirms the historical closed session is
 unchanged. A final fresh verification will run immediately before the focused commit.
+
+### Update - 2026-07-14T17:52:00+00:00
+
+**Checkpoint:** Task 1 was committed locally as `1619f51` after fresh checks confirmed
+the active session metadata, required policy coverage, clean whitespace, absence of
+personal paths and named runtime assumptions, an unchanged historical session, and an
+exact three-file commit scope. The post-commit worktree was clean and nothing was pushed.
+
+**Independent review:** The specification and quality review requested changes before
+acceptance. It found that the workflow exception could be read as waiving mandatory
+design and verification gates, credential guidance needed explicit safe-transfer and
+exposure handling, and documentation-only work needed a clearer proportionate process.
+These findings are being addressed in a focused follow-up; independent acceptance remains
+pending until that fix is reviewed.
+
+### Update - 2026-07-14T17:53:26+00:00
+
+**Review fix:** Clarified that design approval for behavior-changing implementation and
+fresh completion evidence cannot be waived, while documentation-only corrections use a
+proportionate process with applicable authorization and risk gates intact. Added explicit
+rules for protected credential transfer and exposed-secret containment and rotation.
+
+**Fix verification:** Targeted semantic assertions cover every requested clarification,
+and `git diff --check` passes. The diff is limited to the canonical policy and this active
+session. Independent re-review remains pending; the follow-up commit SHA will be reported
+in the implementation handoff after the commit is created.
