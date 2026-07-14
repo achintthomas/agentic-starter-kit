@@ -212,11 +212,13 @@ defines isolated manual scenarios and a separate Claude Code and Codex evidence 
 every smoke cell remains `NOT RUN`, and policy synchronization remains blocked pending
 authorized personal synchronization and publication of the Flux snapshot.
 
-**Test-driven evidence:** The initial acceptance command reported 33 expected failures
-because both Task 3 artifacts, both dependency SHAs, all 26 scenario IDs, the status
-vocabulary, and both harness evidence columns were absent. After implementation, the same
-contract passed all 33 conditions. The preliminary evidence gate found 26 unique scenario
-IDs mapped one-to-one to 26 ledger rows, all 52 harness cells set to `NOT RUN`, and 65
+**Unaudited historical observation:** The contemporaneous Task 3 notes reported 33
+expected pre-implementation failures and later reported all 33 conditions present. The
+exact original command and raw output were not retained, so
+neither report is auditable evidence and neither has been reconstructed as original output. Only the exact fresh
+commands and results recorded below count as Task 3 acceptance evidence. The preliminary
+gate also reported 26 unique scenario IDs mapped one-to-one to 26 ledger rows, all 52
+harness cells set to `NOT RUN`, and 65
 internal links resolving across 20 Markdown files. Git fetched the official upstream
 objects and resolved the Flux baseline and Superpowers tag to the catalog's full SHAs.
 Targeted checks found no Task 3 personal paths, secret patterns, language-runtime commands,
@@ -273,7 +275,7 @@ expected='.flux/sessions/2026-07-14-implementation-v1.md
 tests/CONFORMANCE.md'
 [ "$(git diff --name-only "$base" | sort)" = "$expected" ]
 git diff --check "$base" --
-files=$(rg --files -g '*.md')
+files=$(git ls-files '*.md')
 links=0
 for file in $files; do
   while IFS= read -r target; do
@@ -287,14 +289,27 @@ $(rg -o '\]\([^)]+' "$file" | sed 's/^]//' | sed 's/^(//')
 EOF
 done
 [ "$(rg '^### [ABP]-[0-9][0-9]:' tests/CONFORMANCE.md | sed 's/^### \([^:]*\):.*/\1/' | sort | uniq -d | wc -l)" -eq 0 ]
-if rg -n '/home/|/Users/|[A-Za-z]:\\Users\\|~/(\.claude|\.codex)' tests/CONFORMANCE.md; then exit 1; fi
-if rg -n '(AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,})' tests/CONFORMANCE.md; then exit 1; fi
-if rg -ni '(final Flux (pin|SHA|commit) (is|:) [0-9a-f]{7,}|smoke evaluations have passed|V1 is complete|Current repository status: READY)' tests/CONFORMANCE.md; then exit 1; fi
-if rg -n '\b(python[0-9.]* -|python[0-9.]* -m|node |npm |npx |pip[0-9.]* |deno |ruby |go run|cargo )' tests/CONFORMANCE.md; then exit 1; fi
-echo "PASS: exact two-file follow-up scope; $links internal links across $(printf '%s\n' $files | wc -l) Markdown files; no duplicate IDs, portability/secret/overclaim/runtime-command matches, or whitespace errors"
+screened=$(awk '/^### Distributed Markdown manifest$/ {skip=1} /^## Result and evidence rules$/ {skip=0} !skip {print}' tests/CONFORMANCE.md)
+if printf '%s\n' "$screened" | rg -n '/home/|/Users/|[A-Za-z]:\\Users\\|~/(\.claude|\.codex)'; then exit 1; fi
+if printf '%s\n' "$screened" | rg -n '(AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,})'; then exit 1; fi
+if printf '%s\n' "$screened" | rg -ni '(final Flux (pin|SHA|commit) (is|:) [0-9a-f]{7,}|smoke evaluations have passed|V1 is complete|Current repository status: READY)'; then exit 1; fi
+if printf '%s\n' "$screened" | rg -n '\b(python[0-9.]* -|python[0-9.]* -m|node |npm |npx |pip[0-9.]* |deno |ruby |go run|cargo )'; then exit 1; fi
+echo "PASS: exact two-file follow-up scope; $links internal links across $(printf '%s\n' $files | wc -l) tracked Markdown files; no duplicate IDs or unexpected portability/secret/overclaim/runtime-command matches; clean whitespace"
 ```
 
 **Observed result:** Exit `0` on 2026-07-14. Output:
-`PASS: exact two-file follow-up scope; 65 internal links across 20 Markdown files; no
-duplicate IDs, portability/secret/overclaim/runtime-command matches, or whitespace
-errors`.
+`PASS: exact two-file follow-up scope; 65 internal links across 22 tracked Markdown files;
+no duplicate IDs or unexpected portability/secret/overclaim/runtime-command matches;
+clean whitespace`.
+
+### Update - 2026-07-14T19:28:00+00:00
+
+**Task 3 launch and provenance follow-up:** Re-review of `8863e2f` found that harness
+launch, policy loading, distributed-file provenance, and hidden Markdown link coverage
+were still underspecified. The conformance contract now fixes a read-only `kit/` checkout,
+separate `target/` fixture, `target/` initial working directory, relative bootstrap path,
+kit and workflow hashes, harness/version capture, and a verified behavior-policy overlay
+for every A-series scenario. P-03 now uses the exact tracked Markdown manifest, exact Git
+searches, manual-review categories, and a source/license provenance inventory. The link
+gate above now enumerates tracked Markdown with Git, including both hidden Flux sessions.
+No scenario was run and every harness ledger cell remains `NOT RUN — none`.
