@@ -16,8 +16,8 @@ extensions guide covers capabilities that are genuinely optional.
 - **Deploy:** place a version into an environment where it can be used.
 - **Design:** an agreed description of the approach, boundaries, and tradeoffs.
 - **Flux:** a workflow dependency required for complete setup; it manages transient
-  progress and restart context. When it is absent, bootstrap installs the latest version
-  resolved from the official upstream source after confirmation. If it remains
+  progress and restart context. When it is absent, the one-time setup installs the latest
+  version resolved from the official upstream source after confirmation. If it remains
   unavailable, report degraded, incomplete setup and do not claim Flux ran. A verified
   official, intact, enabled, discoverable installation is valid without an upstream
   comparison; preserve other existing Flux states for manual follow-up.
@@ -40,11 +40,11 @@ extensions guide covers capabilities that are genuinely optional.
 - **Stack:** the technologies used to build and run a project.
 - **Superpowers:** a workflow dependency required for complete setup; it supports design,
   planning, subagent-driven implementation, TDD, debugging, independent review,
-  verification, and branch completion. When it is absent, bootstrap installs the latest
-  stable release resolved from the official upstream source after confirmation. If it
-  remains unavailable, report the missing workflow rather than imitating it. A verified
-  official, intact, enabled, discoverable installation is valid without an upstream
-  comparison; preserve other existing states for manual follow-up.
+  verification, and branch completion. When it is absent, the one-time setup installs
+  the latest stable release resolved from the official upstream source after
+  confirmation. If it remains unavailable, report the missing workflow rather than
+  imitating it. A verified official, intact, enabled, discoverable installation is valid
+  without an upstream comparison; preserve other existing states for manual follow-up.
 - **TDD:** test-driven development; confirm a test fails before implementing its behavior.
 - **Verification:** fresh evidence that a stated requirement or check is satisfied.
 - **Worktree:** an additional working directory linked to the same Git repository.

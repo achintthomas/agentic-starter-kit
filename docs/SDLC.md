@@ -5,20 +5,22 @@ checkpoints, not bureaucracy: each catches a different kind of expensive mistake
 
 ## 0. Activate the workflow
 
-Begin with the workflow dependency preflight in `BOOTSTRAP.md`. If Flux or Superpowers
-is missing, the agent explains the official sources and proposed user-level changes,
-then asks for one confirmation. The agent installs only the missing dependency or
-dependencies and verifies both dependencies.
+The workflow dependency preflight in `SETUP.md` runs once, at the user level, before any
+project work. If Flux or Superpowers is missing, the agent explains the official sources
+and proposed user-level changes, then asks for one confirmation. The agent installs only
+the missing dependency or dependencies and verifies both dependencies.
 The user does not need to run installation commands.
 
-Bootstrap V1 installs only absent workflow dependencies. A verified official, intact,
-enabled, discoverable installation is valid without an upstream comparison. Bootstrap
+Setup installs only absent workflow dependencies. A verified official, intact,
+enabled, discoverable installation is valid without an upstream comparison. Setup
 preserves modified, differently sourced, unidentified, ambiguous, conflicting, invalid,
 or not-discoverable installations for specific manual follow-up.
 Installation
 files or a receipt are not enough to call the workflow active: the current agent harness
 must discover the installed skill and plugin first. If activation requires a restart,
-report setup as incomplete until discovery succeeds in a new session.
+report setup as incomplete until discovery succeeds in a new session. Once setup succeeds,
+this activation step never needs to run again; the [project entry ritual](../AGENTS.md)
+takes over for each project from there.
 
 ## 1. Discovery: understand the need
 

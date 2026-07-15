@@ -1,17 +1,17 @@
 # Documentation Index
 
-This index covers the starter kit itself and the documents users can adopt in a target
-repository. If you are new to the kit, begin with the [human introduction](../README.md)
-and then ask an agent to follow [the bootstrap workflow](../BOOTSTRAP.md).
+This index covers the starter kit itself and its guides. If you are new to the kit, begin
+with the [human introduction](../README.md) and then ask an agent to follow
+[the one-time setup](../SETUP.md).
 
 ## Root interfaces
 
 - [Human introduction](../README.md) — audience, outcomes, prerequisites, limits, and
   adoption flow.
-- [Bootstrap workflow](../BOOTSTRAP.md) — capability-aware instructions for preparing a
-  user-supplied repository.
+- [One-time setup](../SETUP.md) — capability-aware instructions for installing the policy
+  and workflow dependencies once, at the user level.
 - [Canonical agent policy](../AGENTS.md) — stable collaboration, delivery, safety, and
-  verification rules.
+  verification rules, including the document structure a project should have.
 - [Claude Code adapter](../CLAUDE.md) — a thin pointer to the canonical policy.
 
 ## Guides
@@ -28,17 +28,6 @@ and then ask an agent to follow [the bootstrap workflow](../BOOTSTRAP.md).
 - [Glossary](GLOSSARY.md) — concise definitions of terms used by the kit.
 - [Optional extensions](EXTENSIONS.md) — capability-dependent review, UI, compliance,
   and provider workflows.
-
-## Target-repository templates
-
-- [Project overview](../templates/docs/project-overview.md) — purpose, users, scope,
-  constraints, acceptance criteria, and risk.
-- [Continuing context](../templates/docs/CONTINUING.md) — durable restart and handoff
-  facts.
-- [Decision records](../templates/docs/DECISIONS.md) — dated, history-preserving records
-  of material choices.
-- [Operations runbook](../templates/docs/RUNBOOK.md) — deployment, rollback, migration,
-  backup, monitoring, and incident prompts with approval placeholders.
 
 ## Maintaining this starter kit
 
