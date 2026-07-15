@@ -46,7 +46,7 @@ tasks are complete:
 - **Task 6** (`0684d81`) — `tests/CONFORMANCE.md` is reworked to 12 S-series (one-time
   setup) and 10 B-series (post-setup behavior) scenarios, each defined for Claude Code
   and Codex.
-- **Task 8** — the repository-wide consistency sweep was run and passed at the time
+- **Task 8** — the repository-wide consistency sweep was run and reported pass at the time
   (links resolved, no stale bootstrap-model references outside marked history, no
   runtime requirements, no secrets or personal paths). A later whole-branch final
   review found one broken link in the implementation plan; it has now been fixed.

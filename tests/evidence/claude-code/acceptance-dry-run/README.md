@@ -11,4 +11,6 @@ fixture mismatches).
 
 Canonical scenario records will live at
 `tests/evidence/claude-code/<scenario-id>.md` when formal fixture-based runs occur.
-Until then the ledger cells these records touch remain `NOT RUN — none`.
+Until then the ledger cells these records touch remain `NOT RUN — none`. Once a
+scenario's canonical record exists, move its dry-run record into an archive
+subdirectory here so two evidence files for one scenario never coexist ambiguously.
