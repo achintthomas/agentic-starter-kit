@@ -98,8 +98,10 @@ sources of truth.
   decisions.
 - Completion and deployment-readiness claims require fresh evidence. Readiness is
   reported as `READY`, `READY WITH RISKS`, or `NOT READY`.
-- This rework carries standing commit authorization (no push or publication) recorded in
-  the user decisions in the governing design.
+- This rework carries standing commit authorization (no push or publication), recorded
+  2026-07-15 in the
+  [implementation plan's](superpowers/plans/2026-07-15-one-time-global-setup.md) Global
+  Constraints.
 - V1 does not generate application code, choose a technology stack, install project
   runtime plugins, or deploy software.
 
@@ -159,10 +161,10 @@ Before calling this rework complete:
 - The final worktree is reviewed, documentation reflects actual behavior, and any
   remaining risk is explicitly recorded.
 
-## Remaining risks (credited to review)
+## Remaining risks
 
-These minors were identified during review and are not yet resolved. Track them here
-until a task closes each one:
+These minors were raised by task reviews during the 2026-07-15 rework and are not yet
+resolved. Track them here until a task closes each one:
 
 - `SETUP.md` §3 does not specify halt-vs-continue behavior when verification fails at one
   destination but other destinations remain to process.
