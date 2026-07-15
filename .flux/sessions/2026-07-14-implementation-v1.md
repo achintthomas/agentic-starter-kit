@@ -425,3 +425,27 @@ dry run in an isolated profile that is this rework's acceptance gate) are not st
 No S- or B-series conformance scenario has been executed; the dry-run gate has not run.
 No commit in this rework has been pushed, and no personal or evaluator user-level profile
 has been mutated.
+
+### Update - 2026-07-15 04:34:23 UTC
+
+**Completed:** Task 8 — the repository-wide consistency sweep passed with no changes
+(links resolve, no stale bootstrap references outside marked history, no runtime
+requirements, no secrets or personal paths). Task 9 — the fresh-user acceptance dry run
+passed on Claude Code in an isolated profile: setup reached `Setup complete` (existing
+CLAUDE.md backed up byte-identically and replaced; Codex AGENTS.md created; Flux
+`2b90b56` installed to both harness skill paths; Superpowers v6.1.1 installed and
+enabled via the manifest-discovered `superpowers@superpowers-dev` identifier); refusal
+produced verified zero writes; a repeat run verified as a no-op; and the new-project,
+existing-project, and continuing-project entry-ritual walkthroughs (including docs-only
+and flux-only partial-state subcases) all met their expected observable outcomes under
+the installed policy alone, with every fixture verified untouched where required.
+
+**Evidence:** `tests/evidence/claude-code/` (S-02, S-03, S-04, B-01, B-02, B-03 plus
+the setup receipt); the six matching Claude Code ledger cells in
+`tests/CONFORMANCE.md` now read `PASS` with variances recorded (live official
+upstreams, orchestrator-as-user, simulation-frame subagents); the other 38 cells remain
+`NOT RUN`. `README.md` and `docs/CONTINUING.md` updated with the outcome.
+
+**Pending:** formal fixture-based conformance execution for all remaining cells, formal
+re-runs of the six dry-run-evidenced scenarios, live Codex validation, and any push or
+publication (separate authorization required). Repository remains `NOT READY`.

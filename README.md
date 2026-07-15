@@ -16,16 +16,22 @@ project.
 ## Current repository status: NOT READY
 
 This repository's setup instructions, policy, dependency contract, and conformance
-scenario definitions are available for review, but V1 is not complete and must not yet
-be relied on for a real setup. Still missing:
+scenario definitions are available for review, and a fresh-user acceptance dry run
+passed on Claude Code on 2026-07-15: one-time setup (backup, replace, refusal, and
+repeat no-op paths), plus new-, existing-, and continuing-project behavior in an
+isolated profile, with evidence in [the conformance ledger](tests/CONFORMANCE.md).
+V1 is still not complete and must not yet be relied on for a real setup. Still missing:
 
-- a fresh-user dry run that exercises setup end to end in an isolated profile, and
-- recorded conformance evidence for the setup and post-setup behavior scenarios.
+- formal fixture-based conformance runs (the dry run recorded variances: live official
+  upstreams and an orchestrator playing the user), covering the remaining scenarios on
+  Claude Code, and
+- every Codex scenario: Codex was exercised only at the file-operation level, never as
+  a live agent.
 
 You may review these documents and their safety model now. Do not treat documentation
-review as evidence that setup, dependency installation, or conformance testing has run.
-See [current continuing context](docs/CONTINUING.md) for the verified state and
-remaining work.
+review or the single dry run as full conformance evidence. See
+[current continuing context](docs/CONTINUING.md) for the verified state and remaining
+work.
 
 ## What setup changes
 

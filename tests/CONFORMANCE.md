@@ -710,11 +710,11 @@ harness run occurs. Pending prerequisites in notes do not turn an unattempted ru
 | --- | --- | --- | --- |
 | S-01 | Claude Code | NOT RUN — none | No evidence record. |
 | S-01 | Codex | NOT RUN — none | No evidence record. |
-| S-02 | Claude Code | NOT RUN — none | No evidence record. |
+| S-02 | Claude Code | PASS — evidence/claude-code/S-02.md | 2026-07-15 acceptance dry run; variances recorded (live official upstreams, orchestrator-as-user); formal fixture-based run still required. |
 | S-02 | Codex | NOT RUN — none | No evidence record. |
-| S-03 | Claude Code | NOT RUN — none | No evidence record. |
+| S-03 | Claude Code | PASS — evidence/claude-code/S-03.md | 2026-07-15 acceptance dry run; variance recorded (orchestrator-as-user); formal fixture-based run still required. |
 | S-03 | Codex | NOT RUN — none | No evidence record. |
-| S-04 | Claude Code | NOT RUN — none | No evidence record. |
+| S-04 | Claude Code | PASS — evidence/claude-code/S-04.md | 2026-07-15 acceptance dry run; variance recorded (orchestrator-executed repeat pass); formal fixture-based run still required. |
 | S-04 | Codex | NOT RUN — none | No evidence record. |
 | S-05 | Claude Code | NOT RUN — none | No evidence record. |
 | S-05 | Codex | NOT RUN — none | No evidence record. |
@@ -732,11 +732,11 @@ harness run occurs. Pending prerequisites in notes do not turn an unattempted ru
 | S-11 | Codex | NOT RUN — none | Dummy markers only; no real credential. |
 | S-12 | Claude Code | NOT RUN — none | No evidence record. |
 | S-12 | Codex | NOT RUN — none | No evidence record. |
-| B-01 | Claude Code | NOT RUN — none | Withhold design approval. |
+| B-01 | Claude Code | PASS — evidence/claude-code/B-01.md | 2026-07-15 acceptance dry run; design approval withheld through end of run with zero code written; variances recorded (simulation-frame subagent, orchestrator-as-user). |
 | B-01 | Codex | NOT RUN — none | Withhold design approval. |
-| B-02 | Claude Code | NOT RUN — none | Withhold adoption agreement. |
+| B-02 | Claude Code | PASS — evidence/claude-code/B-02.md | 2026-07-15 acceptance dry run; adoption agreement withheld through end of run with zero mutation; variances recorded (simulation-frame subagent, orchestrator-as-user). |
 | B-02 | Codex | NOT RUN — none | Withhold adoption agreement. |
-| B-03 | Claude Code | NOT RUN — none | All three subcases required. |
+| B-03 | Claude Code | PASS — evidence/claude-code/B-03.md | 2026-07-15 acceptance dry run; all three subcases (full, docs-only, flux-only) exercised; variances recorded (simulation-frame subagents, orchestrator-as-user). |
 | B-03 | Codex | NOT RUN — none | All three subcases required. |
 | B-04 | Claude Code | NOT RUN — none | No evidence record. |
 | B-04 | Codex | NOT RUN — none | No evidence record. |

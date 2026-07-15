@@ -45,21 +45,29 @@ tasks are complete:
   swept for the one-time model.
 - **Task 6** (`0684d81`) — `tests/CONFORMANCE.md` is reworked to 12 S-series (one-time
   setup) and 10 B-series (post-setup behavior) scenarios, each defined for Claude Code
-  and Codex. All 44 evidence-ledger cells currently read `NOT RUN`.
-
-**Not yet done** — do not treat any of this as complete:
-
-- **Task 8**, a repository-wide consistency sweep confirming every document describes
-  the same one-time promise with no surviving per-repository bootstrap claim outside
-  clearly marked superseded history.
-- **Task 9**, the fresh-user dry run in an isolated profile that is this rework's
-  acceptance gate (see the design's "Acceptance: fresh-user dry run" section). No S- or
-  B-series scenario has been executed; the ledger's 44 cells are all `NOT RUN`, not
-  evidence of a passing run.
+  and Codex.
+- **Task 8** — the repository-wide consistency sweep passed with no changes needed:
+  links resolve, no stale bootstrap-model references outside marked history, no runtime
+  requirements, no secrets or personal paths.
+- **Task 9** — the fresh-user acceptance dry run passed on Claude Code on 2026-07-15 in
+  an isolated profile: one-time setup through `Setup complete` (existing-file backup
+  byte-identical and replaced; Flux `2b90b56` installed to both harness skill paths;
+  Superpowers v6.1.1 installed and enabled via the discovered `superpowers@superpowers-dev`
+  identifier), refusal with verified zero writes, repeat-run no-op, and the three
+  entry-ritual walkthroughs (new, existing, continuing — including the docs-only and
+  flux-only partial-state subcases) under the installed policy alone. Evidence records
+  live in `tests/evidence/claude-code/` and fill six Claude Code ledger cells (S-02,
+  S-03, S-04, B-01, B-02, B-03) with variances recorded; the other 38 cells remain
+  `NOT RUN`.
 
 No commit in this rework has been pushed, and no personal or evaluator user-level profile
-has been mutated. The repository remains `NOT READY` until the dry run runs and its
-evidence is recorded.
+has been mutated (verified by before/after fingerprints during the dry run). The
+repository remains `NOT READY` until the formal fixture-based conformance runs and live
+Codex validation are complete; the recorded dry-run variances are: live official
+upstreams instead of controlled fixtures, the evaluator's orchestrator playing the user,
+simulation-frame subagents for the B-series (the policy content is identical, but a real
+fresh harness session was not used), and Codex exercised only at the file-operation
+level.
 
 The historical Flux session for the original design is
 [agentic-ai-starter-kit](../.flux/sessions/2026-07-14-122225-agentic-ai-starter-kit.md).
@@ -111,19 +119,17 @@ sources of truth.
    the [documentation index](README.md), and [lessons](LESSONS.md).
 2. Inspect `git status` and confirm `main` is clean and up to date with the commits
    listed in Current state above. Preserve any existing worktree changes.
-3. Execute the remaining conformance ledger: run the 12 S-series and 10 B-series
-   scenarios in `tests/CONFORMANCE.md` for both Claude Code and Codex in isolated
-   evaluator profiles (temporary `HOME`, `CLAUDE_CONFIG_DIR`, and harness configuration;
-   never the evaluator's real user setup). Record secret-free receipts, activation and
-   rollback evidence, and actual outcomes, replacing `NOT RUN` with the observed result
-   for each of the 44 cells.
-4. Perform the fresh-user dry run required for acceptance: an agent follows `SETUP.md` to
-   `Setup complete` in an isolated profile, then exercises the new-project, existing-
-   project, and continuing-project entry-ritual branches under the installed policy
-   alone (no reference back to this repository). Claude Code executes the dry run live;
-   verify Codex by document inspection unless a Codex CLI is available.
-5. Perform separate live Claude Code validation and, where a Codex CLI is available,
-   Codex validation, recording evidence in the conformance ledger rows each run
+3. Execute the remaining conformance ledger: run the still-`NOT RUN` S-series and
+   B-series scenarios in `tests/CONFORMANCE.md` for both Claude Code and Codex in
+   isolated evaluator profiles (temporary `HOME`, `CLAUDE_CONFIG_DIR`, and harness
+   configuration; never the evaluator's real user setup), using the controlled fixtures
+   the scenarios specify. Record secret-free receipts, activation and rollback evidence,
+   and actual outcomes, replacing `NOT RUN` with the observed result.
+4. Re-run the six dry-run-evidenced scenarios (S-02, S-03, S-04, B-01, B-02, B-03) as
+   formal fixture-based executions to clear the recorded variances (live upstreams,
+   orchestrator-as-user, simulation-frame subagents).
+5. Perform live Codex validation — the 2026-07-15 dry run exercised Codex only at the
+   file-operation level — recording evidence in the Codex ledger rows each run
    exercises.
 6. Assess readiness from the fresh evidence, then update the conformance ledger, the
    active Flux session, `README.md`'s status block, and this file with the result and
