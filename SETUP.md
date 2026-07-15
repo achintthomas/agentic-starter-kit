@@ -106,10 +106,9 @@ restate or alter that behavior here.
   no backup, no replacement.
 - Only **absent** dependencies are installed, and only under the confirmation from
   section 2.
-- A **protected existing** state (modified, differently sourced, unidentified, ambiguous,
-  conflicting, invalid, or not-discoverable) is preserved unchanged. Do not overwrite,
-  merge, or deactivate it. Report `Setup incomplete` and name the specific manual
-  follow-up the catalog requires.
+- Any installation the dependency catalog classifies as **protected existing** is
+  preserved unchanged. Do not overwrite, merge, or deactivate it. Report
+  `Setup incomplete` and name the specific manual follow-up the catalog requires.
 
 Never place credentials in receipts, logs, or rollback state.
 
@@ -151,6 +150,8 @@ If any part of an attempt fails, restore every file that attempt changed:
 
 - If a policy file was replaced, restore it from the backup taken in section 3 and verify
   the restored file is byte-identical to the backup.
+- If a policy file was created at a previously absent destination, remove the created
+  file to restore the absent state and verify the destination is absent again.
 - Roll back dependency changes per [the dependency catalog](docs/DEPENDENCIES.md).
 
 Verify each restoration. If any restoration cannot be proven, stop and report the exact
