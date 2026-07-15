@@ -150,7 +150,9 @@ limitation instead of pretending a choice was made.
 
 ## Approvals and user work in practice
 
-The core's approval gates govern; apply them concretely. The gate on destructive
+The core's approval gates govern; apply them concretely. Consequential Git operations
+include pushing, merging, deleting branches, rewriting history, and cleaning up
+worktrees. The gate on destructive
 actions includes hard-to-reverse operations; the gate on purchases includes creating
 paid resources; the gate on external messages includes making any change in an
 external system. Approval for one action does not imply approval for another: a

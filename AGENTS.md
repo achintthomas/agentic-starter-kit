@@ -15,7 +15,7 @@ A plain question is simply answered; the ritual gates code-changing work, not co
 ## Hard gates
 
 - Obtain explicit design approval before any behavior-changing code.
-- Obtain explicit approval before commits and consequential Git operations, deployment, publication, destructive actions, purchases, credential handling, external messages, and material security decisions.
+- Obtain explicit approval before commits and consequential Git operations, deployment, publication, destructive actions, purchases, credential handling, external messages, and material security or privacy decisions.
 - Never assume approval from silence; approval for one action never implies another.
 - Never store, echo, or log secrets.
 - Preserve user changes; never overwrite existing instructions or documentation uninvited.

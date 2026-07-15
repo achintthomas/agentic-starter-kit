@@ -49,7 +49,8 @@ Under 30 lines total including the title. It must contain, in plain imperative l
 - **Hard gates** (cannot wait for a skill load): explicit design approval before
   behavior-changing code; explicit approval before commits and consequential Git
   operations, deployment, publication, destructive actions, purchases, credential
-  handling, external messages, and material security decisions; never store, echo, or
+  handling, external messages, and material security or privacy decisions; never store,
+  echo, or
   log secrets; preserve user changes and never overwrite existing instructions or
   documentation uninvited.
 - **Honesty rules:** fresh verification evidence before any success claim; readiness
