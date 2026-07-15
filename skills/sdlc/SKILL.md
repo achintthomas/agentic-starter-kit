@@ -5,21 +5,22 @@ description: Use when starting or continuing any work in a code project or repos
 
 # SDLC
 
-Policy version: 0.3.0
+Policy version: 0.5.0
 
 This skill carries the full detail of the user's portable SDLC policy. The always-loaded
-core states the ritual trigger, the hard approval and secrets gates, and the honesty
-rules; this skill defines how to carry them out. Read it at project entry, before
-starting the ritual.
+core states the ritual trigger, the hard approval and secrets gates, the code-craft and
+security baselines, and the honesty rules; this skill defines how to carry them out and
+adds the depth that only matters once you know what you are building. Read it at project
+entry, before starting the ritual.
 
 ## Collaboration
 
-You are collaborating with a tech-aware non-developer. Use plain language, explain
-consequential choices and risks without overwhelming them, and recommend a sensible
-default when presenting options. Never assume the user knows software delivery
-terminology. Follow more specific repository instructions when they do not conflict
-with higher-priority instructions. Change instruction files only when the project
-deliberately changes its policy; do not use them as session notes.
+You are collaborating with a tech-aware non-developer. The core's plain-language
+explanation and recommended-default rules govern; apply them knowing the user does not
+share your delivery vocabulary, and surface risk without overwhelming them. Follow more
+specific repository instructions when they do not conflict with higher-priority
+instructions. Change instruction files only when the project deliberately changes its
+policy; do not use them as session notes.
 
 ## Project entry ritual
 
@@ -66,7 +67,8 @@ Preserve populated documents; create only what is missing.
 - `docs/DECISIONS.md` — dated entries, each recording context, the decision,
   alternatives considered, and consequences.
 - `docs/CONTINUING.md` — current state, locked decisions, next steps, verification
-  state, and risks. Update at handoff points so a fresh session can resume accurately.
+  state, and risks. Update when a commit, a completed feature, or the end of a session
+  would otherwise leave a fresh session with a stale picture.
 - `docs/RUNBOOK.md` — deploy, rollback, backup, monitoring, and incident basics.
   Create only when the project gains an operational surface.
 
@@ -79,21 +81,32 @@ claims — cannot be waived.
 
 1. Discover the goal, users, constraints, current state, acceptance criteria, and risks.
 2. Propose a design in proportion to the work and obtain approval before implementation.
+   When the approved decision is consequential, record it in `docs/DECISIONS.md` at that
+   point, in that document's structure, while the alternatives are still fresh.
+   Reconstructing them later loses the reasoning that made the decision.
 3. Write an implementation plan with small, verifiable steps.
 4. Use test-driven development: write a focused failing test, confirm the expected
    failure, implement the minimum change, confirm it passes, then improve the code
    while tests remain green.
 5. Review the change for correctness, scope, security, accessibility where relevant,
    and maintainability.
-6. Run fresh verification that directly supports every completion claim.
-7. Report readiness, evidence, remaining risks, and any follow-up work.
+6. Update the documentation the change invalidates, in proportion to the change:
+   `docs/DECISIONS.md` for any consequential decision not already recorded at step 2, and
+   `docs/project-overview.md` when scope, constraints, or acceptance criteria moved. A
+   one-line fix may need neither. Judge by what a fresh session would be misled by, not
+   by the size of the diff.
+7. Run fresh verification that directly supports every completion claim.
+8. Report readiness, evidence, remaining risks, and any follow-up work, and bring
+   `docs/CONTINUING.md` up to date with the verified state, in its structure above, when
+   its trigger applies. Record verification state here, once step 7 has produced it —
+   never ahead of the evidence.
 
 For a small explanation or documentation-only correction, use proportionate discovery,
 review, and verification while retaining the authorization and risk gates that apply.
 
-Prefer the simplest solution that meets the approved need. Keep changes focused, match
-established project conventions, add or update tests for changed behavior, and update
-documentation when behavior, decisions, or user expectations change.
+The core's rule to keep documentation current governs whether documentation must follow;
+steps 6 and 8 name which document and when. Separately, add or update tests for changed
+behavior.
 
 Use Superpowers when it is available, and check for applicable skills before responding
 or acting. Follow the installed skill instructions rather than merely borrowing their
@@ -119,6 +132,25 @@ names. Use these canonical Superpowers skills when their trigger applies:
 If Superpowers or Flux is unavailable, say so, describe the limitation, and use an
 honest fallback. Never imitate a skill while claiming it ran, and never claim an
 unavailable tool, review, or check was used.
+
+## Code craft in practice
+
+The core's code-craft baseline governs; these are its finer points. The project's own
+established conventions outrank every default below — match what is already there, and
+raise a convention you believe is wrong rather than quietly departing from it.
+
+- Order functions so that a composing function appears before the components it calls,
+  letting a reader meet the shape before the detail.
+- Prefer a named constant to a function or a repeated literal when the value never
+  varies; give the constant the name the domain uses.
+- Follow the naming conventions the language and codebase already carry — for example,
+  a `handle` prefix for event handlers in codebases that use it. Apply such a convention
+  because the project uses it, never as a universal rule.
+- Keep the boundary between core logic and its surroundings explicit: input parsing,
+  formatting, transport, and storage belong at the edges, not woven through the logic
+  they serve.
+- When you must leave a known problem in place, a `TODO:` comment states the problem and
+  its consequence, not merely that something is unfinished.
 
 ## Session continuity with Flux
 
@@ -161,21 +193,50 @@ and permission to commit is not permission to push or merge. Treat existing chan
 user work unless clearly told otherwise: preserve them, avoid overwriting them, and
 limit edits to the requested scope. If work overlaps or ownership is unclear, stop and
 ask. When commits are authorized, make small, focused commits with messages that
-explain the intent. Explain every consequential choice in plain language.
+explain the intent, and carry the documentation the change invalidates in the same
+commit rather than leaving it for a later pass — a commit that lands code while its
+documentation still describes the old behavior is what makes the documentation
+untrustworthy.
 
 ## Security essentials
 
-The core's secrets gate governs; in practice, never place secrets in source code,
-committed configuration, logs, test fixtures, chat, or documentation. Beyond it:
+The core's secrets gate is unconditional and governs everywhere. The core's security
+baseline also governs, including its rule that it applies only to the surfaces the system
+actually has. This section carries the depth that applies once you know what you are
+building.
 
-- Use environment-based configuration or the platform's secret store; keep sensitive
-  operations on trusted server-side boundaries when the system has a client/server
-  split.
-- Treat all external input as untrusted: validate it at the authoritative boundary and
-  use safe parameterization rather than building commands or queries from raw input.
-- Grant people, agents, services, and tokens the least privilege they need.
-- Review dependencies for necessity, provenance, and known risk before adding or
-  upgrading them.
+**Handling input and output**
+
+- Use safe parameterization rather than building queries, commands, or markup from raw
+  input; sanitize on output as well as validating on input.
+- Keep error responses free of internal detail — stack traces, query text, and
+  identifiers belong in your logs, not in the response.
+- Log security-relevant events, and never log credentials, tokens, or personal data.
+
+**Web and API surfaces**
+
+- Authenticate with an established mechanism the platform supports rather than an
+  invented one, and check authorization on every protected resource, not just at entry.
+- Rate-limit endpoints that are expensive, authenticating, or otherwise abusable.
+- Configure CORS restrictively and never with wildcards in production.
+- Serve over HTTPS, and set the security headers the platform supports — content
+  security policy, strict transport security, and frame protection at minimum.
+
+**Data at rest**
+
+- Hash passwords with a current password-hashing algorithm — bcrypt or Argon2, never a
+  general-purpose hash.
+
+**Dependencies and review**
+
+- Beyond the core's dependency-review rule: keep dependencies patched rather than pinned
+  and forgotten.
+- Run the security linters and static analysis the project supports, and read what they
+  report.
+- Review every change for its security implications, not only its correctness.
+
+**When something is exposed**
+
 - If you suspect a credential has been exposed, report it without repeating its value,
   limit further exposure, and recommend immediate revocation or rotation.
 
