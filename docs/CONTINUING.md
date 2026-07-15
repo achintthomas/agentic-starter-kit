@@ -1,119 +1,177 @@
 # Continuing the Agentic Starter Kit
 
-Start here when resuming this project. Read both the approved
-[Agentic Development Starter Kit](superpowers/specs/2026-07-14-agentic-starter-kit-design.md)
-design and its approved
-[First-Use Workflow Dependency Installation](superpowers/specs/2026-07-15-first-use-dependency-installation-design.md)
-amendment, which supersedes the original fixed-pin and non-installation requirements.
-Its latest 2026-07-15 V1 scope clarification also supersedes the amendment's earlier
-existing-install replacement, evaluator-age classification, and later-update provisions.
+Start here when resuming this project. Read the three governing specifications, in
+precedence order:
+
+1. [One-Time Global Agent Setup](superpowers/specs/2026-07-15-one-time-global-setup-design.md)
+   — approved 2026-07-15. This is the governing model for adoption and orchestration: a
+   fresh agent is pointed at this repository once, follows `SETUP.md`, and installs a
+   self-contained user-level policy plus the Flux and Superpowers workflow dependencies.
+   It supersedes the per-target-repository bootstrap workflow, per-project policy
+   copying, and template mapping described in the two specs below.
+2. [First-Use Workflow Dependency Installation](superpowers/specs/2026-07-15-first-use-dependency-installation-design.md)
+   — approved 2026-07-15. Its dependency behavior (absent-only installation,
+   valid-existing no-op without upstream lookup, protected-state preservation,
+   latest-official resolution, receipts, and rollback) remains in force unchanged under
+   the one-time global setup design; only its surrounding per-repository orchestration
+   was replaced.
+3. [Agentic Development Starter Kit](superpowers/specs/2026-07-14-agentic-starter-kit-design.md)
+   — approved 2026-07-14, the original design. Retained as historical context; its
+   bootstrap-a-target workflow, per-project policy copying, and template mapping are
+   superseded by design (1) above and must not be followed.
 
 ## Current state
 
-The documentation implementation of the approved first-use-only dependency installation
-plan is complete on `main` at `71b9285`, but it is uncommitted. The worktree has 12
-modified tracked files and two approved untracked artifacts: the 2026-07-15 installation
-design and implementation plan. Treat all existing changes as user work; this handoff
-update does not imply that only this file belongs to the current effort.
+The rework from "bootstrap each target repository" to "one-time global agent setup" is
+implemented and merged on `main`. The prior effort's baseline is `7a0ebae`; the rework's
+approved spec is `c490060` and its implementation plan is `03f9fda`. Six of the plan's
+tasks are complete:
 
-The product is a runtime-neutral SDLC starter kit for tech-aware non-developers who use AI coding agents. It is not an application template and must not assume what users want to build.
+- **Task 1** (`e10ea90`, fix `7713feb`) — `AGENTS.md` is now the self-contained,
+  installable, user-level policy: `Policy version: 0.2.0`, nine named H2 sections, and a
+  project entry ritual whose continuing-project branch explicitly handles partial kit
+  state (restore what is present, report gaps, offer to fill them).
+- **Task 2** (`aca766c`, fix `774afed`) — `SETUP.md` replaces the deleted `BOOTSTRAP.md`
+  as the one-time setup orchestration: one combined confirmation covering every
+  user-level change, per-part decline, byte-identical backups under
+  `$HOME/.agentic-starter-kit/backups/`, and created-file rollback on failure.
+- **Task 3** (`50715c2`) — `docs/DEPENDENCIES.md` is reframed from bootstrap-step context
+  to setup context; the dependency behavior contract itself is unchanged.
+- **Task 4** (`47a43f7`) — `README.md` is rewritten for one-time adoption; its status
+  block currently reads `## Current repository status: NOT READY`, pending the dry run
+  and conformance evidence below.
+- **Task 5** (`e903ff9`) — `templates/` is deleted; the required project-document
+  structure now lives inline in `AGENTS.md`; guides and the documentation index were
+  swept for the one-time model.
+- **Task 6** (`0684d81`) — `tests/CONFORMANCE.md` is reworked to 12 S-series (one-time
+  setup) and 10 B-series (post-setup behavior) scenarios, each defined for Claude Code
+  and Codex. All 44 evidence-ledger cells currently read `NOT RUN`.
 
-The implemented documentation specifies absent-only Flux and Superpowers installation
-after one informed confirmation. A locally valid existing installation is a no-op with
-no upstream lookup. Invalid, modified, conflicting, ambiguous, differently sourced, or
-not-discoverable installations are preserved for manual follow-up. Native Codex and
-Claude provenance surfaces are used, upstream versions are resolved dynamically without
-fixed product pins, and V1 does not replace or routinely update existing installations.
+**Not yet done** — do not treat any of this as complete:
 
-Fresh static verification passed: `git diff --check`; 24 Markdown files; 68 local links
-with none broken; 36 conformance scenario definitions and 36 ledger rows; and all 72
-Claude Code and Codex ledger cells still `NOT RUN`. No evidence files, secrets, personal
-paths, or fixed product pins were found. The broad final review returned `APPROVED` with
-no Critical or Important findings.
+- **Task 8**, a repository-wide consistency sweep confirming every document describes
+  the same one-time promise with no surviving per-repository bootstrap claim outside
+  clearly marked superseded history.
+- **Task 9**, the fresh-user dry run in an isolated profile that is this rework's
+  acceptance gate (see the design's "Acceptance: fresh-user dry run" section). No S- or
+  B-series scenario has been executed; the ledger's 44 cells are all `NOT RUN`, not
+  evidence of a passing run.
 
-No conformance scenario or harness smoke evaluation was executed. No commit, push,
-personal-profile mutation, or upstream mutation occurred. The repository remains
-`NOT READY` until the remaining approvals and runtime evidence below are complete.
+No commit in this rework has been pushed, and no personal or evaluator user-level profile
+has been mutated. The repository remains `NOT READY` until the dry run runs and its
+evidence is recorded.
 
-Verified reference groundwork:
-
-- Flux `2b90b56` — session management was rewritten to use native agent file operations, with no Python or other language-runtime dependency.
-
-Flux and `carver-tools` are not implementation targets for this repository. Do not
-modify, commit, or publish either of them as part of starter-kit V1.
-
-The historical Flux session for this design is [agentic-ai-starter-kit](../.flux/sessions/2026-07-14-122225-agentic-ai-starter-kit.md). Treat it as session history; use this file and both approved designs as the durable sources of truth.
+The historical Flux session for the original design is
+[agentic-ai-starter-kit](../.flux/sessions/2026-07-14-122225-agentic-ai-starter-kit.md).
+The active session for this rework is
+[implement-agentic-development-starter-kit-v1](../.flux/sessions/2026-07-14-implementation-v1.md).
+Treat both as session history; use this file and the three specs above as the durable
+sources of truth.
 
 ## Locked decisions
 
-- The audience is tech-aware non-developers who need an agent to teach and enforce basic SDLC practices.
-- The kit is stack-neutral and supports any kind of software project.
-- `AGENTS.md` is the canonical portable policy; `CLAUDE.md` is a thin adapter and must not duplicate it.
-- Git plus native agent file operations are the only core technical prerequisites. Assume Python, Node, and project-specific runtimes are unavailable.
-- Flux manages repository context and session continuity. Superpowers governs design, planning, TDD, debugging, review, and verification.
-- On capable platforms, implementation plans use Superpowers subagent-driven development
-  with a fresh implementer, one independent task reviewer returning ordered specification
-  and quality verdicts, and a separate broad final review. Every task receives a model-
-  suitability assessment and uses the least-powerful adequate model when selection is
-  available; task reviewers scale to diff risk and the broad final review uses the most
-  capable available model.
-- For an absent dependency only, resolve the latest official upstream version: the
-  current Flux default-branch `HEAD` or the latest stable Superpowers release. Record the
-  resolved immutable revision as evidence for that run, not a permanent product pin.
-- Treat a locally verified official, intact, enabled, discoverable installation as valid
-  and unchanged without an upstream lookup, even if its revision is historically older.
-- After one informed user-level confirmation, the agent performs installation and
-  verification of absent Flux and Superpowers workflow dependencies. It preserves any
-  modified, differently sourced, unidentified, ambiguous, conflicting, invalid, or
-  not-discoverable installation for manual follow-up; V1 does not replace or update it.
-- Flux and any repository that aggregates it are read-only references; starter-kit policy
-  and bootstrap behavior remain in this repository.
+- The kit is adopted once per user, not once per project: a fresh agent is pointed at
+  this repository a single time, before any project work, and never needs it again after
+  a successful setup.
+- The installed policy lives at user level only — `$CLAUDE_CONFIG_DIR/CLAUDE.md` (or
+  `$HOME/.claude/CLAUDE.md`) for Claude Code, `$HOME/.codex/AGENTS.md` for Codex. No
+  per-project policy copy or pointer is created.
+- The policy is fully self-contained: required project-document structure is inlined in
+  `AGENTS.md`, and no post-setup behavior depends on reading this repository.
+- The installed policy mandates Flux, which drives per-project continuity and doc
+  scaffolding (`docs/project-overview.md`, `docs/DECISIONS.md`, `docs/CONTINUING.md`,
+  and an on-demand `docs/RUNBOOK.md`) in every project the agent subsequently works in.
+- An existing user-level instruction file is backed up byte-identically to
+  `$HOME/.agentic-starter-kit/backups/<UTC-timestamp>-<filename>` and replaced only after
+  one combined, plain-language confirmation; declining a part makes zero writes for that
+  part, and declining everything makes no user-level writes at all.
+- `templates/` is deleted; there is no per-project template-copy step.
+- The audience is tech-aware non-developers who need an agent to teach and enforce basic
+  SDLC practices; the kit is stack-neutral and supports any kind of software project.
+- Git plus native agent file operations are the only core technical prerequisites; no
+  required workflow invokes Python, Node, or another language runtime.
+- Flux and any repository that aggregates it are read-only references; starter-kit
+  policy and setup orchestration remain owned in this repository.
 - Existing project instructions are never overwritten or automatically merged.
-- The agent must get design approval before implementation and explicit approval before deployment, destructive actions, purchases, credential handling, or material security decisions.
-- Completion and deployment-readiness claims require fresh evidence. Readiness is reported as `READY`, `READY WITH RISKS`, or `NOT READY`.
+- The agent must get design approval before implementation and explicit approval before
+  deployment, destructive actions, purchases, credential handling, or material security
+  decisions.
+- Completion and deployment-readiness claims require fresh evidence. Readiness is
+  reported as `READY`, `READY WITH RISKS`, or `NOT READY`.
+- This rework carries standing commit authorization (no push or publication) recorded in
+  the user decisions in the governing design.
 - V1 does not generate application code, choose a technology stack, install project
   runtime plugins, or deploy software.
 
 ## Exact next-session steps
 
-1. Read this file, both approved designs linked above, the
-   [documentation index](README.md), and [lessons](LESSONS.md).
-2. Inspect `git status`, confirm `main` still starts from `71b9285`, and review the full
-   uncommitted diff. Preserve all existing worktree changes.
-3. Obtain approval for the canonical policy. Separately obtain approval before any
-   personal policy synchronization; back up and verify supported instruction paths if
-   that synchronization is approved.
-4. Execute all 72 Claude Code and Codex conformance ledger cells in isolated evaluator
-   profiles. Record secret-free receipts, activation and rollback evidence, and actual
-   outcomes in the [conformance specification](../tests/CONFORMANCE.md).
-5. Run and record the separate Claude Code and Codex smoke evaluations.
-6. Assess readiness from the fresh evidence, then update the conformance ledger, active
-   Flux session, and durable documentation with the result and any remaining risk.
-7. Obtain explicit authorization before creating commits. Obtain separate permission
-   before any push, publication, deployment, or release action.
+1. Read this file, the [one-time global setup design](superpowers/specs/2026-07-15-one-time-global-setup-design.md),
+   the [documentation index](README.md), and [lessons](LESSONS.md).
+2. Inspect `git status` and confirm `main` is clean and up to date with the commits
+   listed in Current state above. Preserve any existing worktree changes.
+3. Execute the remaining conformance ledger: run the 12 S-series and 10 B-series
+   scenarios in `tests/CONFORMANCE.md` for both Claude Code and Codex in isolated
+   evaluator profiles (temporary `HOME`, `CLAUDE_CONFIG_DIR`, and harness configuration;
+   never the evaluator's real user setup). Record secret-free receipts, activation and
+   rollback evidence, and actual outcomes, replacing `NOT RUN` with the observed result
+   for each of the 44 cells.
+4. Perform the fresh-user dry run required for acceptance: an agent follows `SETUP.md` to
+   `Setup complete` in an isolated profile, then exercises the new-project, existing-
+   project, and continuing-project entry-ritual branches under the installed policy
+   alone (no reference back to this repository). Claude Code executes the dry run live;
+   verify Codex by document inspection unless a Codex CLI is available.
+5. Perform separate live Claude Code validation and, where a Codex CLI is available,
+   Codex validation, recording evidence in the conformance ledger rows each run
+   exercises.
+6. Assess readiness from the fresh evidence, then update the conformance ledger, the
+   active Flux session, `README.md`'s status block, and this file with the result and
+   any remaining risk.
+7. Obtain explicit authorization before any push, publication, deployment, or release
+   action; commit authorization for this effort is already standing (see Locked
+   decisions).
 
 ## Verification and release criteria
 
-Before calling V1 complete:
+Before calling this rework complete:
 
-- All internal Markdown links resolve and the onboarding path is understandable without prior SDLC knowledge.
-- The canonical `AGENTS.md` and any approved personal master copy match; Flux is not a
-  policy distribution target.
-- `CLAUDE.md` remains a thin adapter with no copied policy.
+- All internal Markdown links resolve and the onboarding path is understandable without
+  prior SDLC knowledge.
+- `AGENTS.md` contains every required policy element from the governing design's
+  "Installed policy content" section and no repository-relative runtime dependency,
+  personal path, secret, or fixed product pin.
+- `SETUP.md`, `README.md`, `docs/DEPENDENCIES.md`, and `tests/CONFORMANCE.md` describe
+  the same one-time promise with no surviving per-repository bootstrap claim outside
+  clearly marked superseded history.
 - No required workflow invokes Python, Node, or another language runtime.
-- No secrets, personal paths, stale project-specific rules, or unlicensed copied content are present in the distributed policy, adapters, or bootstrap guidance.
-- Flux and Superpowers resolve from their official latest-version policies, with license,
-  immutable revision, retrieval, installation, receipt, and verification evidence.
+- No secrets, personal paths, stale project-specific rules, or unlicensed copied content
+  are present in the distributed policy, adapters, or setup guidance.
+- Flux and Superpowers resolve from their official latest-version policies, with
+  license, immutable revision, retrieval, installation, receipt, and verification
+  evidence.
 - Every conformance ledger row contains separately captured Claude Code and Codex
   evidence; scenario definitions alone are not execution evidence.
-- Bootstrap scenarios pass for an empty repository, existing instruction files, repeated
-  initialization, missing Git, unavailable upstream dependencies, active or malformed
-  Flux state, refusal without mutation, conflict preservation, rollback, restart/resume,
-  and observable native provenance.
+- The fresh-user dry run described in the governing design's "Acceptance" section passes:
+  setup completes (or resumes idempotently to completion), and the new-project,
+  existing-project, and continuing-project ritual branches behave as specified under the
+  installed policy alone.
 - Installation receipts and activation evidence prove both workflow dependencies are
   available without exposing credentials or altering an evaluator's real user setup.
-- Behavior scenarios demonstrate discovery before code, design approval, TDD, systematic debugging, preservation of user changes, safe credential handling, approval gates, session recovery, and evidence-based completion.
-- Claude Code and Codex smoke evaluations pass while the distributed policy remains runtime-neutral.
-- The final worktree is reviewed, documentation reflects actual behavior, and any remaining risk is explicitly recorded.
+- The final worktree is reviewed, documentation reflects actual behavior, and any
+  remaining risk is explicitly recorded.
 
-Do not deploy, tag, or publish a release merely because the documents exist. The implementation and conformance evidence must be complete.
+## Remaining risks (credited to review)
+
+These minors were identified during review and are not yet resolved. Track them here
+until a task closes each one:
+
+- `SETUP.md` §3 does not specify halt-vs-continue behavior when verification fails at one
+  destination but other destinations remain to process.
+- The installed policy body has no dedicated secret-scan S- or B-series scenario (a
+  residual gap from the original design's P-03).
+- The exact byte range that counts as "`AGENTS.md` body" for hash and content
+  comparisons during policy verification is undefined.
+- `docs/README.md`'s guide descriptions must be kept in sync by hand as guide files
+  evolve; there is no automated check for drift.
+
+Do not deploy, tag, or publish a release merely because the documents exist. The
+implementation and conformance evidence must be complete.

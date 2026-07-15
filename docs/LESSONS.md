@@ -23,3 +23,8 @@
   enabled, discoverable installation as valid without querying upstream; preserve other
   existing states for manual follow-up instead of building V1 replacement or upgrade
   machinery.
+- A kit whose value is recurring per-project behavior belongs in always-loaded,
+  user-level instructions, not in a per-repository bootstrap document: a target
+  repository's `BOOTSTRAP.md` was a one-time, per-project ritual that did not travel with
+  the user to the next repository, while a user-level policy file installed once loads
+  automatically in every project the user's agent touches afterward.

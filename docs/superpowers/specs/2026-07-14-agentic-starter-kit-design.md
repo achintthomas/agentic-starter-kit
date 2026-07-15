@@ -1,8 +1,18 @@
 # Agentic Development Starter Kit
 
+> **Superseded for adoption and orchestration:** [One-Time Global Agent Setup](2026-07-15-one-time-global-setup-design.md)
+> is the governing design for how this kit is adopted and orchestrated. It replaces this
+> design's per-target-repository bootstrap workflow, per-project policy copying, and
+> target-repository template mapping (`BOOTSTRAP.md`, `templates/`) with a one-time,
+> user-level setup (`SETUP.md`). This document remains historical context; do not follow
+> its bootstrap-a-target instructions.
+>
 > **Approved amendment:** [First-Use Workflow Dependency Installation](2026-07-15-first-use-dependency-installation-design.md)
 > supersedes this design's original fixed dependency pins and non-installation
-> requirements. The requirements below incorporate that amendment.
+> requirements. The requirements below incorporate that amendment. Its dependency
+> behavior — absent-only installation, valid-existing no-op, protected-state
+> preservation, latest-official resolution, receipts, and rollback — remains in force
+> under the one-time global setup design above; only its surrounding orchestration moved.
 
 ## Summary
 

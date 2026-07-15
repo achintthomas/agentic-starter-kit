@@ -1,5 +1,13 @@
 # First-Use Workflow Dependency Installation
 
+> **Superseded for adoption and orchestration:** [One-Time Global Agent Setup](2026-07-15-one-time-global-setup-design.md)
+> is the governing design for how this kit is adopted and orchestrated. It replaces the
+> per-target-repository `BOOTSTRAP.md` flow this amendment describes with a one-time,
+> user-level `SETUP.md` flow. The dependency behavior defined here — absent-only
+> installation, valid-existing no-op without upstream lookup, protected-state
+> preservation, latest-official resolution, receipts, and rollback — remains in force
+> unchanged; only its surrounding orchestration moved into the one-time setup.
+
 ## V1 scope clarification — 2026-07-15
 
 The user clarified that this kit targets nontechnical users without an existing agent

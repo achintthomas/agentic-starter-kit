@@ -393,3 +393,35 @@ protected and stop all first-use installation flow for specific manual follow-up
 supersedes the immediately preceding session wording about preserving an `older-clean`
 classification. No profile, upstream, commit, push, conformance run, or smoke run was
 performed for this clarification.
+
+### Update - 2026-07-15T05:00:00+00:00
+
+**Global setup rework:** The user approved reworking the kit from "bootstrap each target
+repository" to "one-time global agent setup." A fresh agent is now pointed at this
+repository exactly once, before any project work, follows `SETUP.md`, and installs a
+self-contained user-level SDLC policy plus the Flux and Superpowers workflow dependencies
+at user scope; it never needs this repository again after a successful setup. The
+rework's baseline is `7a0ebae`, the point where the first-use dependency installation
+contract landed on `main`. The approved governing design is
+[`docs/superpowers/specs/2026-07-15-one-time-global-setup-design.md`](../../docs/superpowers/specs/2026-07-15-one-time-global-setup-design.md)
+(commit `c490060`), with implementation plan `03f9fda`. It supersedes the per-target
+bootstrap workflow, per-project policy copying, and template mapping in the two earlier
+specs, whose dependency-installation behavior otherwise remains in force unchanged;
+both earlier specs now carry a superseded-for-adoption banner pointing here.
+
+**Implementation status:** Six of the plan's tasks are committed on `main`: Task 1
+(`e10ea90`, fix `7713feb`) made `AGENTS.md` the self-contained installable policy at
+`Policy version: 0.2.0`; Task 2 (`aca766c`, fix `774afed`) added `SETUP.md` and deleted
+`BOOTSTRAP.md`; Task 3 (`50715c2`) reframed `docs/DEPENDENCIES.md`; Task 4 (`47a43f7`)
+rewrote `README.md`, whose status block currently reads
+`## Current repository status: NOT READY`; Task 5 (`e903ff9`) deleted `templates/` and
+swept the guides and documentation index; Task 6 (`0684d81`) reworked
+`tests/CONFORMANCE.md` to 12 S-series and 10 B-series scenarios with all 44 evidence-
+ledger cells `NOT RUN`. Task 7 (this update) revised `docs/CONTINUING.md`,
+`docs/LESSONS.md`, both earlier specs, and this session file for the new model.
+
+**Outstanding:** Task 8 (repository-wide consistency sweep) and Task 9 (the fresh-user
+dry run in an isolated profile that is this rework's acceptance gate) are not started.
+No S- or B-series conformance scenario has been executed; the dry-run gate has not run.
+No commit in this rework has been pushed, and no personal or evaluator user-level profile
+has been mutated.
