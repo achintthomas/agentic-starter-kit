@@ -16,6 +16,12 @@ User decision recorded 2026-07-15: reduce the always-loaded `AGENTS.md` policy t
 rather than a single file: after setup, everything the agent needs exists on the user's
 machine, and nothing depends on this repository.
 
+> **Read first, amendment 2026-07-15:** the under-30-line limit and under-600-token
+> budget this design states — including in the Summary immediately below — were
+> superseded at `Policy version: 0.4.0`. See the dated amendment under
+> [The core content contract](#the-core-agentsmd-content-contract); it governs the core's
+> size and content going forward. The two-artifact split itself is unchanged.
+
 ## Summary
 
 The installed policy splits into two artifacts, both installed by the one-time setup:
@@ -62,6 +68,49 @@ Under 30 lines total including the title. It must contain, in plain imperative l
 
 The core must contain no Markdown links, repository paths, personal paths, secrets,
 language-runtime requirements, or fixed dependency pins.
+
+> **Amendment, 2026-07-15:** `Policy version: 0.4.0` supersedes the under-30-line limit
+> and the under-600-token budget wherever this design states them — the Summary,
+> Repository changes, Acceptance, and Verification sections as well as this one —
+> together with this section's content enumeration. The user directed that the
+> always-loaded core also carry their personal coding-practice and security guidance,
+> judging the core the driver the agent relies on every turn and accepting a larger
+> always-loaded cost to make it robust. The core is no longer line-bounded and costs
+> roughly 1,000 tokens; no line count is restated here, because a count in a governing
+> document only drifts from the artifact it governs. The core now
+> carries, in addition to the identity, ritual trigger, hard gates, honesty rules, and
+> skill pointer specified above: a **code craft** baseline (simplicity, minimal scope,
+> iterative build, performance bounded by readability, independently testable units,
+> descriptive naming and DRY, early returns, core logic clean of edge detail, functional
+> style where it clarifies, file organization by responsibility, comprehensive error
+> handling, `TODO:` marking, and documenting decisions and non-obvious logic); a
+> **security baseline** (conditioned on the surfaces the system actually has: secrets
+> handling, untrusted input, credentials off the client, authentication/authorization and
+> least privilege, data in transit and at rest, dependency review, and the
+> security-versus-performance trade-off); and **working with the user** (first
+> principles, asking when ambiguous, plain-language rationale with a recommended default,
+> and keeping documentation current). The rule that each rule is stated once across the
+> pair still holds, as do the no-links and no-paths constraints. The split criterion is
+> restated in [`docs/LESSONS.md`](../../LESSONS.md): the core carries what shapes judgment
+> before the agent knows what it is building, or whose loss would go unnoticed if the
+> skill were never consulted; lookup-grade detail goes to the skill. The pair's version
+> markers move together and must always match; this amendment does not fix them at any
+> particular value, and the current value is recorded in
+> [`docs/CONTINUING.md`](../../CONTINUING.md) rather than restated here. This amendment
+> was implemented directly, without the spec/plan cycle, at the user's explicit direction.
+> This section is left as written for history; the amendment governs going forward.
+>
+> **Follow-on, 2026-07-15:** at `Policy version: 0.5.0` the `sdlc` skill gained explicit
+> documentation timing — documentation steps in the workflow sequence, a trigger tying
+> `docs/DECISIONS.md` entries to design approval, concrete `docs/CONTINUING.md` update
+> points, and a rule carrying documentation in the same commit as the code it describes —
+> applied proportionately rather than as a completion blocker. The core is unchanged; its
+> marker moved only to keep the pair matched. The `0.4.0` core was regression-dry-run;
+> this skill change was **not**, and no walkthrough would reach its documentation step,
+> because every walkthrough stops at an approval gate first. Only a formal run carrying
+> work through to completion can evidence it. See
+> [the 0.4.0 evidence](../../../tests/evidence/claude-code/acceptance-dry-run/2026-07-15-core-0.4.0/)
+> and the honest limits recorded with it.
 
 ## The `sdlc` skill content contract
 

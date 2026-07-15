@@ -155,6 +155,14 @@ an always-loaded instruction file.
 > ritual procedures and the four document structures) and all of items 3-5 (workflow
 > discipline, the Flux mandate, and subagent/model right-sizing). This section is left
 > as written for history; the amendment governs going forward.
+>
+> **Follow-on, 2026-07-15:** `Policy version: 0.4.0` supersedes this amendment's core/skill
+> mapping as well. The core is no longer under 30 lines and now carries code-craft,
+> security-baseline, and user-collaboration content beyond items 1, 2 (trigger), and 6-7.
+> See the amendment to the core content contract in
+> [Progressive-Disclosure Policy Split](2026-07-15-progressive-disclosure-policy-design.md),
+> which governs the split going forward. Items 1-7 above remain required and are still
+> carried across the same two artifacts.
 
 ## Installation mechanics
 

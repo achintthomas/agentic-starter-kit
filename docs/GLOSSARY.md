@@ -32,8 +32,8 @@ extensions guide covers capabilities that are genuinely optional.
 - **Migration:** a controlled change to stored data or infrastructure.
 - **Observability:** evidence from logs, metrics, traces, and health signals about behavior.
 - **One-time setup:** the single agent-executed pass, via `SETUP.md`, that installs the
-  user-level policy — the compact core plus the `sdlc` skill — and workflow dependencies;
-  never repeated per project.
+  user-level policy — the always-loaded core plus the `sdlc` skill — and workflow
+  dependencies; never repeated per project.
 - **Project entry ritual:** the installed policy's classification of any repository as
   new, existing, or continuing, and the actions each requires.
 - **Remote:** another Git repository used to exchange commits.
@@ -52,8 +52,8 @@ extensions guide covers capabilities that are genuinely optional.
   without an upstream comparison; preserve other existing states for manual follow-up.
 - **TDD:** test-driven development; confirm a test fails before implementing its behavior.
 - **User-level policy:** the SDLC policy installed at the user level so it applies in
-  every project. It is a core-plus-skill pair: a compact always-loaded core in the
-  agent's user-level instruction file, and an `sdlc` skill in the agent's personal-skill
+  every project. It is a core-plus-skill pair: an always-loaded core in the agent's
+  user-level instruction file, and an `sdlc` skill in the agent's personal-skill
   location that carries the full workflow detail loaded on demand.
 - **Verification:** fresh evidence that a stated requirement or check is satisfied.
 - **Worktree:** an additional working directory linked to the same Git repository.

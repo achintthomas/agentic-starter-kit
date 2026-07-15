@@ -29,10 +29,16 @@
   the user to the next repository, while a user-level policy file installed once loads
   automatically in every project the user's agent touches afterward.
 - An always-loaded policy pays its full token cost in every session, whether or not that
-  session needs it: keep the always-loaded core limited to triggers, hard gates, and
-  honesty rules, and move procedure detail — entry-ritual steps, document structures,
-  workflow sequencing — into an on-demand skill installed at setup, so the detail loads
-  only in sessions that do project work.
+  session needs it, so procedure detail — entry-ritual steps, document structures,
+  workflow sequencing — belongs in an on-demand skill installed at setup, loading only in
+  sessions that do project work. But minimizing the core is the wrong objective, and
+  aiming at a line count invites the wrong split. Two things decide what the core must
+  carry: whether the rule shapes judgment before the agent knows what it is building, and
+  whether its loss would go unnoticed if the skill were never consulted — a dry run
+  proved a skill can go undiscovered. Rules meeting either test stay in the core even at a
+  real token cost; lookup detail needed only once the work is known goes to the skill. The
+  core's true budget is attention, not tokens: a gate competing with a page of style
+  advice is a weaker gate.
 - A verification gate whose hits are judged acceptable must be recorded as "hit,
   accepted, because…", never reported as clean; a later review treats the mismatch
   between the gate's output and the record as a false claim.

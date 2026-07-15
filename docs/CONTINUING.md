@@ -6,8 +6,11 @@ precedence order:
 1. [Progressive-Disclosure Policy Split](superpowers/specs/2026-07-15-progressive-disclosure-policy-design.md)
    — approved 2026-07-15. This is a targeted amendment to design (2) below: where that
    design says the installed policy is a single self-contained always-loaded file, this
-   design takes precedence and splits it into an under-30-line core (`AGENTS.md`,
-   `Policy version: 0.3.0`) plus an on-demand `sdlc` personal skill installed at setup.
+   design takes precedence and splits it into an always-loaded core (`AGENTS.md`) plus an
+   on-demand `sdlc` personal skill installed at setup. Read that spec's core content
+   contract together with its dated 2026-07-15 amendment: the policy pair has since moved
+   on (currently `Policy version: 0.5.0`), and the amendment — not the original contract —
+   states what the core carries and what it costs.
    Everything else in design (2) — the one-time adoption model, setup orchestration,
    backup/replace and refusal semantics, dependency behavior, project entry ritual
    semantics, and conformance approach — remains in force unchanged. "Self-contained"
@@ -133,6 +136,91 @@ effort has been pushed. The 0.3.0 split is implemented and regression-validated;
 repository remains `NOT READY` pending formal fixture-based conformance runs and live
 Codex validation, as before.
 
+### Core absorbs personal coding-practice and security guidance (later effort, 2026-07-15)
+
+Later the same day, the user asked the installed policy to absorb the coding-practice and
+security guidance carried in their personal global instructions, so that guidance holds
+even in a session where the `sdlc` skill fails to load. `AGENTS.md` moved to
+`Policy version: 0.4.0`, gaining `## Code craft`, `## Security baseline`, and
+`## Working with the user` sections; `skills/sdlc/SKILL.md` moved to the matching
+`0.4.0` marker, gaining a `## Code craft in practice` section and a much deeper
+`## Security essentials` section, with duplicated wording trimmed so the core states each
+rule once. The rationale: the user judged the always-loaded core to be the robust driver
+the agent relies on every turn, and accepted a larger core (roughly 1,000 tokens) to
+carry coding-practice and security judgment that must be present even if the skill fails
+to load — a risk the split effort's Task 7 B-02 attempt-1 finding above had already shown
+was real, when a simulation frame that omitted harness-style skill surfacing left the
+skill undiscovered.
+
+This change was implemented directly, at the user's explicit direction, without the
+spec-and-plan cycle the two efforts above followed. The core content contract in the
+progressive-disclosure spec, which mandated an under-30-line core, is superseded by a
+dated amendment on that spec rather than a rewrite of it; a follow-on note retires the
+now-stale core/skill mapping in the one-time-setup spec's own amendment.
+
+At the user's direction the regression dry run was then repeated against `0.4.0`
+(evidence in
+[`tests/evidence/claude-code/acceptance-dry-run/2026-07-15-core-0.4.0/`](../tests/evidence/claude-code/acceptance-dry-run/2026-07-15-core-0.4.0/)):
+the setup passes (backup+replace of both the policy file and a different-content skill
+directory, refusal with zero writes, repeat no-op) and all five behavior walkthroughs
+(new; existing first contact; continuing full, docs-only, and flux-only) met their
+outcomes from the larger core, with the `sdlc` skill consulted in every walkthrough and
+zero fixture mutation. The expanded required-core-element verification was exercised at
+both policy destinations. Two variances are specific to that run: dependencies were
+copied from an existing local installation rather than installed from live official
+upstreams (the `0.4.0` change does not amend the dependency contract, which the
+policy-split run exercised against live upstreams the same day), and one walkthrough's
+inspection command was declined by the sandbox mid-run, narrowing that subcase's restore
+evidence. It was not a formal scenario run; every ledger cell remains `NOT RUN`. No
+commit from this change has been pushed; the repository remains `NOT READY`.
+
+Two findings from that run are worth carrying forward. The new core content proved live
+rather than merely installed: the existing-project walkthrough independently found a real
+XSS in its fixture and tied it to the requested export feature, and three walkthroughs
+applied the security baseline's conditioning clause by declining to manufacture a surface
+the project lacked. Separately, a pre-existing inconsistency surfaced — the core
+classifies continuing projects partly on `.flux/` state and this repository uses `.flux/`,
+but the installed Flux commands describe session state at `.claude/.sessions/`. It did not
+affect classification in any subcase and predates `0.4.0`, so it is not a regression, but
+the two paths should be reconciled; it is recorded in Exact next-session steps below.
+
+### Documentation timing added to the skill (later effort, 2026-07-15)
+
+The user asked whether the policy actually tells an agent to document code changes at the
+right moments — particularly at feature completion and before commits. It did not. The
+skill defined the four document structures well, but the workflow sequence contained no
+documentation step at all; `docs/DECISIONS.md` had a structure and no trigger; and
+`docs/CONTINUING.md`'s trigger was the undefined phrase "update at handoff points".
+Nothing connected documentation to the commit gate.
+
+The `0.4.0` change had made this worse. The skill's workflow section previously ended
+with "update documentation when behavior, decisions, or user expectations change". The
+0.4.0 review correctly flagged it as duplicating the core's new
+keep-documentation-current rule, and it was deleted — but it was the only documentation
+touchpoint in the workflow sequence, so the deletion took that count from one to zero.
+The duplication call was right; the fix should have replaced the restatement with the
+timing the core cannot express, not removed it. The `0.4.0` regression dry run did not
+catch this because every walkthrough stops at an approval gate long before the workflow
+reaches its documentation step.
+
+At `Policy version: 0.5.0` the skill now: records a consequential decision in
+`docs/DECISIONS.md` at design approval, while the alternatives are still fresh; carries
+documentation steps in the workflow sequence — one for `docs/DECISIONS.md` and
+`docs/project-overview.md` after review, and one for `docs/CONTINUING.md` at the
+readiness report, which lands after verification so that verification state is never
+recorded ahead of the evidence that supports it; conditions the `docs/CONTINUING.md`
+trigger on whether a commit, a completed feature, or a session end would otherwise leave
+a fresh session with a stale picture; and requires documentation to travel in the same
+commit as the code it describes. The user chose **proportionate** rather than blocking: a
+one-line fix may need no documentation update, and the agent judges by what a fresh
+session would be misled by, not by diff size. The core is unchanged at `0.5.0`; its
+marker moved only to keep the pair matched, since setup verifies the two together by
+version.
+
+Not dry-run validated, and a re-run would not help: no walkthrough reaches the workflow's
+documentation steps, because every walkthrough stops at an approval gate first. Only a
+formal run that carries work through to completion can evidence it.
+
 The historical Flux session for the original design is
 [agentic-ai-starter-kit](../.flux/sessions/2026-07-14-122225-agentic-ai-starter-kit.md).
 The active session for this rework is
@@ -151,12 +239,13 @@ sources of truth.
   `$HOME/.claude/skills/sdlc` for Claude Code, `$HOME/.agents/skills/sdlc` for Codex). No
   per-project policy copy or pointer is created.
 - "Self-contained" now describes the installed user-level *state* as a pair, not a
-  single file: the under-30-line `AGENTS.md` core (triggers, hard approval and secrets
-  gates, honesty rules, and a pointer to the skill) plus the `sdlc` skill (the full
+  single file: the `AGENTS.md` core (the entry-ritual trigger, the hard approval and
+  secrets gates, the code-craft and security baselines, the user-collaboration rules,
+  the honesty rules, and a pointer to the skill) plus the `sdlc` skill (the full
   entry-ritual procedures, the four required project-document structures, workflow and
-  Superpowers mandates, Flux continuity, and subagent/model right-sizing). Required
-  project-document structure is inlined in the `sdlc` skill, not the core. No post-setup
-  behavior depends on reading this repository.
+  Superpowers mandates, Flux continuity, subagent/model right-sizing, and the deeper
+  code-craft and security detail). Required project-document structure is inlined in the
+  `sdlc` skill, not the core. No post-setup behavior depends on reading this repository.
 - The installed policy mandates Flux, which drives per-project continuity and doc
   scaffolding (`docs/project-overview.md`, `docs/DECISIONS.md`, `docs/CONTINUING.md`,
   and an on-demand `docs/RUNBOOK.md`) in every project the agent subsequently works in.
@@ -199,7 +288,13 @@ sources of truth.
    dry-run evidence is at
    [`tests/evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/`](../tests/evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/).
    Both verify the installed core-plus-`sdlc`-skill pair together, not `AGENTS.md` alone.
-4. Execute the remaining conformance ledger: run the still-`NOT RUN` S-series and
+4. Reconcile the Flux state path: the core classifies a continuing project partly on
+   `.flux/` state and this repository uses `.flux/`, but the installed Flux commands
+   describe session state at `.claude/.sessions/`. Determine which is current for the
+   pinned Flux revision, then correct whichever of the core, the `sdlc` skill, or this
+   repository's own layout is wrong. Surfaced by the 0.4.0 regression dry run; it did not
+   affect classification there, and it predates 0.4.0.
+5. Execute the remaining conformance ledger: run the still-`NOT RUN` S-series and
    B-series scenarios in `tests/CONFORMANCE.md` for both Claude Code and Codex in
    isolated evaluator profiles (temporary `HOME`, `CLAUDE_CONFIG_DIR`, and harness
    configuration; never the evaluator's real user setup), using the controlled fixtures
@@ -207,16 +302,16 @@ sources of truth.
    (version markers and required elements for each). Record secret-free receipts,
    activation and rollback evidence, and actual outcomes, replacing `NOT RUN` with the
    observed result.
-5. Re-run the six dry-run-evidenced scenarios (S-02, S-03, S-04, B-01, B-02, B-03) as
+6. Re-run the six dry-run-evidenced scenarios (S-02, S-03, S-04, B-01, B-02, B-03) as
    formal fixture-based executions to clear the recorded variances (live upstreams,
    orchestrator-as-user, simulation-frame subagents).
-6. Perform live Codex validation — the 2026-07-15 dry run exercised Codex only at the
+7. Perform live Codex validation — the 2026-07-15 dry run exercised Codex only at the
    file-operation level — recording evidence in the Codex ledger rows each run
    exercises.
-7. Assess readiness from the fresh evidence, then update the conformance ledger, the
+8. Assess readiness from the fresh evidence, then update the conformance ledger, the
    active Flux session, `README.md`'s status block, and this file with the result and
    any remaining risk.
-8. Obtain explicit authorization before any push, publication, deployment, or release
+9. Obtain explicit authorization before any push, publication, deployment, or release
    action; commit authorization for this effort is already standing (see Locked
    decisions).
 
@@ -226,8 +321,8 @@ Before calling this rework complete:
 
 - All internal Markdown links resolve and the onboarding path is understandable without
   prior SDLC knowledge.
-- The compact core (`AGENTS.md`, under 30 lines) and the `sdlc` skill together contain
-  every required policy element from the governing design's "Installed policy content"
+- The always-loaded core (`AGENTS.md`) and the `sdlc` skill together contain every
+  required policy element from the governing design's "Installed policy content"
   section; the core contains no repository-relative runtime dependency,
   personal path, secret, or fixed product pin.
 - `SETUP.md`, `README.md`, `docs/DEPENDENCIES.md`, and `tests/CONFORMANCE.md` describe

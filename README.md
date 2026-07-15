@@ -26,14 +26,25 @@ variances recorded alongside the evidence in
 (the main ones: live official upstreams instead of controlled fixtures, the
 orchestrator playing the user, simulated fresh sessions rather than live ones, and
 per-scenario fixture mismatches). Later the same day, after the policy was split into
-the under-30-line core plus the installed `sdlc` skill, a regression dry run repeated
-the same setup passes and walkthroughs from the compact core with no behavior
-regression (evidence in
+an always-loaded core plus the installed `sdlc` skill, a regression dry run repeated
+the same setup passes and walkthroughs from that core (`Policy version: 0.3.0`) with no
+behavior regression (evidence in
 [`2026-07-15-policy-split/`](tests/evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/),
-including one instructive skill-discovery finding and its resolution). Neither was a
-formal scenario run; all [conformance ledger](tests/CONFORMANCE.md) cells remain
-`NOT RUN`. V1 is still not complete and must not yet be relied on for a real setup.
-Still missing:
+including one instructive skill-discovery finding and its resolution). The core and the
+`sdlc` skill then absorbed the user's coding-practice and security guidance and moved to
+`Policy version: 0.4.0`, and a third regression dry run repeated the setup passes and all
+five behavior walkthroughs against that larger core, again with no behavior regression
+(evidence in
+[`2026-07-15-core-0.4.0/`](tests/evidence/claude-code/acceptance-dry-run/2026-07-15-core-0.4.0/)).
+That run carries two variances the earlier ones did not: dependencies were sourced from an
+existing local installation rather than live official upstreams, and one walkthrough's
+inspection command was declined mid-run. The `sdlc` skill has since gained explicit
+documentation timing and the pair moved to `Policy version: 0.5.0`; no dry run has
+exercised that step, and none would have, because every walkthrough stops at an approval
+gate well before the workflow reaches it — only a formal run that carries work through to
+completion can evidence it. None of the three dry runs was a formal scenario run; all
+[conformance ledger](tests/CONFORMANCE.md) cells remain `NOT RUN`. V1 is still not
+complete and must not yet be relied on for a real setup. Still missing:
 
 - formal fixture-based conformance runs on Claude Code, including fresh re-runs of the
   six dry-run scenarios (S-02, S-03, S-04, B-01, B-02, B-03) to clear their recorded
@@ -49,9 +60,10 @@ work.
 ## What setup changes
 
 Setup makes changes only at the user level on your machine, never inside a project
-repository. The policy itself is installed in two parts: a compact, always-loaded core
-plus an on-demand `sdlc` skill that carries the full workflow detail, so everyday context
-stays small and the detail loads only when project work begins. It:
+repository. The policy itself is installed in two parts: an always-loaded core that
+carries the stable rules the agent needs on every turn, plus an on-demand `sdlc` skill
+that carries the full workflow detail, so the deeper procedural detail loads only when
+project work begins. It:
 
 - Installs the SDLC policy core from this repository's [`AGENTS.md`](AGENTS.md) into each
   detected agent's user-level instruction file, so the policy loads automatically in
