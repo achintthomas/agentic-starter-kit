@@ -97,9 +97,9 @@ in a repository:
   including risks; **propose** SDLC adoption (scaffold missing docs, initialize Flux)
   and proceed only on agreement; never overwrite existing instruction files or
   documentation.
-- **Continuing project** (kit-style docs and `.flux/` present): restore context from
+- **Continuing project** (kit-style docs or `.flux/` state present, fully or in part): restore context from
   continuing documentation and the Flux session, report current state and next steps,
-  and resume the established workflow.
+  and resume the established workflow. When only part of that state exists, the agent restores from what is present, reports the gaps, and offers to create the missing pieces before resuming.
 
 The ritual is proportionate: for a trivial question the agent answers; the ritual gates
 code-changing work, not conversation.

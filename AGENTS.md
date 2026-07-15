@@ -27,11 +27,12 @@ When starting work in a repository, classify it and act accordingly.
 - Propose SDLC adoption (scaffold missing documents, initialize Flux) and proceed only on agreement.
 - Never overwrite existing instruction files or documentation.
 
-**Continuing project** — kit-style docs and `.flux/` present:
+**Continuing project** — kit-style project documents or `.flux/` state present (fully or in part):
 
 - Restore context from `docs/CONTINUING.md` and the active Flux session.
 - Report current state and next steps.
 - Resume the established workflow.
+- When only part of that state exists, restore context from what is present, report what is missing, and offer to create the missing pieces before resuming.
 
 The ritual is proportionate: it gates code-changing work, not conversation. Answer a trivial question directly.
 
