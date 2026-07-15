@@ -43,19 +43,28 @@ work.
 ## What setup changes
 
 Setup makes changes only at the user level on your machine, never inside a project
-repository. It:
+repository. The policy itself is installed in two parts: a compact, always-loaded core
+plus an on-demand `sdlc` skill that carries the full workflow detail, so everyday context
+stays small and the detail loads only when project work begins. It:
 
-- Installs the SDLC policy from this repository's [`AGENTS.md`](AGENTS.md) into each
+- Installs the SDLC policy core from this repository's [`AGENTS.md`](AGENTS.md) into each
   detected agent's user-level instruction file, so the policy loads automatically in
   every project:
   - Claude Code: `$CLAUDE_CONFIG_DIR/CLAUDE.md` when `CLAUDE_CONFIG_DIR` is set,
     otherwise `$HOME/.claude/CLAUDE.md`.
   - Codex: `$HOME/.codex/AGENTS.md`.
+- Installs the `sdlc` skill from this repository's [`skills/sdlc/`](skills/sdlc/SKILL.md)
+  into each harness's personal-skill location, alongside the core:
+  - Claude Code: `$CLAUDE_CONFIG_DIR/skills/sdlc` when `CLAUDE_CONFIG_DIR` is set,
+    otherwise `$HOME/.claude/skills/sdlc`.
+  - Codex: `$HOME/.agents/skills/sdlc`.
 - Installs Flux and Superpowers when they are absent, into each harness's own skill and
   plugin locations, following [the dependency catalog](docs/DEPENDENCIES.md). A valid
   existing installation is left untouched.
-- Backs up any file it replaces to
-  `$HOME/.agentic-starter-kit/backups/<UTC-timestamp>-<filename>` first, and writes its
+- Backs up any policy file it replaces to
+  `$HOME/.agentic-starter-kit/backups/<UTC-timestamp>-<filename>` first, and any `sdlc`
+  skill directory it replaces to
+  `$HOME/.agentic-starter-kit/backups/<UTC-timestamp>-sdlc/` first, and writes its
   installation receipts under `$HOME/.agentic-starter-kit/`.
 
 Before making any change, the agent presents **one combined confirmation** listing every

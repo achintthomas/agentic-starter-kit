@@ -27,8 +27,8 @@ targeted checks pass; and the final change is understood. Then assess:
 - incident triage, containment, communication, recovery, and learning; and
 - known risks, dependencies, costs, and required approvals.
 
-Use the runbook document structure defined in [the installed policy](../AGENTS.md) to
-record operational details.
+Use the runbook document structure defined in [the sdlc skill](../skills/sdlc/SKILL.md),
+installed alongside [the policy core](../AGENTS.md), to record operational details.
 Mark irrelevant items with a reason rather than pretending they were tested.
 
 An agent may prepare deployment configuration, migration plans, checklists, and rollback

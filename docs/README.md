@@ -10,8 +10,10 @@ with the [human introduction](../README.md) and then ask an agent to follow
   adoption flow.
 - [One-time setup](../SETUP.md) — capability-aware instructions for installing the policy
   and workflow dependencies once, at the user level.
-- [Canonical agent policy](../AGENTS.md) — stable collaboration, delivery, safety, and
-  verification rules, including the document structure a project should have.
+- [Canonical agent policy](../AGENTS.md) — the compact, always-loaded core: stable
+  collaboration, delivery, safety, and verification rules.
+- [SDLC skill](../skills/sdlc/SKILL.md) — full SDLC workflow detail installed at setup;
+  the root `AGENTS.md` is the compact always-loaded core.
 - [Claude Code adapter](../CLAUDE.md) — a thin pointer to the canonical policy.
 
 ## Guides
