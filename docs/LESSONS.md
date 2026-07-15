@@ -28,3 +28,8 @@
   repository's `BOOTSTRAP.md` was a one-time, per-project ritual that did not travel with
   the user to the next repository, while a user-level policy file installed once loads
   automatically in every project the user's agent touches afterward.
+- An always-loaded policy pays its full token cost in every session, whether or not that
+  session needs it: keep the always-loaded core limited to triggers, hard gates, and
+  honesty rules, and move procedure detail — entry-ritual steps, document structures,
+  workflow sequencing — into an on-demand skill installed at setup, so the detail loads
+  only in sessions that do project work.

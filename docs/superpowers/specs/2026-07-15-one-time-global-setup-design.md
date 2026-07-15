@@ -144,6 +144,18 @@ The policy must not reference files in this repository, personal paths, or
 harness-specific commands as runtime requirements, and must stay lean enough to serve as
 an always-loaded instruction file.
 
+> **Amendment, 2026-07-15:** the
+> [Progressive-Disclosure Policy Split](2026-07-15-progressive-disclosure-policy-design.md)
+> design supersedes this section's single-file packaging. The content above (items 1-7)
+> is unchanged and still required, but it now splits across two installed artifacts
+> instead of living entirely in `AGENTS.md`: an under-30-line core carries item 1
+> (identity), only the classification/ritual *trigger* from item 2, and all of items 6-7
+> (safety and approval gates, evidence-based completion), plus a pointer to the skill; a
+> new `sdlc` personal skill carries the rest of item 2 (the per-classification entry-
+> ritual procedures and the four document structures) and all of items 3-5 (workflow
+> discipline, the Flux mandate, and subagent/model right-sizing). This section is left
+> as written for history; the amendment governs going forward.
+
 ## Installation mechanics
 
 ### Harness targets

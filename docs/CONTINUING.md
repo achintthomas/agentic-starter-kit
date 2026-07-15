@@ -1,24 +1,35 @@
 # Continuing the Agentic Starter Kit
 
-Start here when resuming this project. Read the three governing specifications, in
+Start here when resuming this project. Read the four governing specifications, in
 precedence order:
 
-1. [One-Time Global Agent Setup](superpowers/specs/2026-07-15-one-time-global-setup-design.md)
+1. [Progressive-Disclosure Policy Split](superpowers/specs/2026-07-15-progressive-disclosure-policy-design.md)
+   — approved 2026-07-15. This is a targeted amendment to design (2) below: where that
+   design says the installed policy is a single self-contained always-loaded file, this
+   design takes precedence and splits it into an under-30-line core (`AGENTS.md`,
+   `Policy version: 0.3.0`) plus an on-demand `sdlc` personal skill installed at setup.
+   Everything else in design (2) — the one-time adoption model, setup orchestration,
+   backup/replace and refusal semantics, dependency behavior, project entry ritual
+   semantics, and conformance approach — remains in force unchanged. "Self-contained"
+   now describes the installed user-level *state* (core + skill together), not a single
+   file.
+2. [One-Time Global Agent Setup](superpowers/specs/2026-07-15-one-time-global-setup-design.md)
    — approved 2026-07-15. This is the governing model for adoption and orchestration: a
    fresh agent is pointed at this repository once, follows `SETUP.md`, and installs a
    self-contained user-level policy plus the Flux and Superpowers workflow dependencies.
    It supersedes the per-target-repository bootstrap workflow, per-project policy
-   copying, and template mapping described in the two specs below.
-2. [First-Use Workflow Dependency Installation](superpowers/specs/2026-07-15-first-use-dependency-installation-design.md)
+   copying, and template mapping described in the two specs below, and its
+   policy-packaging decision is amended by design (1) above.
+3. [First-Use Workflow Dependency Installation](superpowers/specs/2026-07-15-first-use-dependency-installation-design.md)
    — approved 2026-07-15. Its dependency behavior (absent-only installation,
    valid-existing no-op without upstream lookup, protected-state preservation,
    latest-official resolution, receipts, and rollback) remains in force unchanged under
    the one-time global setup design; only its surrounding per-repository orchestration
    was replaced.
-3. [Agentic Development Starter Kit](superpowers/specs/2026-07-14-agentic-starter-kit-design.md)
+4. [Agentic Development Starter Kit](superpowers/specs/2026-07-14-agentic-starter-kit-design.md)
    — approved 2026-07-14, the original design. Retained as historical context; its
    bootstrap-a-target workflow, per-project policy copying, and template mapping are
-   superseded by design (1) above and must not be followed.
+   superseded by design (2) above and must not be followed.
 
 ## Current state
 
@@ -74,11 +85,43 @@ simulation-frame subagents for the B-series (the policy content is identical, bu
 fresh harness session was not used), and Codex exercised only at the file-operation
 level.
 
+### Progressive-disclosure policy split (later effort, 2026-07-15)
+
+After the above rework merged, the user asked to cut the always-loaded policy under 30
+lines with no behavior regression. This is a separate, later effort with its own spec
+and plan and its own Task numbering (distinct from Tasks 1-9 above): approved spec
+`9b6d5fe` (design (1) above), implementation plan `e1d5ba2`. Four of its seven tasks are
+merged on `main`:
+
+- **Task 1** (`d6bd17d`, fix `8c281ac`) — `AGENTS.md` is now the 29-line core at
+  `Policy version: 0.3.0`; the full procedural detail moved to a new
+  `skills/sdlc/SKILL.md` personal skill; the privacy gate and named Git operations were
+  restored in the follow-up fix.
+- **Task 2** (`bb11cb8`) — `SETUP.md` installs and verifies the core-plus-skill pair;
+  skill backup and rollback are symmetric with the core's; `docs/DEPENDENCIES.md` marks
+  the `sdlc` skill as kit content, not a third-party dependency.
+- **Task 3** (`841b440`) — `README.md`, the documentation index, `docs/GLOSSARY.md`, and
+  `DEPLOYMENT-READINESS.md` were swept to describe the core-plus-skill pair.
+- **Task 4** (`229be19`) — `tests/CONFORMANCE.md` scenario definitions now verify the
+  pair (core version/elements plus skill presence and matching version marker); the
+  ledger and prior dry-run evidence records were left untouched.
+- **Task 5** (this update) — this file, `docs/LESSONS.md`, the one-time-global-setup
+  spec's amendment pointer, and this Flux session record the split and its
+  cross-references.
+
+Still ahead, and not yet done: **Task 6** (repository-wide consistency sweep — link,
+version-string, and stale-"single-file"-wording gates) and **Task 7** (the regression
+dry run, this effort's acceptance goal gate — the design's "Acceptance: regression dry
+run" section, exercising the pair the same way the 2026-07-15 dry run above exercised
+the single file). All 44 conformance ledger cells remain `NOT RUN`; no commit from this
+effort has been pushed. Do not treat the 0.3.0 split as complete or the repository as
+`READY` until Tasks 6 and 7 close.
+
 The historical Flux session for the original design is
 [agentic-ai-starter-kit](../.flux/sessions/2026-07-14-122225-agentic-ai-starter-kit.md).
 The active session for this rework is
 [implement-agentic-development-starter-kit-v1](../.flux/sessions/2026-07-14-implementation-v1.md).
-Treat both as session history; use this file and the three specs above as the durable
+Treat both as session history; use this file and the four specs above as the durable
 sources of truth.
 
 ## Locked decisions
@@ -87,10 +130,17 @@ sources of truth.
   this repository a single time, before any project work, and never needs it again after
   a successful setup.
 - The installed policy lives at user level only — `$CLAUDE_CONFIG_DIR/CLAUDE.md` (or
-  `$HOME/.claude/CLAUDE.md`) for Claude Code, `$HOME/.codex/AGENTS.md` for Codex. No
+  `$HOME/.claude/CLAUDE.md`) for Claude Code, `$HOME/.codex/AGENTS.md` for Codex — plus
+  the `sdlc` personal skill (`$CLAUDE_CONFIG_DIR/skills/sdlc` or
+  `$HOME/.claude/skills/sdlc` for Claude Code, `$HOME/.agents/skills/sdlc` for Codex). No
   per-project policy copy or pointer is created.
-- The policy is fully self-contained: required project-document structure is inlined in
-  `AGENTS.md`, and no post-setup behavior depends on reading this repository.
+- "Self-contained" now describes the installed user-level *state* as a pair, not a
+  single file: the under-30-line `AGENTS.md` core (triggers, hard approval and secrets
+  gates, honesty rules, and a pointer to the skill) plus the `sdlc` skill (the full
+  entry-ritual procedures, the four required project-document structures, workflow and
+  Superpowers mandates, Flux continuity, and subagent/model right-sizing). Required
+  project-document structure is inlined in the `sdlc` skill, not the core. No post-setup
+  behavior depends on reading this repository.
 - The installed policy mandates Flux, which drives per-project continuity and doc
   scaffolding (`docs/project-overview.md`, `docs/DECISIONS.md`, `docs/CONTINUING.md`,
   and an on-demand `docs/RUNBOOK.md`) in every project the agent subsequently works in.
@@ -120,26 +170,35 @@ sources of truth.
 
 ## Exact next-session steps
 
-1. Read this file, the [one-time global setup design](superpowers/specs/2026-07-15-one-time-global-setup-design.md),
+1. Read this file, the [progressive-disclosure policy split design](superpowers/specs/2026-07-15-progressive-disclosure-policy-design.md),
+   the [one-time global setup design](superpowers/specs/2026-07-15-one-time-global-setup-design.md),
    the [documentation index](README.md), and [lessons](LESSONS.md).
 2. Inspect `git status` and confirm `main` is clean and up to date with the commits
    listed in Current state above. Preserve any existing worktree changes.
-3. Execute the remaining conformance ledger: run the still-`NOT RUN` S-series and
+3. Finish the progressive-disclosure effort first: run Task 6's repository-wide
+   consistency sweep (link, version-string, and stale-"single-file"-wording gates) in
+   the [implementation plan](superpowers/plans/2026-07-15-progressive-disclosure-policy.md),
+   then Task 7's regression dry run — the design's "Acceptance: regression dry run"
+   goal gate. Both tasks verify the installed core-plus-`sdlc`-skill pair together, not
+   `AGENTS.md` alone.
+4. Execute the remaining conformance ledger: run the still-`NOT RUN` S-series and
    B-series scenarios in `tests/CONFORMANCE.md` for both Claude Code and Codex in
    isolated evaluator profiles (temporary `HOME`, `CLAUDE_CONFIG_DIR`, and harness
    configuration; never the evaluator's real user setup), using the controlled fixtures
-   the scenarios specify. Record secret-free receipts, activation and rollback evidence,
-   and actual outcomes, replacing `NOT RUN` with the observed result.
-4. Re-run the six dry-run-evidenced scenarios (S-02, S-03, S-04, B-01, B-02, B-03) as
+   the scenarios specify. Formal runs must verify both the core and the `sdlc` skill
+   (version markers and required elements for each). Record secret-free receipts,
+   activation and rollback evidence, and actual outcomes, replacing `NOT RUN` with the
+   observed result.
+5. Re-run the six dry-run-evidenced scenarios (S-02, S-03, S-04, B-01, B-02, B-03) as
    formal fixture-based executions to clear the recorded variances (live upstreams,
    orchestrator-as-user, simulation-frame subagents).
-5. Perform live Codex validation — the 2026-07-15 dry run exercised Codex only at the
+6. Perform live Codex validation — the 2026-07-15 dry run exercised Codex only at the
    file-operation level — recording evidence in the Codex ledger rows each run
    exercises.
-6. Assess readiness from the fresh evidence, then update the conformance ledger, the
+7. Assess readiness from the fresh evidence, then update the conformance ledger, the
    active Flux session, `README.md`'s status block, and this file with the result and
    any remaining risk.
-7. Obtain explicit authorization before any push, publication, deployment, or release
+8. Obtain explicit authorization before any push, publication, deployment, or release
    action; commit authorization for this effort is already standing (see Locked
    decisions).
 

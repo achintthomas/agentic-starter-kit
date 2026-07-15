@@ -478,3 +478,35 @@ evidence honesty:
   swept for consistency.
 
 The repository remains `NOT READY`.
+
+### Update - 2026-07-15T06:30:00+00:00
+
+**Progressive-disclosure policy split, Task 5 (continuity docs and amendment
+cross-references):** after the one-time-global-setup rework above merged, the user
+approved a follow-on goal — cut the always-loaded policy under 30 lines with no
+behavior regression — via approved spec `9b6d5fe` and implementation plan `e1d5ba2`.
+Tasks 1-4 of that plan are already merged: Task 1 (`d6bd17d`, fix `8c281ac`) split
+`AGENTS.md` down to a 29-line `Policy version: 0.3.0` core and moved the relocated
+detail into a new `skills/sdlc/SKILL.md`; Task 2 (`bb11cb8`) wired the skill into
+`SETUP.md` and `docs/DEPENDENCIES.md` as kit content with symmetric backup/rollback;
+Task 3 (`841b440`) swept `README.md`, the documentation index, `docs/GLOSSARY.md`, and
+`DEPLOYMENT-READINESS.md`; Task 4 (`229be19`) updated `tests/CONFORMANCE.md` scenario
+definitions to verify the core-plus-skill pair, leaving the ledger and prior dry-run
+evidence untouched.
+
+This update (Task 5) recorded the split in the continuity layer: `docs/CONTINUING.md`
+now lists the progressive-disclosure design as governing-spec item 1 — an amendment to
+the one-time-global-setup design's policy-packaging decision only, with everything
+else in that design still in force — and its Current state, Locked decisions
+("self-contained" now means the installed core-plus-skill state), and Exact
+next-session steps sections were updated accordingly; `docs/LESSONS.md` gained one
+lesson on keeping the always-loaded core to triggers, gates, and honesty rules while
+moving procedure detail into an on-demand skill; the one-time-global-setup spec's
+"Installed policy content" section gained a dated amendment note pointing to the
+progressive-disclosure design without rewriting its original text.
+
+**Outstanding:** Task 6 (repository-wide consistency sweep: link, version-string, and
+stale-"single-file"-wording gates) and Task 7 (the regression dry run — this effort's
+acceptance goal gate) are not started. All 44 conformance ledger cells remain
+`NOT RUN`. No commit from this effort has been pushed, and no personal or evaluator
+user-level profile has been mutated. The repository remains `NOT READY`.
