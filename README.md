@@ -16,15 +16,22 @@ project.
 ## Current repository status: NOT READY
 
 This repository's setup instructions, policy, dependency contract, and conformance
-scenario definitions are available for review, and a fresh-user acceptance dry run
-passed on Claude Code on 2026-07-15: one-time setup (backup, replace, refusal, and
-repeat no-op paths), plus new-, existing-, and continuing-project behavior in an
-isolated profile, with evidence in [the conformance ledger](tests/CONFORMANCE.md).
-V1 is still not complete and must not yet be relied on for a real setup. Still missing:
+scenario definitions are available for review. On 2026-07-15 an acceptance dry run met
+its observable outcomes in an isolated profile: one-time setup (backup, replace,
+refusal, and repeat no-op paths), plus new-, existing-, and continuing-project
+behavior. Setup was exercised through Claude Code tooling and the behavior walkthroughs
+through simulated fresh-agent sessions driven only by the installed policy, with all
+variances recorded alongside the evidence in
+[`tests/evidence/claude-code/acceptance-dry-run/`](tests/evidence/claude-code/acceptance-dry-run/)
+(the main ones: live official upstreams instead of controlled fixtures, the
+orchestrator playing the user, simulated fresh sessions rather than live ones, and
+per-scenario fixture mismatches). This was not a formal scenario run; all
+[conformance ledger](tests/CONFORMANCE.md) cells remain `NOT RUN`. V1 is still not
+complete and must not yet be relied on for a real setup. Still missing:
 
-- formal fixture-based conformance runs (the dry run recorded variances: live official
-  upstreams and an orchestrator playing the user), covering the remaining scenarios on
-  Claude Code, and
+- formal fixture-based conformance runs on Claude Code, including fresh re-runs of the
+  six dry-run scenarios (S-02, S-03, S-04, B-01, B-02, B-03) to clear their recorded
+  variances, and the remaining scenarios, and
 - every Codex scenario: Codex was exercised only at the file-operation level, never as
   a live agent.
 

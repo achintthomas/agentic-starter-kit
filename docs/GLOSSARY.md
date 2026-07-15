@@ -31,6 +31,10 @@ extensions guide covers capabilities that are genuinely optional.
 - **Least privilege:** granting only the access needed for a task.
 - **Migration:** a controlled change to stored data or infrastructure.
 - **Observability:** evidence from logs, metrics, traces, and health signals about behavior.
+- **One-time setup:** the single agent-executed pass, via `SETUP.md`, that installs the
+  user-level policy and workflow dependencies; never repeated per project.
+- **Project entry ritual:** the installed policy's classification of any repository as
+  new, existing, or continuing, and the actions each requires.
 - **Remote:** another Git repository used to exchange commits.
 - **Repository:** a project and its Git-tracked history.
 - **Rollback:** return to a previously working version or state.
@@ -46,5 +50,7 @@ extensions guide covers capabilities that are genuinely optional.
   imitating it. A verified official, intact, enabled, discoverable installation is valid
   without an upstream comparison; preserve other existing states for manual follow-up.
 - **TDD:** test-driven development; confirm a test fails before implementing its behavior.
+- **User-level policy:** the SDLC policy installed in an agent's user-level instruction
+  file so it applies in every project.
 - **Verification:** fresh evidence that a stated requirement or check is satisfied.
 - **Worktree:** an additional working directory linked to the same Git repository.

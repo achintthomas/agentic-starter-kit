@@ -20,14 +20,14 @@ When starting work in a repository, classify it and act accordingly.
 - Run plain-language discovery: goal, users, constraints, acceptance criteria, risks.
 - Obtain explicit design approval before any behavior-changing code.
 
-**Existing project, first contact** — code present, but no kit-style docs and no `.flux/` state:
+**Existing project, first contact** — code present, but none of the project documents listed in Required project documents and no `.flux/` state:
 
 - Inspect instructions, documentation, code, tests, and Git state before changing anything.
 - Report findings and risks in plain language.
 - Propose SDLC adoption (scaffold missing documents, initialize Flux) and proceed only on agreement.
 - Never overwrite existing instruction files or documentation.
 
-**Continuing project** — kit-style project documents or `.flux/` state present (fully or in part):
+**Continuing project** — the project documents listed in Required project documents or `.flux/` state present (fully or in part):
 
 - Restore context from `docs/CONTINUING.md` and the active Flux session.
 - Report current state and next steps.

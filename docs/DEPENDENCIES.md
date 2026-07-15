@@ -167,8 +167,8 @@ resolved marketplace tag/ref, full commit, and skill discovery through the nativ
 configuration, marketplace checkout, Git, and active-harness discovery evidence that
 the installed Claude Code version supports. Do not invent list-output fields.
 
-For either harness, conformance requires discovery of every canonical workflow named by
-the repository policy: `using-superpowers`, `brainstorming`, `writing-plans`,
+For either harness, this catalog requires discovery of every canonical workflow in the
+following list: `using-superpowers`, `brainstorming`, `writing-plans`,
 `using-git-worktrees`, `subagent-driven-development`, `executing-plans`,
 `test-driven-development`, `systematic-debugging`, `receiving-code-review`,
 `requesting-code-review`, `verification-before-completion`, and

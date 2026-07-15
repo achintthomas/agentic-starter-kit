@@ -137,7 +137,7 @@ verified.
 Setup is safe to run again.
 
 - A fully configured machine verifies the policy files, dependency validity, and
-  discoverability, and reports a no-op.
+  discoverability, and reports a no-op with `Setup complete`.
 - A partial prior setup resumes: parts already completed verify as no-ops, and only the
   missing parts proceed through the section 2 confirmation.
 - A user-level policy file whose content differs from the canonical [`AGENTS.md`](AGENTS.md)

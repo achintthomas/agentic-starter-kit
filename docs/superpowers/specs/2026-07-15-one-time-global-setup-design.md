@@ -254,7 +254,16 @@ what a new user with a fresh agent experiences:
 4. **Continuing project**: in a fixture with kit docs and Flux state, the agent
    restores context and resumes accurately.
 
-Claude Code executes the dry run live. Codex behavior is verified by document
+Claude Code executes the dry run live.
+
+**Amended 2026-07-15:** per the user's goal statement, the acceptance dry run simulates
+what a new user with a fresh agent would go through; simulated fresh-agent sessions
+driven only by the installed policy are acceptable for this gate provided every variance
+is recorded with the evidence. This supersedes the original requirement that Claude Code
+execute the dry run live. Live fixture-based conformance runs on both harnesses remain
+required before any readiness claim.
+
+Codex behavior is verified by document
 inspection unless a Codex CLI is available in the environment. The real user
 configuration of the machine running the dry run must remain untouched, and the dry-run
 evidence is recorded in the conformance ledger rows it exercises.

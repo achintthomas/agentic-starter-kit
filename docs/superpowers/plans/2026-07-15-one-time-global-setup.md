@@ -219,7 +219,7 @@ this repository. Structure (H2 sections, numbered flow):
    stop with plain-language guidance if neither is detectable and make no changes.
    Resolve policy destinations (exact paths from Global Constraints). Read any
    existing user-level instruction file. Classify Flux and Superpowers state strictly
-   per [the dependency catalog](docs/DEPENDENCIES.md); resolve latest official
+   per the dependency catalog (`docs/DEPENDENCIES.md`); resolve latest official
    versions only for absent dependencies. Confirm Git availability; stop safely
    without it.
 3. `## 2. One combined confirmation` — present a single plain-language confirmation

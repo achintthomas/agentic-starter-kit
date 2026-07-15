@@ -449,3 +449,32 @@ upstreams, orchestrator-as-user, simulation-frame subagents); the other 38 cells
 **Pending:** formal fixture-based conformance execution for all remaining cells, formal
 re-runs of the six dry-run-evidenced scenarios, live Codex validation, and any push or
 publication (separate authorization required). Repository remains `NOT READY`.
+
+### Update - 2026-07-15 04:47:42 UTC
+
+Whole-branch final review returned **"With fixes."** Applied the adjudicated fixes for
+evidence honesty:
+
+- **Ledger honesty:** reverted the six Claude Code cells (S-02, S-03, S-04, B-01, B-02,
+  B-03) from `PASS` back to `NOT RUN — none`, since the dry run did not run the exact
+  prompts against the defined fixtures. The dry-run evidence records moved to
+  `tests/evidence/claude-code/acceptance-dry-run/` (with a README explaining they are
+  not formal runs) and are now linked from those cells' Notes. Each record's Status is
+  marked "acceptance dry run — not a formal scenario run," and the S-02/S-03 fixture
+  mismatches are declared as variances.
+- **Plan link and Task 8 record:** fixed the broken `docs/DEPENDENCIES.md` link in the
+  implementation plan (relative link from the plans directory) and corrected the Task 8
+  note to say the consistency sweep passed at the time but the final review later found
+  that one broken link.
+- **Deviations now tracked:** the tag-pinning deviation (marketplace added from the
+  default branch instead of the pinned tag) and the simulation-frame variance are
+  recorded in `README.md` and `docs/CONTINUING.md`.
+- **Spec acceptance wording:** amended the spec's "Acceptance: fresh-user dry run"
+  section per the user's goal statement — simulated fresh-agent sessions are acceptable
+  for this gate when every variance is recorded, superseding the original "Claude Code
+  executes the dry run live" requirement; live fixture-based conformance runs on both
+  harnesses remain required before any readiness claim.
+- **Minors:** SETUP.md re-run status string, AGENTS.md jargon, and glossary entries
+  swept for consistency.
+
+The repository remains `NOT READY`.

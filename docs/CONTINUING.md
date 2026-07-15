@@ -46,19 +46,24 @@ tasks are complete:
 - **Task 6** (`0684d81`) — `tests/CONFORMANCE.md` is reworked to 12 S-series (one-time
   setup) and 10 B-series (post-setup behavior) scenarios, each defined for Claude Code
   and Codex.
-- **Task 8** — the repository-wide consistency sweep passed with no changes needed:
-  links resolve, no stale bootstrap-model references outside marked history, no runtime
-  requirements, no secrets or personal paths.
-- **Task 9** — the fresh-user acceptance dry run passed on Claude Code on 2026-07-15 in
-  an isolated profile: one-time setup through `Setup complete` (existing-file backup
-  byte-identical and replaced; Flux `2b90b56` installed to both harness skill paths;
-  Superpowers v6.1.1 installed and enabled via the discovered `superpowers@superpowers-dev`
-  identifier), refusal with verified zero writes, repeat-run no-op, and the three
-  entry-ritual walkthroughs (new, existing, continuing — including the docs-only and
-  flux-only partial-state subcases) under the installed policy alone. Evidence records
-  live in `tests/evidence/claude-code/` and fill six Claude Code ledger cells (S-02,
-  S-03, S-04, B-01, B-02, B-03) with variances recorded; the other 38 cells remain
-  `NOT RUN`.
+- **Task 8** — the repository-wide consistency sweep was run and passed at the time
+  (links resolved, no stale bootstrap-model references outside marked history, no
+  runtime requirements, no secrets or personal paths). A later whole-branch final
+  review found one broken link in the implementation plan; it has now been fixed.
+- **Task 9** — the fresh-user acceptance dry run met its observable outcomes on Claude
+  Code on 2026-07-15 in an isolated profile: one-time setup through `Setup complete`
+  (existing-file backup byte-identical and replaced; Flux `2b90b56` installed to both
+  harness skill paths; Superpowers v6.1.1 installed and enabled via the discovered
+  `superpowers@superpowers-dev` identifier), refusal with verified zero writes,
+  repeat-run no-op, and the three entry-ritual walkthroughs (new, existing, continuing —
+  including the docs-only and flux-only partial-state subcases) under the installed
+  policy alone. This was a dry run, not a formal scenario run: setup was exercised
+  through Claude Code tooling and the behavior walkthroughs through simulated
+  fresh-agent sessions, with variances (live official upstreams, orchestrator-as-user,
+  simulated sessions, and per-scenario fixture mismatches) recorded. Evidence records
+  live in `tests/evidence/claude-code/acceptance-dry-run/` and are linked from the
+  Notes of six Claude Code ledger cells (S-02, S-03, S-04, B-01, B-02, B-03); all 44
+  cells, those six included, remain `NOT RUN` pending formal fixture-based runs.
 
 No commit in this rework has been pushed, and no personal or evaluator user-level profile
 has been mutated (verified by before/after fingerprints during the dry run). The
@@ -180,6 +185,11 @@ resolved. Track them here until a task closes each one:
   comparisons during policy verification is undefined.
 - `docs/README.md`'s guide descriptions must be kept in sync by hand as guide files
   evolve; there is no automated check for drift.
+- The 2026-07-15 acceptance dry run's Superpowers install added the marketplace from the
+  default branch instead of pinning at the resolved tag as `docs/DEPENDENCIES.md`
+  requires; the checkout commit was verified equal to the v6.1.1 tag commit for that
+  run. Formal runs must pin at the tag, and evaluators should verify the pin mechanism
+  explicitly rather than relying on the checkout commit happening to match.
 
 Do not deploy, tag, or publish a release merely because the documents exist. The
 implementation and conformance evidence must be complete.
