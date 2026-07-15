@@ -32,8 +32,8 @@ with the [human introduction](../README.md) and then ask an agent to follow
 ## Maintaining this starter kit
 
 - [Conformance specification and evidence ledger](../tests/CONFORMANCE.md) — manual
-  bootstrap, agent-behavior, and policy-consistency scenarios for both supported
-  harnesses.
+  one-time-setup (S-series) and post-setup behavior (B-series) scenarios for both
+  supported harnesses.
 - [Current continuing context](CONTINUING.md) — current state, locked decisions, and next
   work for this repository.
 - [Approved product design](superpowers/specs/2026-07-14-agentic-starter-kit-design.md) —
