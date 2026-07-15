@@ -3,8 +3,12 @@
 Checked: 2026-07-15
 
 This catalog defines how an agent installs and verifies the starter kit's workflow
-dependencies as part of the one-time setup in [`SETUP.md`](../SETUP.md). At every first
-installation, resolve the **latest official**
+dependencies as part of the one-time setup in [`SETUP.md`](../SETUP.md). It governs only
+the third-party dependencies Flux and Superpowers. The `sdlc` skill is **not** a
+dependency: it is kit content copied from this checkout during `SETUP.md`'s policy step
+alongside the compact core, so this catalog does not resolve, version, or receipt it — no
+upstream lookup applies and its provenance is the recorded kit commit. At every first
+installation of a dependency, resolve the **latest official**
 upstream state using the rules below. The full immutable revision resolved during a run
 is evidence for that run and receipt, not a permanent product pin in this repository.
 Flux, Superpowers, and any aggregator repository remain read-only: never modify or

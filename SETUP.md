@@ -11,9 +11,12 @@ install any language runtime.
 
 This is a one-time, user-level setup. It does two things:
 
-- Installs the SDLC policy from this repository's [`AGENTS.md`](AGENTS.md) into the
-  user-level instruction file of each detected harness, so the policy loads automatically
-  everywhere.
+- Installs the SDLC policy from this repository into each detected harness so it loads
+  automatically everywhere. The policy has two parts installed together: the compact
+  always-loaded core from this repository's [`AGENTS.md`](AGENTS.md) into each harness's
+  user-level instruction file, **and** the `sdlc` skill from this repository's
+  [`skills/sdlc/`](skills/sdlc/SKILL.md) into each harness's personal-skill location, so
+  the full workflow detail loads on demand when project work begins.
 - Installs the workflow dependencies Flux and Superpowers when they are absent, following
   [the dependency catalog](docs/DEPENDENCIES.md).
 
@@ -33,12 +36,21 @@ Change nothing in this section. Inspect only.
   supported agents, or point you at its configuration directory). Report `Setup
   incomplete`.
 - **Resolve policy destinations** for each detected harness:
-  - Claude Code: `$CLAUDE_CONFIG_DIR/CLAUDE.md` when `CLAUDE_CONFIG_DIR` is set, otherwise
-    `$HOME/.claude/CLAUDE.md`.
-  - Codex: `$HOME/.codex/AGENTS.md`.
-- **Read any existing user-level instruction file** at each destination without modifying
-  it. Note whether the file is absent, already contains this policy, or contains different
-  content, and prepare a plain-language summary of what an existing file holds and what
+  - Claude Code core: `$CLAUDE_CONFIG_DIR/CLAUDE.md` when `CLAUDE_CONFIG_DIR` is set,
+    otherwise `$HOME/.claude/CLAUDE.md`.
+  - Codex core: `$HOME/.codex/AGENTS.md`.
+- **Resolve `sdlc` skill destinations** for each detected harness:
+  - Claude Code: `$CLAUDE_CONFIG_DIR/skills/sdlc` when `CLAUDE_CONFIG_DIR` is set,
+    otherwise `$HOME/.claude/skills/sdlc`.
+  - Codex: `$HOME/.agents/skills/sdlc`.
+- **Read any existing user-level instruction file** at each core destination without
+  modifying it. Note whether the file is absent, already contains this policy, or contains
+  different content, and prepare a plain-language summary of what an existing file holds
+  and what replacing it would change.
+- **Read any existing `sdlc` skill directory** at each skill destination without modifying
+  it, applying the same classification as the core: note whether the directory is absent,
+  already contains this `sdlc` skill at `Policy version: 0.3.0`, or contains different
+  content, and prepare a plain-language summary of what an existing skill holds and what
   replacing it would change.
 - **Classify dependencies.** Classify Flux and Superpowers strictly per
   [the dependency catalog](docs/DEPENDENCIES.md): valid existing, absent, protected
@@ -55,9 +67,13 @@ Change nothing in this section. Inspect only.
 Present a single, plain-language confirmation that covers every user-level change before
 making any of them. It must list:
 
-- **Each policy file** to be created, or to be backed up and replaced. For a file that
-  already exists, include a plain summary of its current content and exactly what
+- **Each policy core file** to be created, or to be backed up and replaced. For a file
+  that already exists, include a plain summary of its current content and exactly what
   replacement changes.
+- **Each `sdlc` skill directory** to be created, or to be backed up and replaced, with its
+  destination. For a directory that already exists, include a plain summary of its current
+  content, exactly what replacement changes, and the backup location
+  `$HOME/.agentic-starter-kit/backups/<UTC-timestamp>-sdlc/`.
 - **Each absent dependency** with its official source, the resolved version and full
   commit, its destination, and the network access and harness-native commands you will
   run. Do not restate the catalog's mechanics here; name what the catalog resolved.
@@ -77,24 +93,41 @@ Never ask the user to run commands. You perform every change yourself after conf
 
 ## 3. Install the policy
 
-For each approved harness destination:
+The policy is two artifacts installed together: the compact core and the `sdlc` skill.
+Install both for each approved harness. The `sdlc` skill is kit content copied from this
+checkout during this step — it is not a dependency, involves no upstream resolution, and
+its provenance is the recorded kit commit.
+
+**Install the core.** For each approved core destination:
 
 1. If a file already exists at the destination, copy it to
    `$HOME/.agentic-starter-kit/backups/<UTC-timestamp>-<filename>` first. Then verify the
    backup is byte-identical to the original (compare with `cmp` semantics via native
    means); if it is not identical, stop for that destination, make no further change there,
    and report `Setup incomplete` with the reason. Report the backup location.
-2. Write the canonical policy — the body of this repository's [`AGENTS.md`](AGENTS.md) —
-   to the destination.
-3. Verify the written file contains the line `Policy version: 0.2.0` and all nine policy
-   sections by name: Purpose and scope; Project entry ritual; Required project documents;
-   Workflow discipline; Session continuity with Flux; Subagents and model right-sizing;
-   Safety and approval gates; Security essentials; Evidence-based completion. If any is
-   missing, treat the install for that destination as failed and roll it back per
-   [Failure and rollback](#failure-and-rollback).
+2. Write the canonical core — the body of this repository's [`AGENTS.md`](AGENTS.md) — to
+   the destination.
+3. Verify the written file contains the line `Policy version: 0.3.0` and every required
+   core element: the entry-ritual trigger, the hard gates, the honesty rules, and the
+   pointer to the `sdlc` skill. If any is missing, treat the install for that destination
+   as failed and roll it back per [Failure and rollback](#failure-and-rollback).
 
-A destination for which the user declined replacement is left untouched, and setup reports
-`Setup incomplete` for that harness with the reason.
+**Install the `sdlc` skill.** For each approved skill destination:
+
+1. If a skill directory already exists at the destination, copy it to
+   `$HOME/.agentic-starter-kit/backups/<UTC-timestamp>-sdlc/` first. Then verify the backup
+   is identical to the original file-by-file (every file present and byte-identical via
+   `cmp` semantics through native means); if it is not identical, stop for that
+   destination, make no further change there, and report `Setup incomplete` with the
+   reason. Report the backup location.
+2. Copy this repository's [`skills/sdlc/`](skills/sdlc/SKILL.md) from the kit checkout to
+   the destination.
+3. Verify the destination holds `SKILL.md` with frontmatter `name: sdlc` and the line
+   `Policy version: 0.3.0`. If either is missing, treat the install for that destination as
+   failed and roll it back per [Failure and rollback](#failure-and-rollback).
+
+A core or skill destination for which the user declined replacement is left untouched, and
+setup reports `Setup incomplete` for that harness with the reason.
 
 ## 4. Install absent dependencies
 
@@ -116,8 +149,11 @@ Never place credentials in receipts, logs, or rollback state.
 
 Re-verify before claiming anything:
 
-- Each approved policy file exists and contains `Policy version: 0.2.0` and all nine
-  sections.
+- Each approved core file exists and contains `Policy version: 0.3.0` and every required
+  core element: the entry-ritual trigger, the hard gates, the honesty rules, and the
+  pointer to the `sdlc` skill.
+- Each approved `sdlc` skill destination holds `SKILL.md` with frontmatter `name: sdlc`
+  and `Policy version: 0.3.0`, matching the core's version.
 - Each installed dependency is discoverable per the catalog, and its receipt is written
   under `$HOME/.agentic-starter-kit/`.
 
@@ -136,22 +172,29 @@ verified.
 
 Setup is safe to run again.
 
-- A fully configured machine verifies the policy files, dependency validity, and
-  discoverability, and reports a no-op with `Setup complete`.
+- A fully configured machine verifies the policy core files, the `sdlc` skill directories,
+  dependency validity, and discoverability, and reports a no-op with `Setup complete`. A
+  valid existing core and `sdlc` skill pair at `Policy version: 0.3.0` re-verifies as a
+  no-op with no backup, no replacement, and no writes.
 - A partial prior setup resumes: parts already completed verify as no-ops, and only the
   missing parts proceed through the section 2 confirmation.
-- A user-level policy file whose content differs from the canonical [`AGENTS.md`](AGENTS.md)
-  body goes through the existing-file confirmation flow in sections 2 and 3 again. It is
-  never silently rewritten.
+- A user-level core file whose content differs from the canonical [`AGENTS.md`](AGENTS.md)
+  body, or an `sdlc` skill directory whose content differs from this repository's
+  [`skills/sdlc/`](skills/sdlc/SKILL.md), goes through the existing-content confirmation
+  flow in sections 2 and 3 again. Neither is ever silently rewritten.
 
 ## Failure and rollback
 
 If any part of an attempt fails, restore every file that attempt changed:
 
-- If a policy file was replaced, restore it from the backup taken in section 3 and verify
-  the restored file is byte-identical to the backup.
-- If a policy file was created at a previously absent destination, remove the created
+- If a policy core file was replaced, restore it from the backup taken in section 3 and
+  verify the restored file is byte-identical to the backup.
+- If a policy core file was created at a previously absent destination, remove the created
   file to restore the absent state and verify the destination is absent again.
+- If an `sdlc` skill directory was replaced, restore it from the backup taken in section 3
+  and verify the restored directory is identical to the backup file-by-file.
+- If an `sdlc` skill directory was created at a previously absent destination, remove the
+  created directory to restore the absent state and verify the destination is absent again.
 - Roll back dependency changes per [the dependency catalog](docs/DEPENDENCIES.md).
 
 Verify each restoration. If any restoration cannot be proven, stop and report the exact
