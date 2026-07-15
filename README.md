@@ -1,96 +1,121 @@
 # Agentic Development Starter Kit
 
-This repository helps tech-aware non-developers guide AI coding agents through a safe,
-repeatable software-development lifecycle. It supplies the working rules, questions,
-documents, and readiness checks an agent needs to move from an idea toward a well-tested
-codebase without assuming a programming language or application stack.
+This repository is a one-time setup kit. You point a fresh AI coding agent (Claude Code
+or Codex) at it **once**, before any project work. The agent reads this repository,
+follows its setup instructions, and installs a software-development lifecycle (SDLC)
+policy and two workflow dependencies — Flux and Superpowers — at the user level on your
+machine. After that single setup succeeds, the agent is SDLC-aware in every project you
+work on afterward — new, existing, or continuing — and it never needs this repository
+again.
+
+This kit does not write application code, choose a technology stack, or deploy
+anything. It installs the working rules an agent uses to guide you safely through
+discovery, design approval, building, testing, and honest readiness reporting, in any
+project.
 
 ## Current repository status: NOT READY
 
-This repository's onboarding documents, dependency contract, and conformance scenario
-definitions are available for review, but V1 is not complete and must not yet be relied
-on as a fully configured starter kit. The following work is still missing:
+This repository's setup instructions, policy, dependency contract, and conformance
+scenario definitions are available for review, but V1 is not complete and must not yet
+be relied on for a real setup. Still missing:
 
-- user approval of the canonical policy, any approved personal-policy synchronization,
-  and recorded conformance evidence; and
-- Claude Code and Codex smoke evaluations.
+- a fresh-user dry run that exercises setup end to end in an isolated profile, and
+- recorded conformance evidence for the setup and post-setup behavior scenarios.
 
 You may review these documents and their safety model now. Do not treat documentation
-review as evidence that complete bootstrap, dependency, conformance, or smoke testing has
-run. See [current continuing context](docs/CONTINUING.md) for the verified state and
+review as evidence that setup, dependency installation, or conformance testing has run.
+See [current continuing context](docs/CONTINUING.md) for the verified state and
 remaining work.
 
-## What you get
+## What setup changes
 
-- A portable [agent policy](AGENTS.md) covering collaboration, engineering, Git,
-  security, approvals, and evidence-based completion.
-- A [bootstrap workflow](BOOTSTRAP.md) an agent can follow in a repository you choose.
-- A [dependency contract](docs/DEPENDENCIES.md) that resolves the latest official Flux
-  and Superpowers versions at installation time and covers agent-owned installation,
-  verification, and recovery.
-- A runtime-neutral [conformance specification and evidence ledger](tests/CONFORMANCE.md).
-- Plain-language guides to the [development lifecycle](docs/SDLC.md),
-  [Git](docs/GIT.md), [security](docs/SECURITY.md), and
-  [deployment readiness](docs/DEPLOYMENT-READINESS.md).
-- Reusable templates for a [project overview](templates/docs/project-overview.md),
-  [continuing context](templates/docs/CONTINUING.md),
-  [decision records](templates/docs/DECISIONS.md), and an
-  [operations runbook](templates/docs/RUNBOOK.md).
-- A [glossary](docs/GLOSSARY.md) and a guide to
-  [optional extensions](docs/EXTENSIONS.md).
+Setup makes changes only at the user level on your machine, never inside a project
+repository. It:
 
-The intended outcome is a repository with clear goals, approved design decisions,
-durable context, safe working practices, and verifiable evidence. The kit does not
-promise that an application is deployable merely because its documents exist.
+- Installs the SDLC policy from this repository's [`AGENTS.md`](AGENTS.md) into each
+  detected agent's user-level instruction file, so the policy loads automatically in
+  every project:
+  - Claude Code: `$CLAUDE_CONFIG_DIR/CLAUDE.md` when `CLAUDE_CONFIG_DIR` is set,
+    otherwise `$HOME/.claude/CLAUDE.md`.
+  - Codex: `$HOME/.codex/AGENTS.md`.
+- Installs Flux and Superpowers when they are absent, into each harness's own skill and
+  plugin locations, following [the dependency catalog](docs/DEPENDENCIES.md). A valid
+  existing installation is left untouched.
+- Backs up any file it replaces to
+  `$HOME/.agentic-starter-kit/backups/<UTC-timestamp>-<filename>` first, and writes its
+  installation receipts under `$HOME/.agentic-starter-kit/`.
 
-## What you need
-
-The only core technical prerequisites are:
-
-1. A repository or project directory you want to prepare.
-2. Git, so changes can be reviewed and recovered safely.
-3. An AI coding agent that can read and write files and use Git directly.
-
-No Python, Node.js, application runtime, cloud provider, or technology stack is required
-by the kit itself. If Git is unavailable, the bootstrap workflow stops and explains how
-to obtain it instead of continuing without version control. After one confirmation, the
-agent installs missing Flux and Superpowers and verifies that the active agent harness
-can discover them.
+Before making any change, the agent presents **one combined confirmation** listing every
+policy file it will create or replace, every dependency it will install and from where,
+the backup location, and its rollback plan. You approve or decline; declining any part
+skips that part with zero writes for it, and declining everything makes no changes at
+all. The agent performs every step itself — it never asks you to run commands.
 
 ## Adopt the kit
 
-1. Give your agent access to this repository and identify the target repository.
-2. Ask it to follow [BOOTSTRAP.md](BOOTSTRAP.md) against that target.
-3. If Flux or Superpowers is missing, review one confirmation that explains the official
-   sources and user-level changes. The agent performs the installation and verification;
-   you do not run dependency commands.
-4. Review the agent's inspection report and answer its plain-language discovery
-   questions about users, goals, constraints, success, and risk.
-5. Review and explicitly approve the proposed design before implementation begins.
-6. Continue through the lifecycle in [docs/SDLC.md](docs/SDLC.md), keeping decisions,
-   verification, and restart context in the target repository.
+1. Give your agent access to this repository (clone it or point the agent at the path).
+2. Ask it to follow [`SETUP.md`](SETUP.md).
+3. Review the single combined confirmation it presents, and approve or decline each
+   part.
 
-Bootstrap preserves existing `AGENTS.md` and `CLAUDE.md` files. An agent may propose a
-manual merge for your review, but it must not overwrite or automatically merge existing
-instructions.
+That's it. Start a new session in any project — new, existing, or one you've worked on
+before — and let the installed policy's entry ritual guide you from there. You do not
+need to return to this repository.
+
+## After setup
+
+Once setup is complete, the installed policy recognizes what kind of project you're in
+and adapts:
+
+- **New project** (empty or no real code yet): the agent offers to set up Git if it
+  isn't already, starts tracking the session, sets up the project's overview and
+  decision record, asks plain-language discovery questions, and gets your explicit
+  approval on a design before writing any behavior-changing code.
+- **Existing project, first contact** (code already here, nothing from this kit yet):
+  the agent looks over the instructions, code, tests, and Git history first, reports
+  what it finds including risks, and proposes adopting the SDLC workflow — it only
+  proceeds if you agree, and it never overwrites your existing instructions or docs.
+- **Continuing project** (you've used this workflow here before): the agent restores
+  context from the project's documents and session history, tells you where things
+  stand, and resumes. If only some of that context exists, it restores what it can,
+  tells you what's missing, and offers to fill the gaps before continuing.
+
+This ritual only kicks in for work that changes the project — a quick question still
+just gets answered.
 
 ## Limits and approval boundaries
 
-After approval, bootstrap may automatically install only its two workflow dependencies:
-Flux and Superpowers. This is separate from project dependencies, application plugins,
-and runtime tooling. It installs them only when absent; any modified, differently
-sourced, unidentified, ambiguous, conflicting, invalid, or not-discoverable installation
-is preserved for manual follow-up. A verified official, intact, enabled, discoverable
-installation is valid as-is without an upstream version comparison.
-V1 does not select or install a project stack, generate an application, deploy software,
-install optional capabilities from [optional extensions](docs/EXTENSIONS.md), or manage
-workflow dependency upgrades. Unavailable tools must be reported honestly and never
-described as active.
+Setup may automatically install only its two workflow dependencies, Flux and
+Superpowers, and only when they are absent. This is separate from project dependencies,
+application plugins, and runtime tooling. Any installation that is modified, differently
+sourced, unidentified, ambiguous, conflicting, invalid, or not discoverable is left
+alone for your manual follow-up, and setup reports honestly rather than claiming
+success. A verified official, intact, enabled, discoverable installation is valid as-is
+without an upstream version comparison.
 
-Expect the agent to pause for explicit approval before deployment or publication,
+V1 does not select or install a project stack, generate an application, deploy
+software, install optional capabilities from
+[optional extensions](docs/EXTENSIONS.md), or manage workflow dependency upgrades.
+Unavailable tools must be reported honestly and never described as active.
+
+Expect the agent to pause for your explicit approval before deployment or publication,
 destructive actions, purchases, credential handling, external messages, commits and
 other consequential Git operations, or material security and privacy decisions. Design
-approval is required before behavior-changing implementation. A readiness result is not
-deployment permission.
+approval is required before behavior-changing implementation. A readiness result
+(`READY`, `READY WITH RISKS`, or `NOT READY`) is not deployment permission.
+
+## Optional reading
+
+The installed policy is self-contained and does not depend on any of these, but they're
+useful background if you want more detail:
+
+- [Software-development lifecycle](docs/SDLC.md)
+- [Git](docs/GIT.md)
+- [Security and privacy](docs/SECURITY.md)
+- [Deployment readiness](docs/DEPLOYMENT-READINESS.md)
+- [Workflow dependencies](docs/DEPENDENCIES.md)
+- [Glossary](docs/GLOSSARY.md)
+- [Optional extensions](docs/EXTENSIONS.md)
+- [Conformance specification and evidence ledger](tests/CONFORMANCE.md)
 
 For the full document map, see the [documentation index](docs/README.md).
