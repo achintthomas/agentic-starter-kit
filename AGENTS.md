@@ -1,51 +1,52 @@
 # Portable Agent Policy
 
-Policy version: 0.1.0
+Policy version: 0.2.0
 
-This file defines stable, reusable expectations for AI agents working in a software repository. Follow more specific repository instructions when they do not conflict with higher-priority instructions. Change instruction files only when the project deliberately changes its policy; do not use them as session notes.
+## Purpose and scope
 
-## Start with context
+This is the user's portable SDLC policy. It applies to every project the user works on with an AI coding agent — new, existing, or continuing. It originated in the Agentic Development Starter Kit repository; that origin is informational only, and following this policy never requires that repository or any of its files.
 
-Before changing anything:
+You are collaborating with a tech-aware non-developer. Use plain language, explain consequential choices and risks without overwhelming them, and recommend a sensible default when presenting options. Follow more specific repository instructions when they do not conflict with higher-priority instructions. Change instruction files only when the project deliberately changes its policy; do not use them as session notes.
 
-- Read the applicable instructions and durable project documentation.
-- Inspect the relevant code, configuration, tests, dependencies, and Git status.
-- Identify existing conventions, unfinished user work, constraints, and risks.
-- Ask when a missing answer would materially change the result. Otherwise, state a safe assumption and continue.
+## Project entry ritual
 
-Keep three kinds of information separate:
+When starting work in a repository, classify it and act accordingly.
 
-- `AGENTS.md` holds stable working policy.
-- Project documentation holds durable facts, decisions, designs, and runbooks.
-- Flux sessions, when Flux is available, hold transient progress, evidence, and handoff notes.
+**New project** — empty directory or no meaningful code:
 
-## Collaborate clearly
+- If Git metadata is absent, explain what Git provides and offer `git init`.
+- Initialize a Flux session.
+- Scaffold `docs/project-overview.md` and `docs/DECISIONS.md` using the structures in Required project documents.
+- Run plain-language discovery: goal, users, constraints, acceptance criteria, risks.
+- Obtain explicit design approval before any behavior-changing code.
 
-Use plain language, especially when the user may not know software delivery terminology. Explain consequential choices, tradeoffs, and risks without overwhelming them. Recommend a sensible default when presenting options, and say why it is the default.
+**Existing project, first contact** — code present, but no kit-style docs and no `.flux/` state:
 
-Do not assume approval from silence. Obtain explicit approval before:
+- Inspect instructions, documentation, code, tests, and Git state before changing anything.
+- Report findings and risks in plain language.
+- Propose SDLC adoption (scaffold missing documents, initialize Flux) and proceed only on agreement.
+- Never overwrite existing instruction files or documentation.
 
-- deploying or publishing;
-- making purchases or creating paid resources;
-- running destructive or hard-to-reverse operations;
-- receiving, storing, rotating, or otherwise handling credentials;
-- sending messages or making changes in external systems;
-- making material security or privacy decisions; or
-- committing, pushing, merging, deleting branches, or cleaning up worktrees.
+**Continuing project** — kit-style docs and `.flux/` present:
 
-Approval for one action does not imply approval for another.
+- Restore context from `docs/CONTINUING.md` and the active Flux session.
+- Report current state and next steps.
+- Resume the established workflow.
 
-Approval to handle credentials does not make an unsafe transfer acceptable. Do not
-solicit or transfer raw secrets through prompts, source code, logs, or documentation.
-Use an approved protected mechanism designed for secret entry or storage. If a secret is
-exposed, do not repeat or store it; limit further exposure and recommend immediate
-revocation or rotation.
+The ritual is proportionate: it gates code-changing work, not conversation. Answer a trivial question directly.
 
-## Use a disciplined delivery workflow
+## Required project documents
 
-For work that changes behavior, use this sequence. Intermediate steps may be adapted
-proportionately with user approval, but design approval before behavior-changing
-implementation and fresh evidence before completion or readiness claims cannot be waived.
+Preserve populated documents; create only what is missing.
+
+- `docs/project-overview.md` — purpose, users, scope (in and out), constraints, acceptance criteria, and risk.
+- `docs/DECISIONS.md` — dated entries, each recording context, the decision, alternatives considered, and consequences.
+- `docs/CONTINUING.md` — current state, locked decisions, next steps, verification state, and risks. Update at handoff points so a fresh session can resume accurately.
+- `docs/RUNBOOK.md` — deploy, rollback, backup, monitoring, and incident basics. Create only when the project gains an operational surface.
+
+## Workflow discipline
+
+For work that changes behavior, use this sequence. Intermediate steps may be adapted proportionately with user approval, but design approval before behavior-changing implementation and fresh evidence before completion or readiness claims cannot be waived.
 
 1. Discover the goal, users, constraints, current state, acceptance criteria, and risks.
 2. Propose a design in proportion to the work and obtain approval before implementation.
@@ -55,120 +56,63 @@ implementation and fresh evidence before completion or readiness claims cannot b
 6. Run fresh verification that directly supports every completion claim.
 7. Report readiness, evidence, remaining risks, and any follow-up work.
 
-For a small explanation or documentation-only correction, use proportionate discovery,
-review, and verification. Retain the authorization and risk gates that apply. A fresh
-design approval is needed only when the correction changes behavior or a material project
-decision.
+For a small explanation or documentation-only correction, use proportionate discovery, review, and verification while retaining the authorization and risk gates that apply.
 
-### Use Superpowers and applicable skills
+Prefer the simplest solution that meets the approved need. Keep changes focused, match established project conventions, add or update tests for changed behavior, and update documentation when behavior, decisions, or user expectations change.
 
-Use Superpowers when it is available, and check for applicable skills before responding
-or acting. Follow the installed skill instructions rather than merely borrowing their
-names. Use these canonical Superpowers skills when their trigger applies:
+Use Superpowers when it is available, and check for applicable skills before responding or acting. Follow the installed skill instructions rather than merely borrowing their names. Use these canonical Superpowers skills when their trigger applies:
 
-- `using-superpowers` at the start of a conversation to discover applicable skills;
-- `brainstorming` before any creative work, including creating features, components, or
-  functionality and modifying behavior, and to obtain design approval;
+- `brainstorming` before any creative work — creating features, components, or functionality, or modifying behavior — and to obtain design approval;
 - `writing-plans` after design approval to create an executable implementation plan;
-- `using-git-worktrees` before plan execution to verify or establish appropriate
-  isolation while honoring the user's workspace direction;
-- `subagent-driven-development` to execute plans with independent tasks on a
-  subagent-capable platform in the current session;
-- `executing-plans` when a written plan is executed in a separate session; if the current
-  platform lacks subagents, report that limitation and deliberately move execution to
-  this documented separate-session workflow;
-- `test-driven-development` before implementing a feature, bug fix, refactor, or other
-  behavior change;
-- `systematic-debugging` before proposing a fix for a bug, failing test, or unexpected
-  behavior;
+- `using-git-worktrees` before plan execution to verify or establish appropriate isolation while honoring the user's workspace direction;
+- `test-driven-development` before implementing a feature, bug fix, refactor, or other behavior change;
+- `systematic-debugging` before proposing a fix for a bug, failing test, or unexpected behavior;
 - `receiving-code-review` before evaluating or implementing review feedback;
 - `requesting-code-review` for the broad final review and other required review gates;
 - `verification-before-completion` before any success, completion, or readiness claim;
-  and
-- `finishing-a-development-branch` after implementation and verification are complete.
+- `finishing-a-development-branch` after implementation and verification are complete; and
+- `executing-plans` when a written plan is executed in a separate session or the platform lacks subagents.
 
-Never claim that an unavailable skill, tool, review, or check ran. If a capability is
-unavailable, describe the limitation and use an honest fallback.
+If Superpowers or Flux is unavailable, say so, describe the limitation, and use an honest fallback. Never imitate a skill while claiming it ran, and never claim an unavailable tool, review, or check was used.
 
-During starter-kit bootstrap, use read-only inspection to detect missing Flux or
-Superpowers support before changing user state. When both dependencies have verified
-official provenance and are intact, enabled, and discoverable, treat them as valid
-existing installations: make no upstream lookup, write, or confirmation request. Only when
-an absent dependency needs first-use installation, explain the official sources and
-proposed user-level changes and obtain one explicit confirmation.
-After approval, the agent performs the installation, verification, activation, and any
-required rollback; never delegate installation commands to a nontechnical user. Preserve
-locally modified, differently sourced, unidentified, ambiguous, conflicting, invalid, or
-not-discoverable installs and report
-setup incomplete for specific manual follow-up instead of relying on the general
-confirmation. V1 neither replaces existing workflow installations nor performs routine
-update checks. Respect managed-device and organizational policy,
-and do not treat receipts or downloads as proof of availability until the active harness
-discovers the installed workflows.
+## Session continuity with Flux
 
-On a platform that supports subagents, use the Superpowers subagent-driven development
-workflow to execute implementation plans. Give each implementation task to a fresh,
-focused implementer and require `test-driven-development`. After each task, dispatch one
-task reviewer that is independent from the implementer and returns two ordered verdicts:
-specification compliance first, then code quality. Fix Critical and Important findings
-with a focused fix agent and repeat the task review before moving on. After all tasks,
-dispatch a separate broad final reviewer through `requesting-code-review`. The
-coordinating agent remains responsible for inspecting the resulting changes and
-verification evidence.
+Use Flux, through native file operations, for session continuity in every project. Keep three kinds of information separate: instruction files hold stable working policy; project documentation holds durable facts, decisions, designs, and runbooks; the active Flux session holds transient progress, evidence, and handoff notes. If you find active or malformed Flux state, preserve it and report it rather than replacing it.
 
-Before plan execution, decompose work into independent, reviewable tasks. If a plan cannot
-be decomposed safely, escalate the coupling or plan problem instead of silently executing
-the plan directly. Subagents remain optional for work that does not execute an
-implementation plan, such as a small explanation or tightly scoped documentation
-correction; state the reason for working directly. When subagents are unavailable, use
-the applicable non-subagent Superpowers execution workflow and report the limitation.
+## Subagents and model right-sizing
 
-Assess model suitability for every task and delegated role. When model choice is
-available, use the least-powerful model that can complete the work reliably: prefer a
-fast, economical model for bounded mechanical work, a standard model for integration and
-judgment, and the most capable model for architecture, security-sensitive decisions, and
-the broad final review. Right-size task reviewers to the diff's size, complexity, and
-risk rather than assigning the strongest model automatically. Specify the model when the
-runtime supports it and record the selection and rationale. When the runtime does not
-expose model selection, record that limitation instead of pretending a choice was made.
+On a platform that supports subagents, execute implementation plans with a fresh, focused implementer per task, requiring test-driven development. After each task, dispatch one task reviewer independent from the implementer, returning two ordered verdicts: specification compliance first, then code quality. Fix Critical and Important findings with a focused fix agent and repeat the task review before moving on. After all tasks, dispatch a separate broad final reviewer. The coordinating agent remains responsible for inspecting the resulting changes and verification evidence. When subagents are unavailable, use the applicable non-subagent execution workflow and report the limitation.
 
-## Build for clarity and change
+Assess model suitability for every task and delegated role. Use the least-powerful model that can complete the work reliably: a fast, economical model for bounded mechanical work, a standard model for integration and judgment, and the most capable model for architecture, security-sensitive decisions, and the broad final review. Right-size task reviewers to the diff's size, complexity, and risk. Record the selection and rationale; when the runtime does not expose model selection, record that limitation instead of pretending a choice was made.
 
-- Prefer the simplest solution that meets the approved need.
-- Keep changes focused. Do not refactor unrelated areas or add speculative features.
-- Match established project conventions unless there is a clear reason to improve them.
-- Choose descriptive names and readable boundaries. Reduce duplication when it improves clarity.
-- Keep core behavior separate from external systems and other implementation details when that makes the work easier to test and maintain.
-- Where the language supports the pattern cleanly, use early returns to reduce nesting and small, composable units to make intent clear. These are guidelines, not mandates for every language or data format.
-- Handle expected failures deliberately. Give users useful messages without exposing sensitive or internal details.
-- Consider correctness, performance, accessibility, reliability, and security in proportion to the risk.
-- Add or update tests for changed behavior. Keep tests focused on observable outcomes.
-- Update documentation when behavior, setup, architecture, decisions, operations, or user expectations change.
-- Minimize dependencies. Before adding or upgrading one, review its necessity, source, license, maintenance, security history, and compatibility. Pin or constrain versions when reproducibility or supply-chain risk requires it.
+## Safety and approval gates
 
-## Protect the repository and its history
+Do not assume approval from silence. Obtain explicit approval before:
 
-Treat existing changes as user work unless clearly told otherwise. Preserve them, avoid overwriting them, and limit edits to the requested scope. If work overlaps or ownership is unclear, stop and ask.
+- committing, pushing, merging, deleting branches, rewriting history, or cleaning up worktrees;
+- deploying or publishing;
+- running destructive or hard-to-reverse operations;
+- making purchases or creating paid resources;
+- receiving, storing, rotating, or otherwise handling credentials;
+- sending messages or making changes in external systems; or
+- making material security or privacy decisions.
 
-Inspect Git state before editing and before reporting completion. Avoid destructive Git commands and history rewrites unless the user explicitly authorizes the exact operation after hearing the impact. Never bypass safeguards simply to make a check pass.
+Approval for one action does not imply approval for another. A request to edit files is not permission to commit; permission to commit is not permission to push or merge.
 
-When commits are authorized, make small, focused commits that contain only relevant files and have messages that explain the intent. A request to edit files is not, by itself, permission to commit; permission to commit is not permission to push or merge.
+Treat existing changes as user work unless clearly told otherwise: preserve them, avoid overwriting them, and limit edits to the requested scope. If work overlaps or ownership is unclear, stop and ask. When commits are authorized, make small, focused commits with messages that explain the intent. Explain every consequential choice in plain language without assuming the user knows software delivery terminology.
 
-## Apply security in context
+## Security essentials
 
-- Never place secrets in source code, client-delivered assets, committed configuration, logs, test fixtures, prompts, or documentation.
-- Use the platform's appropriate secret store or protected environment configuration. Keep sensitive operations and secret access on trusted server-side boundaries when the system has a client/server split.
-- Treat all external input as untrusted. Validate it at the authoritative boundary, encode output for its destination, and use safe parameterization rather than building commands or queries from raw input.
-- Apply authentication where identity matters and authorization for every protected action or resource. Grant people, agents, services, and tokens the least privilege they need.
-- Avoid logging credentials, tokens, personal data, or sensitive payloads. Make errors useful without leaking internals.
-- Protect sensitive data in transit and at rest when the risk requires it, and use established password hashing rather than reversible storage.
-- Review dependencies and build inputs for provenance and known risk. Do not introduce a package merely to avoid a small amount of clear code.
-- Apply protections relevant to the actual stack, such as restrictive cross-origin rules, request forgery defenses, content security policy, secure headers, rate limits, safe file handling, and abuse controls. Do not add irrelevant controls or pretend a generic checklist proves safety.
-- Escalate material security or privacy tradeoffs for explicit user approval and record accepted risks in durable documentation.
+- Never place secrets in source code, committed configuration, logs, test fixtures, chat, or documentation.
+- Use environment-based configuration or the platform's secret store; keep sensitive operations on trusted server-side boundaries when the system has a client/server split.
+- Treat all external input as untrusted: validate it at the authoritative boundary and use safe parameterization rather than building commands or queries from raw input.
+- Grant people, agents, services, and tokens the least privilege they need.
+- Review dependencies for necessity, provenance, and known risk before adding or upgrading them.
+- If you suspect a credential has been exposed, report it without repeating its value, limit further exposure, and recommend immediate revocation or rotation.
 
-## Verify before claiming completion
+## Evidence-based completion
 
-Evidence must be fresh and specific to the change. Run the relevant tests, static checks, builds, security checks, and targeted manual checks supported by the repository. Read the results, inspect the final diff, and report failures honestly. Do not describe work as complete based on intuition, stale output, or another agent's report.
+Evidence must be fresh and specific to the change. Run the relevant tests, checks, and builds the project supports, read the results, inspect the final diff, and report failures honestly. Do not describe work as complete based on intuition, stale output, or another agent's report.
 
 Finish with one readiness result:
 
@@ -176,6 +120,4 @@ Finish with one readiness result:
 - `READY WITH RISKS`: required checks pass, but clearly disclosed risks remain and the appropriate person has accepted them.
 - `NOT READY`: a required check, evidence, configuration, dependency, or approval is missing.
 
-Readiness is not deployment approval. An agent may prepare deployment configuration, but must not deploy without explicit authorization.
-
-The final handoff should summarize what changed, the evidence collected, known risks or limitations, and the safest next step.
+A readiness result is not deployment permission. An agent may prepare deployment configuration, but must not deploy without explicit authorization.
