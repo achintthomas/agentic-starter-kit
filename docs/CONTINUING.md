@@ -208,8 +208,9 @@ Before calling this rework complete:
 
 - All internal Markdown links resolve and the onboarding path is understandable without
   prior SDLC knowledge.
-- `AGENTS.md` contains every required policy element from the governing design's
-  "Installed policy content" section and no repository-relative runtime dependency,
+- The compact core (`AGENTS.md`, under 30 lines) and the `sdlc` skill together contain
+  every required policy element from the governing design's "Installed policy content"
+  section; the core contains no repository-relative runtime dependency,
   personal path, secret, or fixed product pin.
 - `SETUP.md`, `README.md`, `docs/DEPENDENCIES.md`, and `tests/CONFORMANCE.md` describe
   the same one-time promise with no surviving per-repository bootstrap claim outside
