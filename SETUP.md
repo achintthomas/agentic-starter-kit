@@ -44,9 +44,9 @@ Change nothing in this section. Inspect only.
     otherwise `$HOME/.claude/skills/sdlc`.
   - Codex: `$HOME/.agents/skills/sdlc`.
 - **Read any existing user-level instruction file** at each core destination without
-  modifying it. Note whether the file is absent, already contains this policy, or contains
-  different content, and prepare a plain-language summary of what an existing file holds
-  and what replacing it would change.
+  modifying it. Note whether the file is absent, already contains this policy at
+  `Policy version: 0.3.0`, or contains different content, and prepare a plain-language
+  summary of what an existing file holds and what replacing it would change.
 - **Read any existing `sdlc` skill directory** at each skill destination without modifying
   it, applying the same classification as the core: note whether the directory is absent,
   already contains this `sdlc` skill at `Policy version: 0.3.0`, or contains different

@@ -529,3 +529,19 @@ Evidence: `tests/evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split
 **Pending:** formal fixture-based conformance runs (all 44 cells `NOT RUN`), live
 Codex validation, push/publication (separate authorization). Repository remains
 `NOT READY`.
+
+### Update - 2026-07-15T13:15:04+00:00
+
+**Whole-branch final review of the policy-split effort returned "With fixes."**
+Applied the adjudicated fixes to `docs/CONTINUING.md`'s continuity narrative: reworded
+the Task 1 bullet to past tense with an explicit superseded-by-`0.3.0` marker (avoiding
+the literal `Policy version: 0.2.0` and "nine named H2 sections" gate strings), corrected
+the Task 6 record to state honestly that the sweep's version-string gate hit one
+accepted historical occurrence rather than running "all clean," fixed the stale
+"four of seven tasks" count to "all seven," and replaced the next-session step that
+re-instructed running Tasks 6-7 with a step confirming their evidence already exists.
+Also linked the project entry ritual to its per-classification procedures in
+`docs/SDLC.md`, locked the `sdlc` skill backup path in `docs/CONTINUING.md`'s Locked
+decisions, matched `SETUP.md`'s core-preflight wording to the skill's version-marker
+phrasing, and added a gate-honesty lesson to `docs/LESSONS.md`. The repository remains
+`NOT READY`.

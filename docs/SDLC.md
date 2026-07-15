@@ -20,7 +20,8 @@ files or a receipt are not enough to call the workflow active: the current agent
 must discover the installed skill and plugin first. If activation requires a restart,
 report setup as incomplete until discovery succeeds in a new session. Once setup succeeds,
 this activation step never needs to run again; the [project entry ritual](../AGENTS.md)
-takes over for each project from there.
+takes over for each project from there, using the
+[per-classification procedures](../skills/sdlc/SKILL.md) it points to.
 
 ## 1. Discovery: understand the need
 

@@ -38,10 +38,11 @@ implemented and merged on `main`. The prior effort's baseline is `7a0ebae`; the 
 approved spec is `c490060` and its implementation plan is `03f9fda`. Six of the plan's
 tasks are complete:
 
-- **Task 1** (`e10ea90`, fix `7713feb`) — `AGENTS.md` is now the self-contained,
-  installable, user-level policy: `Policy version: 0.2.0`, nine named H2 sections, and a
-  project entry ritual whose continuing-project branch explicitly handles partial kit
-  state (restore what is present, report gaps, offer to fill them).
+- **Task 1** (`e10ea90`, fix `7713feb`) — made `AGENTS.md` the self-contained,
+  installable, user-level policy at policy version `0.2.0`, with nine top-level sections
+  and a project entry ritual whose continuing-project branch handled partial kit state
+  (restore what is present, report gaps, offer to fill them) — since superseded by the
+  `0.3.0` core-plus-skill split recorded below.
 - **Task 2** (`aca766c`, fix `774afed`) — `SETUP.md` replaces the deleted `BOOTSTRAP.md`
   as the one-time setup orchestration: one combined confirmation covering every
   user-level change, per-part decline, byte-identical backups under
@@ -90,7 +91,7 @@ level.
 After the above rework merged, the user asked to cut the always-loaded policy under 30
 lines with no behavior regression. This is a separate, later effort with its own spec
 and plan and its own Task numbering (distinct from Tasks 1-9 above): approved spec
-`9b6d5fe` (design (1) above), implementation plan `e1d5ba2`. Four of its seven tasks are
+`9b6d5fe` (design (1) above), implementation plan `e1d5ba2`. All seven of its tasks are
 merged on `main`:
 
 - **Task 1** (`d6bd17d`, fix `8c281ac`) — `AGENTS.md` is now the 29-line core at
@@ -105,13 +106,15 @@ merged on `main`:
 - **Task 4** (`229be19`) — `tests/CONFORMANCE.md` scenario definitions now verify the
   pair (core version/elements plus skill presence and matching version marker); the
   ledger and prior dry-run evidence records were left untouched.
-- **Task 5** (this update) — this file, `docs/LESSONS.md`, the one-time-global-setup
+- **Task 5** — this file, `docs/LESSONS.md`, the one-time-global-setup
   spec's amendment pointer, and this Flux session record the split and its
   cross-references.
-
-- **Task 6** (`f99123d`) — the repository-wide consistency sweep passed (link,
-  version-string, and stale-single-file gates all clean) with one prescribed wording fix
-  in this file's release criteria.
+- **Task 6** (`f99123d`) — the repository-wide consistency sweep's link and
+  stale-single-file gates ran clean; the version-string gate hit one occurrence, this
+  file's prior-effort Task 1 bullet's historical `0.2.0` mention, accepted at the time as
+  marked history. The whole-branch final review then flagged that accepted hit as an
+  active contradiction, which the Task 1 bullet above has since been reworded to resolve,
+  so the gate now runs clean.
 - **Task 7** — the regression dry run passed on 2026-07-15 in a fresh isolated profile:
   setup installed and verified the core-plus-skill pair (backup+replace exercised for
   BOTH a pre-seeded policy file and a pre-seeded different-content `sdlc` skill
@@ -160,7 +163,10 @@ sources of truth.
 - An existing user-level instruction file is backed up byte-identically to
   `$HOME/.agentic-starter-kit/backups/<UTC-timestamp>-<filename>` and replaced only after
   one combined, plain-language confirmation; declining a part makes zero writes for that
-  part, and declining everything makes no user-level writes at all.
+  part, and declining everything makes no user-level writes at all. An existing `sdlc`
+  skill directory is backed up the same way, to
+  `$HOME/.agentic-starter-kit/backups/<UTC-timestamp>-sdlc/`, with the backup verified
+  identical to the original file-by-file rather than by a single byte comparison.
 - `templates/` is deleted; there is no per-project template-copy step.
 - The audience is tech-aware non-developers who need an agent to teach and enforce basic
   SDLC practices; the kit is stack-neutral and supports any kind of software project.
@@ -188,12 +194,11 @@ sources of truth.
    the [documentation index](README.md), and [lessons](LESSONS.md).
 2. Inspect `git status` and confirm `main` is clean and up to date with the commits
    listed in Current state above. Preserve any existing worktree changes.
-3. Finish the progressive-disclosure effort first: run Task 6's repository-wide
-   consistency sweep (link, version-string, and stale-"single-file"-wording gates) in
-   the [implementation plan](superpowers/plans/2026-07-15-progressive-disclosure-policy.md),
-   then Task 7's regression dry run — the design's "Acceptance: regression dry run"
-   goal gate. Both tasks verify the installed core-plus-`sdlc`-skill pair together, not
-   `AGENTS.md` alone.
+3. Confirm the progressive-disclosure effort's Tasks 6-7 evidence is in place: Task 6's
+   repository-wide consistency sweep result is recorded above, and Task 7's regression
+   dry-run evidence is at
+   [`tests/evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/`](../tests/evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/).
+   Both verify the installed core-plus-`sdlc`-skill pair together, not `AGENTS.md` alone.
 4. Execute the remaining conformance ledger: run the still-`NOT RUN` S-series and
    B-series scenarios in `tests/CONFORMANCE.md` for both Claude Code and Codex in
    isolated evaluator profiles (temporary `HOME`, `CLAUDE_CONFIG_DIR`, and harness

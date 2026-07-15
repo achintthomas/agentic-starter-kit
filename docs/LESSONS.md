@@ -33,3 +33,6 @@
   honesty rules, and move procedure detail — entry-ritual steps, document structures,
   workflow sequencing — into an on-demand skill installed at setup, so the detail loads
   only in sessions that do project work.
+- A verification gate whose hits are judged acceptable must be recorded as "hit,
+  accepted, because…", never reported as clean; a later review treats the mismatch
+  between the gate's output and the record as a false claim.
