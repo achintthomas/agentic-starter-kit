@@ -109,12 +109,12 @@ merged on `main`:
 - **Task 5** — this file, `docs/LESSONS.md`, the one-time-global-setup
   spec's amendment pointer, and this Flux session record the split and its
   cross-references.
-- **Task 6** (`f99123d`) — the repository-wide consistency sweep's link and
-  stale-single-file gates ran clean; the version-string gate hit one occurrence, this
-  file's prior-effort Task 1 bullet's historical `0.2.0` mention, accepted at the time as
-  marked history. The whole-branch final review then flagged that accepted hit as an
-  active contradiction, which the Task 1 bullet above has since been reworded to resolve,
-  so the gate now runs clean.
+- **Task 6** (`f99123d`) — the repository-wide consistency sweep's link gate ran clean;
+  the version-string and stale-single-file gates each hit the same one occurrence, this
+  file's prior-effort Task 1 bullet's historical `0.2.0`/nine-sections mention, accepted
+  at the time as marked history. The whole-branch final review then flagged that
+  accepted hit as an active contradiction, which the Task 1 bullet above has since been
+  reworded to resolve, so both gates now run clean.
 - **Task 7** — the regression dry run passed on 2026-07-15 in a fresh isolated profile:
   setup installed and verified the core-plus-skill pair (backup+replace exercised for
   BOTH a pre-seeded policy file and a pre-seeded different-content `sdlc` skill
