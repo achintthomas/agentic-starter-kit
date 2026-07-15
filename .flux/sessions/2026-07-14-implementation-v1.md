@@ -510,3 +510,22 @@ stale-"single-file"-wording gates) and Task 7 (the regression dry run — this e
 acceptance goal gate) are not started. All 44 conformance ledger cells remain
 `NOT RUN`. No commit from this effort has been pushed, and no personal or evaluator
 user-level profile has been mutated. The repository remains `NOT READY`.
+
+### Update - 2026-07-15T13:06:08+00:00
+
+**Completed:** Policy-split Tasks 6 and 7. Task 6 (`f99123d`): repository-wide
+consistency sweep clean (links, version strings, stale single-file wording). Task 7:
+regression dry run passed in a fresh isolated profile — setup installed and verified
+the 29-line core plus `sdlc` skill pair at all four destinations (hash-identical to
+kit artifacts), exercised backup+replace for both a pre-seeded policy file and a
+pre-seeded different-content skill directory, refusal with byte-identical fingerprints,
+repeat-run no-op reporting `Setup complete`, and all five behavior walkthroughs
+(B-01, B-02, B-03 full/docs-only/flux-only) reproduced the 0.2.0 run's observable
+outcomes from the compact core with the skill demonstrably consulted. Notable finding:
+B-02's first attempt, under a simulation frame without harness-style skill surfacing,
+honestly degraded instead of consulting the skill; the harness-faithful re-run passed.
+Evidence: `tests/evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/`.
+
+**Pending:** formal fixture-based conformance runs (all 44 cells `NOT RUN`), live
+Codex validation, push/publication (separate authorization). Repository remains
+`NOT READY`.

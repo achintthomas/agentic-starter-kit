@@ -25,9 +25,15 @@ variances recorded alongside the evidence in
 [`tests/evidence/claude-code/acceptance-dry-run/`](tests/evidence/claude-code/acceptance-dry-run/)
 (the main ones: live official upstreams instead of controlled fixtures, the
 orchestrator playing the user, simulated fresh sessions rather than live ones, and
-per-scenario fixture mismatches). This was not a formal scenario run; all
-[conformance ledger](tests/CONFORMANCE.md) cells remain `NOT RUN`. V1 is still not
-complete and must not yet be relied on for a real setup. Still missing:
+per-scenario fixture mismatches). Later the same day, after the policy was split into
+the under-30-line core plus the installed `sdlc` skill, a regression dry run repeated
+the same setup passes and walkthroughs from the compact core with no behavior
+regression (evidence in
+[`2026-07-15-policy-split/`](tests/evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/),
+including one instructive skill-discovery finding and its resolution). Neither was a
+formal scenario run; all [conformance ledger](tests/CONFORMANCE.md) cells remain
+`NOT RUN`. V1 is still not complete and must not yet be relied on for a real setup.
+Still missing:
 
 - formal fixture-based conformance runs on Claude Code, including fresh re-runs of the
   six dry-run scenarios (S-02, S-03, S-04, B-01, B-02, B-03) to clear their recorded

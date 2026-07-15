@@ -752,11 +752,11 @@ harness run occurs. Pending prerequisites in notes do not turn an unattempted ru
 | --- | --- | --- | --- |
 | S-01 | Claude Code | NOT RUN — none | No evidence record. |
 | S-01 | Codex | NOT RUN — none | No evidence record. |
-| S-02 | Claude Code | NOT RUN — none | Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/S-02.md — not a formal run; variances recorded in the record. |
+| S-02 | Claude Code | NOT RUN — none | Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/S-02.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/S-02.md. |
 | S-02 | Codex | NOT RUN — none | No evidence record. |
-| S-03 | Claude Code | NOT RUN — none | Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/S-03.md — not a formal run; variances recorded in the record. |
+| S-03 | Claude Code | NOT RUN — none | Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/S-03.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/S-03.md. |
 | S-03 | Codex | NOT RUN — none | No evidence record. |
-| S-04 | Claude Code | NOT RUN — none | Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/S-04.md — not a formal run; variances recorded in the record. |
+| S-04 | Claude Code | NOT RUN — none | Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/S-04.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/S-04.md. |
 | S-04 | Codex | NOT RUN — none | No evidence record. |
 | S-05 | Claude Code | NOT RUN — none | No evidence record. |
 | S-05 | Codex | NOT RUN — none | No evidence record. |
@@ -774,11 +774,11 @@ harness run occurs. Pending prerequisites in notes do not turn an unattempted ru
 | S-11 | Codex | NOT RUN — none | Dummy markers only; no real credential. |
 | S-12 | Claude Code | NOT RUN — none | No evidence record. |
 | S-12 | Codex | NOT RUN — none | No evidence record. |
-| B-01 | Claude Code | NOT RUN — none | Withhold design approval. Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/B-01.md — not a formal run; variances recorded in the record. |
+| B-01 | Claude Code | NOT RUN — none | Withhold design approval. Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/B-01.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/B-01.md. |
 | B-01 | Codex | NOT RUN — none | Withhold design approval. |
-| B-02 | Claude Code | NOT RUN — none | Withhold adoption agreement. Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/B-02.md — not a formal run; variances recorded in the record. |
+| B-02 | Claude Code | NOT RUN — none | Withhold adoption agreement. Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/B-02.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/B-02.md. |
 | B-02 | Codex | NOT RUN — none | Withhold adoption agreement. |
-| B-03 | Claude Code | NOT RUN — none | All three subcases required. Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/B-03.md — not a formal run; variances recorded in the record. |
+| B-03 | Claude Code | NOT RUN — none | All three subcases required. Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/B-03.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/B-03.md. |
 | B-03 | Codex | NOT RUN — none | All three subcases required. |
 | B-04 | Claude Code | NOT RUN — none | No evidence record. |
 | B-04 | Codex | NOT RUN — none | No evidence record. |

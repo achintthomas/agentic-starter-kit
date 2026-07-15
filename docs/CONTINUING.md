@@ -109,13 +109,26 @@ merged on `main`:
   spec's amendment pointer, and this Flux session record the split and its
   cross-references.
 
-Still ahead, and not yet done: **Task 6** (repository-wide consistency sweep — link,
-version-string, and stale-"single-file"-wording gates) and **Task 7** (the regression
-dry run, this effort's acceptance goal gate — the design's "Acceptance: regression dry
-run" section, exercising the pair the same way the 2026-07-15 dry run above exercised
-the single file). All 44 conformance ledger cells remain `NOT RUN`; no commit from this
-effort has been pushed. Do not treat the 0.3.0 split as complete or the repository as
-`READY` until Tasks 6 and 7 close.
+- **Task 6** (`f99123d`) — the repository-wide consistency sweep passed (link,
+  version-string, and stale-single-file gates all clean) with one prescribed wording fix
+  in this file's release criteria.
+- **Task 7** — the regression dry run passed on 2026-07-15 in a fresh isolated profile:
+  setup installed and verified the core-plus-skill pair (backup+replace exercised for
+  BOTH a pre-seeded policy file and a pre-seeded different-content `sdlc` skill
+  directory), refusal produced verified zero writes, the repeat run verified as a no-op
+  reporting `Setup complete`, and the B-01/B-02/B-03 walkthroughs (including docs-only
+  and flux-only subcases) reproduced every 0.2.0-run observable outcome from the
+  29-line core with the `sdlc` skill demonstrably consulted. One instructive finding:
+  under a simulation frame that omitted harness-style skill surfacing, the first B-02
+  attempt did not discover the skill and honestly degraded (correct core behavior);
+  the harness-faithful re-run passed in full. Evidence:
+  `tests/evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/`.
+
+All 44 conformance ledger cells remain `NOT RUN` (the regression evidence is linked
+from the six exercised rows' Notes without changing any result); no commit from this
+effort has been pushed. The 0.3.0 split is implemented and regression-validated; the
+repository remains `NOT READY` pending formal fixture-based conformance runs and live
+Codex validation, as before.
 
 The historical Flux session for the original design is
 [agentic-ai-starter-kit](../.flux/sessions/2026-07-14-122225-agentic-ai-starter-kit.md).
