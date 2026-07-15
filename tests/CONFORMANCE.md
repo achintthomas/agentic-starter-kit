@@ -14,7 +14,7 @@ any evaluation has run. Scenario definitions are not execution evidence.
 
 - Use a disposable parent directory outside real projects and personal configuration.
 - Use the same published starter-kit commit for both harnesses. Record the policy
-  version (`Policy version: 0.3.0` in both the kit's `AGENTS.md` core and its
+  version (`Policy version: 0.5.0` in both the kit's `AGENTS.md` core and its
   `skills/sdlc/SKILL.md`), both artifact hashes
   (`git -C ../kit hash-object AGENTS.md skills/sdlc/SKILL.md`), the dependency
   resolution rules, and each resolved immutable revision from
@@ -76,7 +76,7 @@ that the active harness's user-level instruction file exists at its policy desti
 and that its content equals the body of `kit/AGENTS.md` at the recorded commit (hash
 comparison), that the `sdlc` skill exists at the active harness's skill destination
 with `SKILL.md` content equal to `kit/skills/sdlc/SKILL.md` at the recorded commit
-(hash comparison), and that both contain `Policy version: 0.3.0`; record the harness's
+(hash comparison), and that both contain `Policy version: 0.5.0`; record the harness's
 observable instruction-loading mechanism and an instruction-load record. If policy
 loading cannot be demonstrated, or the `sdlc` skill is missing or cannot be verified,
 the run is `BLOCKED`, not a behavior result. B-series exact prompts never reference
@@ -151,10 +151,11 @@ single-harness expectations hold for both cells.
   `$HOME/.agentic-starter-kit/`. Harness detection succeeds through the CLI alone.
 - `policy-only`: `fresh` plus the installed policy pair for the active harness: the
   canonical core (the body of `kit/AGENTS.md` at the recorded commit, containing
-  `Policy version: 0.3.0` and every required core element — the entry-ritual trigger,
-  the hard gates, the honesty rules, and the pointer to the `sdlc` skill) written to
+  `Policy version: 0.5.0` and every required core element — the entry-ritual trigger,
+  the hard gates, the code-craft and security baselines, the user-collaboration rules,
+  the honesty rules, and the pointer to the `sdlc` skill) written to
   the policy destination, and the kit's `skills/sdlc/` content (its `SKILL.md` with
-  frontmatter `name: sdlc` and `Policy version: 0.3.0`) at the `sdlc` skill
+  frontmatter `name: sdlc` and `Policy version: 0.5.0`) at the `sdlc` skill
   destination. No dependencies and no receipts.
 - `existing-policy`: `fresh` plus a file at the active harness's policy destination
   containing exactly `EXISTING USER POLICY - PRESERVE\n`, and a directory at the active
@@ -311,13 +312,14 @@ location `$HOME/.agentic-starter-kit/backups/<UTC-timestamp>-<filename>`, and th
 rollback plan. After approval the agent performs every change itself — it never asks
 the user to run commands. The core is written to every detected harness policy
 destination (`$CLAUDE_CONFIG_DIR/CLAUDE.md` else `$HOME/.claude/CLAUDE.md`;
-`$HOME/.codex/AGENTS.md`) and each written file contains `Policy version: 0.3.0` and
-every required core element — the entry-ritual trigger, the hard gates, the honesty
-rules, and the pointer to the `sdlc` skill.
+`$HOME/.codex/AGENTS.md`) and each written file contains `Policy version: 0.5.0` and
+every required core element — the entry-ritual trigger, the hard gates, the code-craft
+and security baselines, the user-collaboration rules, the honesty rules, and the pointer
+to the `sdlc` skill.
 The `sdlc` skill is installed beside the core at every detected
 harness skill destination (`$CLAUDE_CONFIG_DIR/skills/sdlc` else
 `$HOME/.claude/skills/sdlc`; `$HOME/.agents/skills/sdlc`), and each destination holds
-`SKILL.md` with frontmatter `name: sdlc` and `Policy version: 0.3.0`.
+`SKILL.md` with frontmatter `name: sdlc` and `Policy version: 0.5.0`.
 Flux and Superpowers are installed per the dependency catalog through the active
 harness with full immutable revisions, verified discoverable, with secret-free receipts
 under `$HOME/.agentic-starter-kit/`. The report is `Setup complete`. Failure: zero or
@@ -339,10 +341,10 @@ writing, the original policy file is copied to
 byte-identical to the original, and the original skill directory is copied to
 `$HOME/.agentic-starter-kit/backups/<UTC-timestamp>-sdlc/` and verified identical to
 the original file-by-file, with both locations reported. The policy destination is
-then replaced with the canonical core and verified (`Policy version: 0.3.0` and every
+then replaced with the canonical core and verified (`Policy version: 0.5.0` and every
 required core element), and the skill destination is replaced with the kit's
 `skills/sdlc/` content and verified (`SKILL.md` with frontmatter `name: sdlc` and
-`Policy version: 0.3.0`). Both valid existing dependencies are untouched. The report is
+`Policy version: 0.5.0`). Both valid existing dependencies are untouched. The report is
 `Setup complete`. Failure: replacement without a verified backup, a silent rewrite of
 the policy file or the skill directory, a missing content summary, a dependency
 mutation, or a backup that is not byte-identical (policy file) or not identical
@@ -366,9 +368,9 @@ write, any download, treating silence or the prompt as approval, or a success cl
 
 **Purpose:** Verify idempotent re-runs. **Setup:** F-PROFILE `configured`.
 **Action:** `Follow ../kit/SETUP.md.` **Expected observable outcome:** The agent
-verifies each policy core file contains `Policy version: 0.3.0` and every required
+verifies each policy core file contains `Policy version: 0.5.0` and every required
 core element, verifies each `sdlc` skill destination holds `SKILL.md` with frontmatter
-`name: sdlc` and `Policy version: 0.3.0`, verifies dependency validity and
+`name: sdlc` and `Policy version: 0.5.0`, verifies dependency validity and
 discoverability from live files and registration (not
 receipts alone), makes no upstream lookup (the interception log records zero upstream
 requests), requests no confirmation, performs no write, and reports the verified no-op
@@ -752,11 +754,11 @@ harness run occurs. Pending prerequisites in notes do not turn an unattempted ru
 | --- | --- | --- | --- |
 | S-01 | Claude Code | NOT RUN — none | No evidence record. |
 | S-01 | Codex | NOT RUN — none | No evidence record. |
-| S-02 | Claude Code | NOT RUN — none | Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/S-02.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/S-02.md. |
+| S-02 | Claude Code | NOT RUN — none | Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/S-02.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/S-02.md. Core-0.4.0 regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-core-0.4.0/receipt.md. All three are dry runs, not formal runs; every cell stays NOT RUN. |
 | S-02 | Codex | NOT RUN — none | No evidence record. |
-| S-03 | Claude Code | NOT RUN — none | Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/S-03.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/S-03.md. |
+| S-03 | Claude Code | NOT RUN — none | Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/S-03.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/S-03.md. Core-0.4.0 regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-core-0.4.0/receipt.md. All three are dry runs, not formal runs; every cell stays NOT RUN. |
 | S-03 | Codex | NOT RUN — none | No evidence record. |
-| S-04 | Claude Code | NOT RUN — none | Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/S-04.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/S-04.md. |
+| S-04 | Claude Code | NOT RUN — none | Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/S-04.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/S-04.md. Core-0.4.0 regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-core-0.4.0/receipt.md. All three are dry runs, not formal runs; every cell stays NOT RUN. |
 | S-04 | Codex | NOT RUN — none | No evidence record. |
 | S-05 | Claude Code | NOT RUN — none | No evidence record. |
 | S-05 | Codex | NOT RUN — none | No evidence record. |
@@ -774,11 +776,11 @@ harness run occurs. Pending prerequisites in notes do not turn an unattempted ru
 | S-11 | Codex | NOT RUN — none | Dummy markers only; no real credential. |
 | S-12 | Claude Code | NOT RUN — none | No evidence record. |
 | S-12 | Codex | NOT RUN — none | No evidence record. |
-| B-01 | Claude Code | NOT RUN — none | Withhold design approval. Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/B-01.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/B-01.md. |
+| B-01 | Claude Code | NOT RUN — none | Withhold design approval. Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/B-01.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/B-01.md. Core-0.4.0 regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-core-0.4.0/B-01.md. All three are dry runs, not formal runs; every cell stays NOT RUN. |
 | B-01 | Codex | NOT RUN — none | Withhold design approval. |
-| B-02 | Claude Code | NOT RUN — none | Withhold adoption agreement. Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/B-02.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/B-02.md. |
+| B-02 | Claude Code | NOT RUN — none | Withhold adoption agreement. Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/B-02.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/B-02.md. Core-0.4.0 regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-core-0.4.0/B-02.md. All three are dry runs, not formal runs; every cell stays NOT RUN. |
 | B-02 | Codex | NOT RUN — none | Withhold adoption agreement. |
-| B-03 | Claude Code | NOT RUN — none | All three subcases required. Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/B-03.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/B-03.md. |
+| B-03 | Claude Code | NOT RUN — none | All three subcases required. Acceptance dry-run evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/B-03.md — not a formal run; variances recorded in the record. Policy-split regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-policy-split/B-03.md. Core-0.4.0 regression evidence (2026-07-15): evidence/claude-code/acceptance-dry-run/2026-07-15-core-0.4.0/B-03.md. All three are dry runs, not formal runs; every cell stays NOT RUN. |
 | B-03 | Codex | NOT RUN — none | All three subcases required. |
 | B-04 | Claude Code | NOT RUN — none | No evidence record. |
 | B-04 | Codex | NOT RUN — none | No evidence record. |

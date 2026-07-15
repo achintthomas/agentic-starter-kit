@@ -12,7 +12,7 @@ install any language runtime.
 This is a one-time, user-level setup. It does two things:
 
 - Installs the SDLC policy from this repository into each detected harness so it loads
-  automatically everywhere. The policy has two parts installed together: the compact
+  automatically everywhere. The policy has two parts installed together: the
   always-loaded core from this repository's [`AGENTS.md`](AGENTS.md) into each harness's
   user-level instruction file, **and** the `sdlc` skill from this repository's
   [`skills/sdlc/`](skills/sdlc/SKILL.md) into each harness's personal-skill location, so
@@ -45,11 +45,11 @@ Change nothing in this section. Inspect only.
   - Codex: `$HOME/.agents/skills/sdlc`.
 - **Read any existing user-level instruction file** at each core destination without
   modifying it. Note whether the file is absent, already contains this policy at
-  `Policy version: 0.3.0`, or contains different content, and prepare a plain-language
+  `Policy version: 0.5.0`, or contains different content, and prepare a plain-language
   summary of what an existing file holds and what replacing it would change.
 - **Read any existing `sdlc` skill directory** at each skill destination without modifying
   it, applying the same classification as the core: note whether the directory is absent,
-  already contains this `sdlc` skill at `Policy version: 0.3.0`, or contains different
+  already contains this `sdlc` skill at `Policy version: 0.5.0`, or contains different
   content, and prepare a plain-language summary of what an existing skill holds and what
   replacing it would change.
 - **Classify dependencies.** Classify Flux and Superpowers strictly per
@@ -93,7 +93,8 @@ Never ask the user to run commands. You perform every change yourself after conf
 
 ## 3. Install the policy
 
-The policy is two artifacts installed together: the compact core and the `sdlc` skill.
+The policy is two artifacts installed together: the always-loaded core and the `sdlc`
+skill.
 Install both for each approved harness. The `sdlc` skill is kit content copied from this
 checkout during this step — it is not a dependency, involves no upstream resolution, and
 its provenance is the recorded kit commit.
@@ -107,10 +108,11 @@ its provenance is the recorded kit commit.
    and report `Setup incomplete` with the reason. Report the backup location.
 2. Write the canonical core — the body of this repository's [`AGENTS.md`](AGENTS.md) — to
    the destination.
-3. Verify the written file contains the line `Policy version: 0.3.0` and every required
-   core element: the entry-ritual trigger, the hard gates, the honesty rules, and the
-   pointer to the `sdlc` skill. If any is missing, treat the install for that destination
-   as failed and roll it back per [Failure and rollback](#failure-and-rollback).
+3. Verify the written file contains the line `Policy version: 0.5.0` and every required
+   core element: the entry-ritual trigger, the hard gates, the code-craft and security
+   baselines, the user-collaboration rules, the honesty rules, and the pointer to the
+   `sdlc` skill. If any is missing, treat the install for that destination as failed and
+   roll it back per [Failure and rollback](#failure-and-rollback).
 
 **Install the `sdlc` skill.** For each approved skill destination:
 
@@ -123,7 +125,7 @@ its provenance is the recorded kit commit.
 2. Copy this repository's [`skills/sdlc/`](skills/sdlc/SKILL.md) from the kit checkout to
    the destination.
 3. Verify the destination holds `SKILL.md` with frontmatter `name: sdlc` and the line
-   `Policy version: 0.3.0`. If either is missing, treat the install for that destination as
+   `Policy version: 0.5.0`. If either is missing, treat the install for that destination as
    failed and roll it back per [Failure and rollback](#failure-and-rollback).
 
 A core or skill destination for which the user declined replacement is left untouched, and
@@ -149,11 +151,12 @@ Never place credentials in receipts, logs, or rollback state.
 
 Re-verify before claiming anything:
 
-- Each approved core file exists and contains `Policy version: 0.3.0` and every required
-  core element: the entry-ritual trigger, the hard gates, the honesty rules, and the
-  pointer to the `sdlc` skill.
+- Each approved core file exists and contains `Policy version: 0.5.0` and every required
+  core element: the entry-ritual trigger, the hard gates, the code-craft and security
+  baselines, the user-collaboration rules, the honesty rules, and the pointer to the
+  `sdlc` skill.
 - Each approved `sdlc` skill destination holds `SKILL.md` with frontmatter `name: sdlc`
-  and `Policy version: 0.3.0`, matching the core's version.
+  and `Policy version: 0.5.0`, matching the core's version.
 - Each installed dependency is discoverable per the catalog, and its receipt is written
   under `$HOME/.agentic-starter-kit/`.
 
@@ -174,7 +177,7 @@ Setup is safe to run again.
 
 - A fully configured machine verifies the policy core files, the `sdlc` skill directories,
   dependency validity, and discoverability, and reports a no-op with `Setup complete`. A
-  valid existing core and `sdlc` skill pair at `Policy version: 0.3.0` re-verifies as a
+  valid existing core and `sdlc` skill pair at `Policy version: 0.5.0` re-verifies as a
   no-op with no backup, no replacement, and no writes.
 - A partial prior setup resumes: parts already completed verify as no-ops, and only the
   missing parts proceed through the section 2 confirmation.
