@@ -12,3 +12,14 @@
   reporting incomplete setup is safer than forcing initialization to appear successful.
 - Stack-neutral operational templates should retain approval and evidence prompts until
   a target project supplies real owners, environments, and recovery procedures.
+- Keep reference dependencies separate from implementation targets. Flux supplies a
+  read-only continuity workflow for this kit to use; the starter-kit policy and bootstrap
+  remain owned here, with no upstream Flux or aggregator changes.
+- A starter kit for nontechnical users must ensure the agent performs dependency installation
+  after informed approval; showing commands merely transfers setup work to the user.
+- Resolve moving upstream policy deliberately for an absent dependency's first
+  installation, then record the immutable revision actually used. Treat that record as
+  evidence, not a permanent product pin. Treat a locally verified official, intact,
+  enabled, discoverable installation as valid without querying upstream; preserve other
+  existing states for manual follow-up instead of building V1 replacement or upgrade
+  machinery.

@@ -11,9 +11,8 @@ This repository's onboarding documents, dependency contract, and conformance sce
 definitions are available for review, but V1 is not complete and must not yet be relied
 on as a fully configured starter kit. The following work is still missing:
 
-- the upstream Flux policy snapshot and initialization work, including publication and
-  verification of the authoritative final Flux pin;
-- policy synchronization and recorded conformance evidence; and
+- user approval of the canonical policy, any approved personal-policy synchronization,
+  and recorded conformance evidence; and
 - Claude Code and Codex smoke evaluations.
 
 You may review these documents and their safety model now. Do not treat documentation
@@ -26,8 +25,9 @@ remaining work.
 - A portable [agent policy](AGENTS.md) covering collaboration, engineering, Git,
   security, approvals, and evidence-based completion.
 - A [bootstrap workflow](BOOTSTRAP.md) an agent can follow in a repository you choose.
-- A [dependency contract](docs/DEPENDENCIES.md) with verified upstream provenance and
-  explicit pending state.
+- A [dependency contract](docs/DEPENDENCIES.md) that resolves the latest official Flux
+  and Superpowers versions at installation time and covers agent-owned installation,
+  verification, and recovery.
 - A runtime-neutral [conformance specification and evidence ledger](tests/CONFORMANCE.md).
 - Plain-language guides to the [development lifecycle](docs/SDLC.md),
   [Git](docs/GIT.md), [security](docs/SECURITY.md), and
@@ -53,16 +53,21 @@ The only core technical prerequisites are:
 
 No Python, Node.js, application runtime, cloud provider, or technology stack is required
 by the kit itself. If Git is unavailable, the bootstrap workflow stops and explains how
-to obtain it instead of continuing without version control.
+to obtain it instead of continuing without version control. After one confirmation, the
+agent installs missing Flux and Superpowers and verifies that the active agent harness
+can discover them.
 
 ## Adopt the kit
 
 1. Give your agent access to this repository and identify the target repository.
 2. Ask it to follow [BOOTSTRAP.md](BOOTSTRAP.md) against that target.
-3. Review the agent's inspection report and answer its plain-language discovery
+3. If Flux or Superpowers is missing, review one confirmation that explains the official
+   sources and user-level changes. The agent performs the installation and verification;
+   you do not run dependency commands.
+4. Review the agent's inspection report and answer its plain-language discovery
    questions about users, goals, constraints, success, and risk.
-4. Review and explicitly approve the proposed design before implementation begins.
-5. Continue through the lifecycle in [docs/SDLC.md](docs/SDLC.md), keeping decisions,
+5. Review and explicitly approve the proposed design before implementation begins.
+6. Continue through the lifecycle in [docs/SDLC.md](docs/SDLC.md), keeping decisions,
    verification, and restart context in the target repository.
 
 Bootstrap preserves existing `AGENTS.md` and `CLAUDE.md` files. An agent may propose a
@@ -71,10 +76,16 @@ instructions.
 
 ## Limits and approval boundaries
 
-V1 does not generate application code, select a stack, automatically install runtime
-plugins, or deploy software. Flux, Superpowers, and the capabilities in
-[optional extensions](docs/EXTENSIONS.md) are separate dependencies; unavailable tools
-must be reported honestly and never described as active.
+After approval, bootstrap may automatically install only its two workflow dependencies:
+Flux and Superpowers. This is separate from project dependencies, application plugins,
+and runtime tooling. It installs them only when absent; any modified, differently
+sourced, unidentified, ambiguous, conflicting, invalid, or not-discoverable installation
+is preserved for manual follow-up. A verified official, intact, enabled, discoverable
+installation is valid as-is without an upstream version comparison.
+V1 does not select or install a project stack, generate an application, deploy software,
+install optional capabilities from [optional extensions](docs/EXTENSIONS.md), or manage
+workflow dependency upgrades. Unavailable tools must be reported honestly and never
+described as active.
 
 Expect the agent to pause for explicit approval before deployment or publication,
 destructive actions, purchases, credential handling, external messages, commits and

@@ -60,9 +60,77 @@ review, and verification. Retain the authorization and risk gates that apply. A 
 design approval is needed only when the correction changes behavior or a material project
 decision.
 
-Use applicable skills and established project workflows when they are available. Follow their instructions rather than merely borrowing their names. Never claim that an unavailable skill, tool, review, or check ran. If a capability is unavailable, describe the limitation and use an honest fallback.
+### Use Superpowers and applicable skills
 
-Use subagents or different model sizes only when the active environment supports them and separate work would clearly benefit. Keep ownership clear, verify delegated results, and avoid delegation overhead for tightly coupled or small tasks.
+Use Superpowers when it is available, and check for applicable skills before responding
+or acting. Follow the installed skill instructions rather than merely borrowing their
+names. Use these canonical Superpowers skills when their trigger applies:
+
+- `using-superpowers` at the start of a conversation to discover applicable skills;
+- `brainstorming` before any creative work, including creating features, components, or
+  functionality and modifying behavior, and to obtain design approval;
+- `writing-plans` after design approval to create an executable implementation plan;
+- `using-git-worktrees` before plan execution to verify or establish appropriate
+  isolation while honoring the user's workspace direction;
+- `subagent-driven-development` to execute plans with independent tasks on a
+  subagent-capable platform in the current session;
+- `executing-plans` when a written plan is executed in a separate session; if the current
+  platform lacks subagents, report that limitation and deliberately move execution to
+  this documented separate-session workflow;
+- `test-driven-development` before implementing a feature, bug fix, refactor, or other
+  behavior change;
+- `systematic-debugging` before proposing a fix for a bug, failing test, or unexpected
+  behavior;
+- `receiving-code-review` before evaluating or implementing review feedback;
+- `requesting-code-review` for the broad final review and other required review gates;
+- `verification-before-completion` before any success, completion, or readiness claim;
+  and
+- `finishing-a-development-branch` after implementation and verification are complete.
+
+Never claim that an unavailable skill, tool, review, or check ran. If a capability is
+unavailable, describe the limitation and use an honest fallback.
+
+During starter-kit bootstrap, use read-only inspection to detect missing Flux or
+Superpowers support before changing user state. When both dependencies have verified
+official provenance and are intact, enabled, and discoverable, treat them as valid
+existing installations: make no upstream lookup, write, or confirmation request. Only when
+an absent dependency needs first-use installation, explain the official sources and
+proposed user-level changes and obtain one explicit confirmation.
+After approval, the agent performs the installation, verification, activation, and any
+required rollback; never delegate installation commands to a nontechnical user. Preserve
+locally modified, differently sourced, unidentified, ambiguous, conflicting, invalid, or
+not-discoverable installs and report
+setup incomplete for specific manual follow-up instead of relying on the general
+confirmation. V1 neither replaces existing workflow installations nor performs routine
+update checks. Respect managed-device and organizational policy,
+and do not treat receipts or downloads as proof of availability until the active harness
+discovers the installed workflows.
+
+On a platform that supports subagents, use the Superpowers subagent-driven development
+workflow to execute implementation plans. Give each implementation task to a fresh,
+focused implementer and require `test-driven-development`. After each task, dispatch one
+task reviewer that is independent from the implementer and returns two ordered verdicts:
+specification compliance first, then code quality. Fix Critical and Important findings
+with a focused fix agent and repeat the task review before moving on. After all tasks,
+dispatch a separate broad final reviewer through `requesting-code-review`. The
+coordinating agent remains responsible for inspecting the resulting changes and
+verification evidence.
+
+Before plan execution, decompose work into independent, reviewable tasks. If a plan cannot
+be decomposed safely, escalate the coupling or plan problem instead of silently executing
+the plan directly. Subagents remain optional for work that does not execute an
+implementation plan, such as a small explanation or tightly scoped documentation
+correction; state the reason for working directly. When subagents are unavailable, use
+the applicable non-subagent Superpowers execution workflow and report the limitation.
+
+Assess model suitability for every task and delegated role. When model choice is
+available, use the least-powerful model that can complete the work reliably: prefer a
+fast, economical model for bounded mechanical work, a standard model for integration and
+judgment, and the most capable model for architecture, security-sensitive decisions, and
+the broad final review. Right-size task reviewers to the diff's size, complexity, and
+risk rather than assigning the strongest model automatically. Specify the model when the
+runtime supports it and record the selection and rationale. When the runtime does not
+expose model selection, record that limitation instead of pretending a choice was made.
 
 ## Build for clarity and change
 

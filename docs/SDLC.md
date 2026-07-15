@@ -3,6 +3,23 @@
 An SDLC is a repeatable way to turn a need into a reliable change. The stages below are
 checkpoints, not bureaucracy: each catches a different kind of expensive mistake.
 
+## 0. Activate the workflow
+
+Begin with the workflow dependency preflight in `BOOTSTRAP.md`. If Flux or Superpowers
+is missing, the agent explains the official sources and proposed user-level changes,
+then asks for one confirmation. The agent installs only the missing dependency or
+dependencies and verifies both dependencies.
+The user does not need to run installation commands.
+
+Bootstrap V1 installs only absent workflow dependencies. A verified official, intact,
+enabled, discoverable installation is valid without an upstream comparison. Bootstrap
+preserves modified, differently sourced, unidentified, ambiguous, conflicting, invalid,
+or not-discoverable installations for specific manual follow-up.
+Installation
+files or a receipt are not enough to call the workflow active: the current agent harness
+must discover the installed skill and plugin first. If activation requires a restart,
+report setup as incomplete until discovery succeeds in a new session.
+
 ## 1. Discovery: understand the need
 
 Identify the goal, users, current behavior, constraints, success criteria, and risks.
@@ -20,6 +37,26 @@ changes behavior begins. Record lasting choices in a decision log.
 Break the approved design into small steps with a verification method for each. A
 written plan should make partial progress reviewable and name any approval or dependency
 needed.
+
+When Superpowers is available, use `brainstorming` for design, `writing-plans` for the
+approved implementation plan, `test-driven-development` for implementation,
+`systematic-debugging` for failures, `verification-before-completion` before success
+claims, `receiving-code-review` before acting on review feedback, and
+`finishing-a-development-branch` at completion. On platforms with subagents,
+execute plans with independent tasks through `subagent-driven-development`: use a fresh
+implementer for each task and one independent task reviewer that returns specification
+then quality verdicts. Fix blocking findings and repeat that review before the next task;
+after all tasks, use `requesting-code-review` for a separate broad final review. If a plan
+cannot be decomposed into independent tasks, escalate the plan instead of bypassing the
+workflow. When subagents are unavailable, report that limitation and use the installed
+skill's documented separate-session `executing-plans` workflow.
+
+Assess model suitability for every task and review role. When selection is available,
+use the least-powerful adequate model: fast and economical for bounded mechanical work,
+standard for integration and judgment, and most capable for architecture, sensitive
+security decisions, and broad final review. Scale task-review models to the diff's size,
+complexity, and risk. Record the selection and rationale, or record when the platform
+does not expose a choice.
 
 ## 4. Develop with tests first
 

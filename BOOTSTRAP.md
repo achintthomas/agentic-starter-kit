@@ -44,29 +44,74 @@ Obtain explicit confirmation, then run `git init` only if approved. If the user 
 stop and report `Setup incomplete`; do not change project files without the repository
 protection required by this kit.
 
-## 3. Confirm workflow dependencies
+## 3. Resolve and install workflow dependencies
 
 Before any Flux initialization, read the starter kit's authoritative
-[dependency catalog](docs/DEPENDENCIES.md) and confirm access to the exact pinned Flux
-and Superpowers versions using their official sources and installation guidance. The
-catalog currently records a published Flux native-file baseline, but the final V1 Flux
-policy-snapshot pin is still `PENDING`. Therefore full bootstrap must report
-`Setup incomplete` and skip Flux initialization until that final pin and its authoritative
-instructions are published, verified, and recorded. Do not treat the baseline as the
-final pin.
+[dependency catalog](docs/DEPENDENCIES.md) and follow its current resolution,
+installation, verification, receipt, and rollback contract. Keep Flux, Superpowers, and
+any aggregator repository read-only; do not modify or publish to them.
 
-Once the catalog exists, do not silently use an unpinned or different version. If a
-dependency is unreachable, or the network, source, pin, installation mechanism, or a
-required capability is unavailable, continue only with safe independent work and label
-setup incomplete. State which workflow cannot be claimed. Never imitate a missing
-dependency while saying that it ran.
+Perform these steps in order:
 
-If a dependency is not installed, show the relevant official installation or access
-steps for the user's environment and explain what they change. Do not automatically
-install a plugin, alter global configuration, or substitute a different release.
+1. Detect whether the active harness is Codex or Claude Code and resolve the real user
+   profile, harness configuration, personal skill, plugin, marketplace, receipt, rollback,
+   and staging paths. Do not infer paths from examples or guess how an unsupported
+   harness is configured.
+2. Without changing user state, inspect the live Flux files and Superpowers registration,
+   installed provenance, enabled state, and workflow discovery. If a dependency is absent,
+   resolve its latest official version according to the dependency catalog. Do not query
+   upstream merely to compare or update an existing valid installation. Validate the
+   applicable official sources, licenses, manifests, required files, and paths as the
+   dependency catalog requires.
+3. Classify each installed dependency from the current filesystem and harness evidence.
+   A receipt, resolved commit, or completed download is per-run evidence, not a repository
+   pin or proof that the active harness can discover the workflow.
+4. Make no write, request no confirmation, upstream lookup, or download when
+   both dependencies have verified official installed provenance, are intact and enabled,
+   and every required workflow is discoverable in the active harness.
+5. Preserve and stop on any locally modified, differently sourced, unidentified,
+   ambiguous, conflicting, invalid, or not-discoverable installation. Request specific
+   manual follow-up and report `Setup incomplete`; do
+   not overwrite, merge, deactivate, or replace that state under the general first-use
+   confirmation.
+6. Only absent dependencies enter the general confirmation flow. Explain
+   the official sources, resolved versions and full commits,
+   destinations, network access, harness-native commands, staging,
+   and rollback plan. Then ask for one plain-language confirmation covering the proposed
+   first-use installation. A refusal causes no user-level write and must
+   be reported as `Setup incomplete` with the unavailable workflows named.
+7. After approval, the agent performs all staging, installation, verification,
+   activation, receipt, and rollback operations in the dependency catalog. Do
+   not broaden that approval to unrelated user or harness state.
+   **Do not ask the user to run installation commands.**
+8. After any installation or verification failure, roll back every change made by the
+   current attempt.
+   This applies to a single dependency installation. If the confirmed
+   operation is joint, also roll back a newly successful companion dependency that was
+   not current before the attempt. Verify restored files and native registration. If
+   restoration cannot be proven, stop and report the remaining paths and registrations.
+9. Use a native, agent-callable reload when available and repeat discovery. If the current
+   session cannot load a verified installation, report `Setup incomplete` because
+   activation is pending and ask the user only to restart or open a new agent session.
+   Resume the checks in that session and do not claim the workflows are active until
+   discovery succeeds.
 
-Do not request raw credentials in chat or place them in files to gain access. Any
-credential handling needs explicit approval and an approved protected mechanism.
+Repeated bootstrap verifies an official, intact, enabled, discoverable installation as
+a safe no-op without comparing it with upstream. V1 does not perform routine update
+checks or replace any existing workflow installation.
+
+The dependency catalog's complete failure rules govern. Report `Setup incomplete` for,
+without limiting those rules: declined confirmation; missing Git, harness CLI, capability,
+or permission; unavailable network or an unreachable official source; an unresolved
+latest stable release, tag, or commit; an invalid or unverified license, manifest,
+required file, or path; managed-policy or sandbox rejection; a partial installation; any
+installation or verification failure not fully restored; rollback uncertainty; modified
+or otherwise invalid or not-discoverable state awaiting manual follow-up; or pending
+activation. Continue only safe
+work that does not depend on the unavailable workflow, and never imitate a missing
+dependency while saying it ran.
+Never request raw credentials in chat, place them in files, or store them in receipts,
+logs, or rollback state.
 
 ## 4. Preserve the existing instruction system
 
@@ -107,11 +152,12 @@ An unresolved required artifact means `Setup incomplete`.
 ## 6. Establish Flux continuity safely
 
 Use native file reads and writes to inspect `.flux/`. Do not require a language runtime
-or helper script. Enter this step only after the pinned dependency checks in step 3 pass.
+or helper script. Enter this step only after step 3's
+current dependency installation and activation checks pass.
 
-- If no Flux state exists and the approved pinned Flux instructions are available,
+- If no Flux state exists and the verified installed Flux skill is available,
   initialize the required directories, active-session pointer, and session document
-  exactly as that version specifies.
+  exactly as that skill specifies.
 - If a valid inactive state exists, preserve it and start or resume a session according
   to the user's goal.
 - If an active session exists, do not replace it. Report it and ask whether to resume it
@@ -158,8 +204,8 @@ current state, locked decisions, next steps, verification, and risks using the
 
 - **Setup complete:** the target is a Git repository; its instruction system was reviewed;
   all required target documents and any recorded runbook deferral are in place; valid
-  continuity state and pinned dependency access are confirmed; and discovery and design
-  approval are complete.
+  continuity state is in place; Flux and Superpowers are both active and discoverable;
+  and discovery and design approval are complete.
 - **Setup incomplete:** identify every missing capability, dependency, approval, or
   malformed state and the safest next step.
 

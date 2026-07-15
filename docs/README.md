@@ -23,8 +23,8 @@ and then ask an agent to follow [the bootstrap workflow](../BOOTSTRAP.md).
   and approval gates.
 - [Deployment readiness](DEPLOYMENT-READINESS.md) — evidence, recovery, readiness
   outcomes, and the deployment approval boundary.
-- [Workflow dependencies](DEPENDENCIES.md) — pinned upstream provenance, capabilities,
-  verification, degraded behavior, and update policy.
+- [Workflow dependencies](DEPENDENCIES.md) — latest-official first-use resolution,
+  agent-owned installation, verification, and rollback.
 - [Glossary](GLOSSARY.md) — concise definitions of terms used by the kit.
 - [Optional extensions](EXTENSIONS.md) — capability-dependent review, UI, compliance,
   and provider workflows.

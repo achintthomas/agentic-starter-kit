@@ -210,7 +210,8 @@ verification for Flux baseline
 policy-snapshot pin pending and full setup incomplete. The conformance specification
 defines isolated manual scenarios and a separate Claude Code and Codex evidence ledger;
 every smoke cell remains `NOT RUN`, and policy synchronization remains blocked pending
-authorized personal synchronization and publication of the Flux snapshot.
+authorized personal synchronization and what was then believed to require publication
+of a Flux snapshot. That upstream-publication assumption was later corrected below.
 
 **Unaudited historical observation:** The contemporaneous Task 3 notes reported 33
 expected pre-implementation failures and later reported all 33 conditions present. The
@@ -313,3 +314,82 @@ for every A-series scenario. P-03 now uses the exact tracked Markdown manifest, 
 searches, manual-review categories, and a source/license provenance inventory. The link
 gate above now enumerates tracked Markdown with Git, including both hidden Flux sessions.
 No scenario was run and every harness ledger cell remains `NOT RUN — none`.
+
+### Update - 2026-07-14T20:00:00+00:00
+
+**Scope correction:** The user clarified that Flux was provided only as a reference for
+building this repository. Flux commit `2b90b56` is therefore the final read-only V1
+reference pin. Starter-kit policy, bootstrap behavior, and conformance scenarios stay in
+this repository. No Flux policy snapshot, Flux publication, or `carver-tools` update is
+part of V1. Earlier session entries describing a pending final Flux pin or upstream
+publication are retained only as historical context and are superseded by this update.
+
+**Current outstanding work:** User approval for the canonical policy and any personal
+master synchronization; execution and evidence for all Claude Code and Codex conformance
+cells; final repository verification and readiness assessment; and explicit authorization
+for any commit or push of the starter-kit changes.
+
+### Update - 2026-07-14T20:15:00+00:00
+
+**Policy clarification:** The user required the portable policy to name Superpowers and
+make its execution discipline explicit. The policy and design now name the canonical
+skills, require subagent-driven implementation-plan execution for independent tasks on
+capable platforms, use a fresh implementer plus one independent task reviewer returning
+ordered specification and quality verdicts, require fix/re-review loops and a separate
+broad final review, and assess model suitability for every task. Task reviewers scale to
+diff risk; the most capable model is reserved for architecture, security-sensitive work,
+and broad final review. Unavailable capabilities must be reported rather than implied.
+
+### Update - 2026-07-15T01:05:20+00:00
+
+**Approved first-use dependency installation:** The user approved agent-owned first-use
+installation of Flux and Superpowers after one informed user-level confirmation. Each run
+resolves the latest official upstream versions, records immutable revisions and
+secret-free receipts as evidence rather than permanent product pins, and requires
+separate approval for later upgrades. Flux, Superpowers, and aggregator repositories
+remain read-only and receive no upstream mutation. The approved amendment is
+[`docs/superpowers/specs/2026-07-15-first-use-dependency-installation-design.md`](../../docs/superpowers/specs/2026-07-15-first-use-dependency-installation-design.md).
+Older fixed-pin and non-installer entries in this session are retained as history but are
+superseded for the current implementation.
+
+**Implementation status:** Tasks 1, 2, and 3 were implemented without commits. Each
+received independent ordered specification and quality review, initially had findings,
+received focused fixes, and passed re-review with specification `PASS` and quality
+`APPROVED`. Task 4 durable-document reconciliation is in progress. No commit, push, full
+conformance scenario, Claude Code smoke evaluation, or Codex smoke evaluation has
+occurred for this amendment.
+
+### Update - 2026-07-15T02:03:00+00:00
+
+**First-use-only scope clarification:** The user clarified that the kit primarily serves
+nontechnical users without an existing agent setup and bootstrap is intended to run once.
+V1 therefore installs only absent Flux or Superpowers dependencies after one explained
+confirmation. A repeat run with valid official, intact, enabled, discoverable dependencies
+is a read-only local no-op without a routine upstream version check. Every older,
+modified, unidentified, ambiguous, or conflicting installation is preserved without
+replacement, deactivation, merge, backup, or update; setup remains incomplete pending
+specific manual follow-up. This decision supersedes this session's earlier older-clean
+replacement and later-upgrade provisions. Latest-official resolution still occurs for an
+absent dependency's first installation, and the immutable result remains per-run evidence
+rather than a permanent product pin.
+
+Conformance B-15 now tests zero-mutation preservation of older-clean installs, and B-19
+tests harness-native provenance observability. In particular, Codex plugin-list JSON is
+used only for fields it exposes; marketplace source/ref is verified from redacted native
+configuration and the full commit from the marketplace checkout's clean Git state and
+`git rev-parse HEAD`. No profile, upstream, commit, push, conformance run, or smoke run
+was performed for this clarification.
+
+### Update - 2026-07-15T03:15:00+00:00
+
+**Local-validity clarification:** The user confirmed that V1 is one-time bootstrap for
+nontechnical users and does not need upgrade behavior. Bootstrap therefore does not use
+upstream history to label a clean official installation as older. Any locally verified
+official, intact, enabled, discoverable Flux or Superpowers installation is valid and
+unchanged without an upstream lookup, including a historical-revision test fixture.
+Latest-official resolution occurs only for an absent dependency. Modified, differently
+sourced, unidentified, ambiguous, conflicting, invalid, or not-discoverable states remain
+protected and stop all first-use installation flow for specific manual follow-up. This
+supersedes the immediately preceding session wording about preserving an `older-clean`
+classification. No profile, upstream, commit, push, conformance run, or smoke run was
+performed for this clarification.

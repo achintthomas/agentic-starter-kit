@@ -16,9 +16,18 @@ extensions guide covers capabilities that are genuinely optional.
 - **Deploy:** place a version into an environment where it can be used.
 - **Design:** an agreed description of the approach, boundaries, and tradeoffs.
 - **Flux:** a workflow dependency required for complete setup; it manages transient
-  progress and restart context. If unavailable, report degraded, incomplete setup and do
-  not claim Flux ran.
+  progress and restart context. When it is absent, bootstrap installs the latest version
+  resolved from the official upstream source after confirmation. If it remains
+  unavailable, report degraded, incomplete setup and do not claim Flux ran. A verified
+  official, intact, enabled, discoverable installation is valid without an upstream
+  comparison; preserve other existing Flux states for manual follow-up.
 - **Git:** version-control software that records and compares project changes.
+- **Installation receipt:** a secret-free user-level record of official sources,
+  immutable resolved revisions, approved changes, verification, rollback, and
+  activation. The installation receipt is evidence about an installation attempt, not
+  live proof that a dependency is present, enabled, or discoverable now.
+- **Latest stable release:** the most recently published release that is neither a draft
+  nor a prerelease.
 - **Least privilege:** granting only the access needed for a task.
 - **Migration:** a controlled change to stored data or infrastructure.
 - **Observability:** evidence from logs, metrics, traces, and health signals about behavior.
@@ -30,8 +39,12 @@ extensions guide covers capabilities that are genuinely optional.
 - **Secret:** sensitive credential material such as a token, key, or password.
 - **Stack:** the technologies used to build and run a project.
 - **Superpowers:** a workflow dependency required for complete setup; it supports design,
-  planning, TDD, debugging, review, and verification. If unavailable, report the missing
-  workflow rather than imitating it.
+  planning, subagent-driven implementation, TDD, debugging, independent review,
+  verification, and branch completion. When it is absent, bootstrap installs the latest
+  stable release resolved from the official upstream source after confirmation. If it
+  remains unavailable, report the missing workflow rather than imitating it. A verified
+  official, intact, enabled, discoverable installation is valid without an upstream
+  comparison; preserve other existing states for manual follow-up.
 - **TDD:** test-driven development; confirm a test fails before implementing its behavior.
 - **Verification:** fresh evidence that a stated requirement or check is satisfied.
 - **Worktree:** an additional working directory linked to the same Git repository.

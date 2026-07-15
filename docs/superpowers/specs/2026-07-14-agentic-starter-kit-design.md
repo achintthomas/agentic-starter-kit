@@ -1,15 +1,24 @@
 # Agentic Development Starter Kit
 
+> **Approved amendment:** [First-Use Workflow Dependency Installation](2026-07-15-first-use-dependency-installation-design.md)
+> supersedes this design's original fixed dependency pins and non-installation
+> requirements. The requirements below incorporate that amendment.
+
 ## Summary
 
 Build a runtime-neutral, guided SDLC system for tech-aware non-developers who want agents to produce near-deployment-ready codebases.
 
-The Flux work changes the original approach in two ways:
+The Flux reference constrains the approach in two ways:
 
 - Do not add Python detection, fallbacks, helper installation, or helper tests. Flux assumes no language runtime and uses native agent file operations.
-- Use published Flux commit `2b90b56` as the clean baseline. After adding the shared `AGENTS.md` initialization template, publish a new Flux commit and pin that final SHA in the starter kit.
+- Keep Flux read-only. At installation time, resolve the official repository's current
+  default branch `HEAD` to a full commit and record that immutable revision as evidence
+  for the run. Keep the shared `AGENTS.md`, bootstrap behavior, and conformance scenarios
+  in this repository; do not modify Flux or an aggregator repository.
 
-V1 is a reference repository users point an agent toward, not an application template or runtime-specific installer.
+V1 is a reference repository users point an agent toward, not an application template or
+project-runtime installer. Its bootstrap does install the required Flux and Superpowers
+workflow dependencies at user scope after informed approval.
 
 ## Implementation
 
@@ -28,14 +37,34 @@ Author the root `AGENTS.md` as the canonical portable policy. It will combine an
 - Context first: inspect instructions, documentation, code, configuration, tests, and Git state before editing.
 - User collaboration: explain consequential choices plainly, recommend defaults, and avoid assuming SDLC knowledge.
 - Workflow: discovery → design approval → implementation plan → TDD → review → verification → readiness assessment.
-- Skill discipline: use applicable skills such as Superpowers and Flux when available; do not imitate a missing skill while claiming it ran.
+- Skill discipline: use Superpowers and other applicable skills when available. Require
+  `using-superpowers`, `brainstorming`, `writing-plans`, `using-git-worktrees`,
+  `subagent-driven-development`, `test-driven-development`, `systematic-debugging`,
+  `receiving-code-review`, `requesting-code-review`,
+  `verification-before-completion`, and `finishing-a-development-branch` when their
+  triggers apply. `brainstorming` precedes all creative work;
+  `test-driven-development` covers features, bug fixes, refactors, and behavior changes;
+  and `receiving-code-review` precedes evaluation or implementation of review feedback.
+  Use `executing-plans` for a written plan executed in a separate session, including a
+  deliberate move to that workflow when the current platform lacks subagents. Do not
+  imitate a missing skill while claiming it ran.
 - Engineering quality: simplicity, readable boundaries, minimal changes, error handling, maintainability, testing, documentation, and dependency hygiene.
 - Git safety: preserve user changes, use focused commits, avoid destructive operations, and require authorization for commits, pushes, merges, branch deletion, and worktree cleanup.
 - Security: secrets management, server-side validation, authorization, least privilege, safe logging, dependency review, and stack-relevant protections.
 - Risk gates: require explicit approval for deployment, purchases, destructive actions, credentials, external messages, and material security decisions.
 - Completion discipline: never claim success without fresh verification evidence.
 - Continuity: keep durable project facts in documentation and transient progress in Flux sessions.
-- Capability-aware behavior: use subagents and model right-sizing only when the active runtime supports them and the task benefits.
+- Capability-aware behavior: on capable platforms, use Superpowers subagent-driven
+  development for implementation-plan execution with a fresh implementer per task,
+  one independent task reviewer returning ordered specification and quality verdicts,
+  fix/re-review loops, and a separate broad final reviewer. Decompose plans into
+  independent tasks and escalate a plan that cannot be decomposed safely. Assess model
+  suitability for every task and delegated role; when selection is available, use the
+  least-powerful adequate model, scale task reviewers to diff complexity and risk, and
+  reserve the most capable model for architecture, security-sensitive judgment, and the
+  broad final review. Record model choices and rationale or the unavailable capability.
+  Subagents are optional only for work outside implementation-plan execution when
+  delegation would not benefit a small or tightly coupled task.
 - Stable policy: instruction files are not session memory and change only when project policy intentionally changes.
 
 Consolidate duplicated advice, correct current typos, and remove overly language-specific rules unless expressed as conditional conventions.
@@ -48,22 +77,20 @@ Consolidate duplicated advice, correct current typos, and remove overly language
 - Verify both paths resolve to identical content.
 - Do not add personal paths, project-specific agents, or runtime-only commands to the portable policy.
 
-### 4. Extend Flux initialization
+### 4. Use Flux as a reference dependency
 
-Starting from Flux `2b90b56`:
-
-- Add a versioned snapshot of the canonical `AGENTS.md` baseline.
-- Update repository initialization so native agent file operations:
-  - create the baseline only when the target lacks `AGENTS.md`;
-  - never overwrite or automatically merge populated instructions;
-  - preserve malformed or active Flux state and report it;
-  - continue creating only missing documentation;
-  - remain independent of Python, Node, shell scripts, and project runtimes.
-- Keep runtime-specific adapters out of Flux; it creates only the universal baseline.
-- Add provenance identifying the starter-kit policy version or commit from which the snapshot came.
-- Add native acceptance scenarios for empty repositories, existing instructions, repeated initialization, active sessions, and malformed pointers.
-- Commit and push Flux, then commit and push only its updated submodule pointer in `carver-tools`, preserving unrelated submodule changes.
-- Record the final published Flux SHA in the starter kit dependency catalog.
+- Record the official Flux repository, its license, capabilities, and the rule for
+  resolving the current official default branch `HEAD` at installation time.
+- Resolve the branch tip to a full immutable commit before installation and record it in
+  the run receipt as installation evidence, not as a permanent product requirement.
+- Follow its native file-operation model for session continuity without requiring Python,
+  Node, shell helpers, or project runtimes.
+- Keep the starter kit's policy, bootstrap instructions, and acceptance scenarios in this
+  repository.
+- Do not modify or publish Flux, add a policy snapshot to it, or update any repository
+  that aggregates Flux as part of V1.
+- When Flux is unavailable, report degraded behavior honestly and do not claim that its
+  workflow ran.
 
 ### 5. Build the guided starter kit
 
@@ -82,11 +109,21 @@ The bootstrap workflow will:
 3. Explain Git installation if Git is missing; do not silently replace version control.
 4. Inspect existing instructions, documentation, code, secrets exposure, and Git state.
 5. Preserve existing instruction files and offer a reviewed manual merge instead of overwriting them.
-6. Initialize Flux using native file operations.
-7. Confirm or guide installation or access to pinned Flux and Superpowers versions.
-8. Establish project purpose, users, constraints, acceptance criteria, and risk level in plain language.
-9. Produce the initial design and obtain approval before implementation.
-10. Leave the target ready for the normal Superpowers and Flux lifecycle.
+6. For each dependency classified as absent and eligible for first installation, resolve
+   its latest official upstream version: the current Flux default-branch `HEAD` or the
+   latest stable Superpowers release. Do not perform this lookup for an existing
+   installation.
+7. When either workflow dependency is absent, explain the applicable user-level
+   confirmation. After approval, install only absent dependencies. Leave any current
+   valid dependency unchanged and preserve any other existing installation for specific
+   manual follow-up. Then verify both workflows. Refusing first-use installation makes
+   no user-level changes. The July 15 V1 scope clarification supersedes replacement and
+   routine-update behavior.
+8. Initialize Flux using native file operations when the verified installed instructions
+   are available.
+9. Establish project purpose, users, constraints, acceptance criteria, and risk level in plain language.
+10. Produce the initial design and obtain approval before implementation.
+11. Leave the target ready for the normal Superpowers and Flux lifecycle.
 
 Add supporting guidance for:
 
@@ -109,9 +146,8 @@ Use this exact V1 layout:
 - Conformance suite: `tests/CONFORMANCE.md`, containing the bootstrap and agent-behavior
   scenarios plus an evidence table for Claude Code and Codex smoke evaluations.
 
-The canonical policy version for V1 is `0.1.0`. The root policy, synchronized personal
-master, and Flux snapshot must identify that version in provenance without duplicating
-project-specific content.
+The canonical policy version for V1 is `0.1.0`. The root policy and any synchronized
+personal master must identify that version without duplicating project-specific content.
 
 ### 6. Define readiness and dependency contracts
 
@@ -125,10 +161,18 @@ The agent may prepare deployment configuration but may not deploy without explic
 
 Maintain a dependency catalog containing:
 
-- Flux repository, final pinned commit, MIT attribution, capabilities, and verification instructions.
-- Superpowers repository `https://github.com/obra/superpowers`, pinned release `6.1.1`,
-  MIT attribution, supported workflows, and official installation references.
-- Update policy: review upstream release notes and rerun conformance scenarios before changing a pin.
+- Flux repository, MIT attribution, capabilities, default-branch `HEAD` resolution rule,
+  and installation and verification instructions.
+- Superpowers repository `https://github.com/obra/superpowers`, latest official stable
+  release resolution rule, MIT attribution, supported workflows, and official
+  installation references.
+- Per-run evidence: record each resolved full commit, source, lookup method, retrieval
+  time, harness, activation result, and secret-free receipt. These immutable observations
+  prove what a run used; they do not constrain later installations.
+- Existing-install policy: treat a verified official, intact, enabled, discoverable
+  installation as valid without an upstream comparison. Preserve modified, differently
+  sourced, unidentified, ambiguous, conflicting, invalid, or not-discoverable workflow
+  installations and report incomplete setup for manual follow-up.
 - Honest degraded behavior when dependencies are unavailable; never claim the full kit is active.
 
 ## Test Plan
@@ -136,18 +180,31 @@ Maintain a dependency catalog containing:
 ### Repository and policy checks
 
 - Root Markdown links and referenced files resolve.
-- `AGENTS.md`, the global master, and the Flux snapshot match except for documented provenance.
+- `AGENTS.md` and the approved global master match.
 - `CLAUDE.md` remains a thin adapter with no duplicated policy.
 - No secrets, personal paths, runtime-specific assumptions, or unlicensed copied content enter the kit.
 - The repository contains no required Python, Node, or project-runtime command.
-- The final Flux pin and Superpowers `6.1.1` resolve to published upstream versions.
+- Dynamic resolution finds the current official Flux default-branch `HEAD` and latest
+  stable Superpowers release, then records their immutable revisions without hard-coding
+  those values as product requirements.
 
 ### Bootstrap scenarios
 
 - Empty target repository receives missing baseline instructions, documentation, and valid Flux state.
 - Existing `AGENTS.md` remains unchanged and produces a merge recommendation.
 - Existing `CLAUDE.md` remains unchanged.
-- Repeated bootstrap is idempotent.
+- Installation scenarios use isolated temporary user and harness configuration and never
+  change the evaluator's real user configuration.
+- Refusing the first-use confirmation produces no user-level mutation.
+- Repeated bootstrap is idempotent after a valid installation.
+- Modified, unidentified, or conflicting installations are preserved for an explicit
+  decision rather than overwritten under the general confirmation.
+- A failure between dependency changes rolls back only the current attempt and verifies
+  restoration.
+- A required harness restart records activation-pending state and resumes idempotently in
+  the next session.
+- Protected workflow installations are preserved without update checking or mutation;
+  clean official installations that pass local validity checks remain unchanged.
 - Missing Python and Node do not affect bootstrap or Flux sessions.
 - Missing Git stops safely with plain-language installation guidance.
 - Active or malformed Flux state is preserved and reported.
@@ -173,8 +230,13 @@ Run final smoke evaluations with Claude Code and Codex while keeping the distrib
 - Implement in small commits: repository foundation, policy, onboarding, SDLC and readiness guidance, conformance scenarios, and dependency and provenance updates.
 - Do not push or tag the starter-kit repository until a remote is configured and explicitly authorized.
 - The user’s machine may have no language runtime; Git and native agent file operations are the only core technical prerequisites.
-- V1 does not generate application code, choose a technology stack, deploy software, or install runtime-specific plugins automatically.
-- V1 references pinned upstream Flux and Superpowers releases instead of vendoring them.
+- V1 does not generate application code, choose a technology stack, deploy software, or
+  install project runtime plugins. It installs only the required user-level Flux and
+  Superpowers workflow dependencies after informed approval.
+- V1 resolves the latest official upstream Flux and Superpowers versions at installation
+  time instead of vendoring them or imposing permanent repository pins.
 - Tandem and domain-specific skills remain optional extensions.
 - Existing repository instructions are never overwritten automatically.
-- The starter-kit repository is the canonical source for the portable policy; global instructions and the Flux snapshot are synchronized copies with provenance.
+- The starter-kit repository is the canonical source for the portable policy; approved
+  global instructions may be synchronized copies, while Flux remains an unchanged
+  reference dependency.
